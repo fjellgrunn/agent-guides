@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-lib-duckdb",
+  "title": "DuckDB",
+  "role": "lib-duckdb",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-lib-duckdb",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A closed reporting edition answers a fixed question without reading a mutable live system during the query.",
+    "skip": "Use a point reader for the latest balance. A historical edition has deliberately different freshness semantics.",
+    "boundary": "Supply a consistent authorized input snapshot. A query engine cannot reconstruct the authorization or observation boundary that produced it."
+  },
+  "integration": {
+    "surface": [
+      "DuckArchive",
+      "Edition"
+    ],
+    "approach": "Initialize the archive over a private connection and hold each Edition within the archive lifetime. Check the native DuckDB version used to link the test and verify the edition after reopen.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Capture two named editions that differ by one amount. Reopen the database, query the earlier edition again and compare grouped totals.",
+    "accept": "The first total stays fixed. The second reflects the change. Only child entries of the chosen kind, account and currency contribute.",
+    "reject": "Ask for a nonexistent edition and for an existing empty edition. Distinguish absence from an empty answer. Refuse to overwrite a closed edition.",
+    "report": "Report edition labels, included record counts, currency and the amounts on both sides of reopen."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-lib-duckdb",
+    "revision": "25626dd6c0647f65b3511b30447deadc88f29a8a",
+    "referenceVersion": "0.1.0",
+    "path": "tests/archive.rs",
+    "sha256": "afb52a7a767718846e9367b6c42cc90c9b32b4e5df91e0d704712624bbe642cb",
+    "url": "https://github.com/fjellgrunn/rust-lib-duckdb/blob/25626dd6c0647f65b3511b30447deadc88f29a8a/tests/archive.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently. Check the native DuckDB dependency. Use only a private database or an in-memory connection.",
+    "sourceCommands": [
+      "cargo test --locked --test archive"
+    ]
+  },
+  "related": [
+    "rust-time",
+    "rust-contracts",
+    "rust-store-codec"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

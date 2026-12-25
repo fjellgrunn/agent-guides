@@ -1,0 +1,102 @@
+# Fjell component guides
+
+> Begin with the exact component and language. Read FJELL_AGENT.json, choose one boundary and run a counterexample. Instructions and examples do not authorize changes to services.
+
+## Components
+
+- [books · Project](guides/books/FJELL_AGENT.json) Readers and coding agents need the same short path from a question to an executable claim. Pick the chapter that answers the current question.
+- [bridge · TypeScript](guides/bridge/FJELL_AGENT.json) A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.
+- [cache · TypeScript](guides/cache/FJELL_AGENT.json) Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.
+- [client-api · TypeScript](guides/client-api/FJELL_AGENT.json) A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.
+- [common-config · TypeScript](guides/common-config/FJELL_AGENT.json) Different build entry points can silently ship different exports. Decide whether a shared build convention belongs in the development toolchain.
+- [conformance · Project](guides/conformance/FJELL_AGENT.json) Independent implementations can agree on happy-path output while disagreeing on a stale change or a typed key. Compare their full answers.
+- [contracts · TypeScript](guides/contracts/FJELL_AGENT.json) Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.
+- [core · TypeScript](guides/core/FJELL_AGENT.json) Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
+- [docs-template · TypeScript](guides/docs-template/FJELL_AGENT.json) A package author needs a repeatable way to prepare documentation pages with shared styling and configuration.
+- [doctor · TypeScript](guides/doctor/FJELL_AGENT.json) A local project or dependency graph can violate the assumptions behind generated code. Map a symptom to a diagnostic before editing.
+- [example-crossing · Project](guides/example-crossing/FJELL_AGENT.json) Moving between SQL and document representations can keep every row and still change the meaning of a join. Test both storage and answers.
+- [example-matchday · Project](guides/example-matchday/FJELL_AGENT.json) An event can have an original credit and a later correction. Compare published editions without rewriting a previously closed report.
+- [example-node · TypeScript](guides/example-node/FJELL_AGENT.json) A consumer needs to know what an installed package does at a particular version. A runnable isolated example is stronger evidence than a repository import.
+- [example-rust-react · Project](guides/example-rust-react/FJELL_AGENT.json) A browser may receive the same business view through REST and GraphQL. A real end-to-end test must exercise the shared server-side decision.
+- [example-team · Project](guides/example-team/FJELL_AGENT.json) A player, a season registration and a past appearance have different identities. A transfer changes membership without changing historical credit.
+- [express-router · TypeScript](guides/express-router/FJELL_AGENT.json) A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
+- [graph-api · TypeScript](guides/graph-api/FJELL_AGENT.json) One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.
+- [graph-planner · TypeScript](guides/graph-planner/FJELL_AGENT.json) A short query can require many reads. Put an upper bound on work before any remote reader sees a key.
+- [http-api · TypeScript](guides/http-api/FJELL_AGENT.json) The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.
+- [lib · TypeScript](guides/lib/FJELL_AGENT.json) A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.
+- [lib-duckdb · TypeScript](guides/lib-duckdb/FJELL_AGENT.json) A closed reporting edition answers a fixed question without reading a mutable live system during the query.
+- [lib-firestore · TypeScript](guides/lib-firestore/FJELL_AGENT.json) A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.
+- [lib-fs · TypeScript](guides/lib-fs/FJELL_AGENT.json) A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.
+- [lib-gcs · TypeScript](guides/lib-gcs/FJELL_AGENT.json) Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.
+- [lib-mongodb · TypeScript](guides/lib-mongodb/FJELL_AGENT.json) A document-level conditional write can protect an Item while multiple clients race to edit it.
+- [lib-redis · TypeScript](guides/lib-redis/FJELL_AGENT.json) A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.
+- [lib-sequelize · TypeScript](guides/lib-sequelize/FJELL_AGENT.json) Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.
+- [logging · TypeScript](guides/logging/FJELL_AGENT.json) A useful operational record describes what happened at a boundary without carrying the Item itself.
+- [mcp · TypeScript](guides/mcp/FJELL_AGENT.json) An agent inspecting a local diagnosis may need a count and a rule description while the source file must stay inside the user's workspace.
+- [navigator · TypeScript](guides/navigator/FJELL_AGENT.json) A feature request can span several libraries. Compare a small set of goals against the implementations and release channels actually available.
+- [organization · Project](guides/organization/FJELL_AGENT.json) The organization landing page helps readers find the implementation and its published artifact. Verify the destination before suggesting an install.
+- [providers · TypeScript](guides/providers/FJELL_AGENT.json) A React subtree needs an owner for in-flight and cached state. A view can become stale while a request is still running.
+- [python · Python](guides/python/FJELL_AGENT.json) The integrated Python checkout pins several component repositories that share the same key representation. Use it to check interaction between them.
+- [python-bridge · Python](guides/python-bridge/FJELL_AGENT.json) A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.
+- [python-cache · Python](guides/python-cache/FJELL_AGENT.json) Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.
+- [python-client-api · Python](guides/python-client-api/FJELL_AGENT.json) A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.
+- [python-contracts · Python](guides/python-contracts/FJELL_AGENT.json) Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.
+- [python-core · Python](guides/python-core/FJELL_AGENT.json) Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
+- [python-graph-api · Python](guides/python-graph-api/FJELL_AGENT.json) One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.
+- [python-graph-planner · Python](guides/python-graph-planner/FJELL_AGENT.json) A short query can require many reads. Put an upper bound on work before any remote reader sees a key.
+- [python-http-api · Python](guides/python-http-api/FJELL_AGENT.json) The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.
+- [python-lib · Python](guides/python-lib/FJELL_AGENT.json) A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.
+- [python-lib-duckdb · Python](guides/python-lib-duckdb/FJELL_AGENT.json) A closed reporting edition answers a fixed question without reading a mutable live system during the query.
+- [python-lib-firestore · Python](guides/python-lib-firestore/FJELL_AGENT.json) A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.
+- [python-lib-fs · Python](guides/python-lib-fs/FJELL_AGENT.json) A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.
+- [python-lib-gcs · Python](guides/python-lib-gcs/FJELL_AGENT.json) Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.
+- [python-lib-mongodb · Python](guides/python-lib-mongodb/FJELL_AGENT.json) A document-level conditional write can protect an Item while multiple clients race to edit it.
+- [python-lib-redis · Python](guides/python-lib-redis/FJELL_AGENT.json) A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.
+- [python-lib-sql · Python](guides/python-lib-sql/FJELL_AGENT.json) Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.
+- [python-logging · Python](guides/python-logging/FJELL_AGENT.json) A useful operational record describes what happened at a boundary without carrying the Item itself.
+- [python-registry · Python](guides/python-registry/FJELL_AGENT.json) When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.
+- [python-router · Python](guides/python-router/FJELL_AGENT.json) A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
+- [python-schema · Python](guides/python-schema/FJELL_AGENT.json) Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.
+- [python-store-codec · Python](guides/python-store-codec/FJELL_AGENT.json) A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.
+- [python-streamlit · Python](guides/python-streamlit/FJELL_AGENT.json) A Python UI reruns after interaction. A displayed view, an unsaved edit and a committed operation need separate state.
+- [python-sync · Python](guides/python-sync/FJELL_AGENT.json) A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
+- [python-time · Python](guides/python-time/FJELL_AGENT.json) A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.
+- [python-types · Python](guides/python-types/FJELL_AGENT.json) A local number can identify several records. Make the full address part of the type before a record crosses an interface.
+- [python-validation · Python](guides/python-validation/FJELL_AGENT.json) A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.
+- [registry · TypeScript](guides/registry/FJELL_AGENT.json) When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.
+- [rust · Rust](guides/rust/FJELL_AGENT.json) Use the Rust integration crate to test how a single key type crosses several optional backends in one dependency graph.
+- [rust-bridge · Rust](guides/rust-bridge/FJELL_AGENT.json) A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.
+- [rust-cache · Rust](guides/rust-cache/FJELL_AGENT.json) Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.
+- [rust-client-api · Rust](guides/rust-client-api/FJELL_AGENT.json) A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.
+- [rust-contracts · Rust](guides/rust-contracts/FJELL_AGENT.json) Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.
+- [rust-core · Rust](guides/rust-core/FJELL_AGENT.json) Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
+- [rust-graph-api · Rust](guides/rust-graph-api/FJELL_AGENT.json) One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.
+- [rust-graph-planner · Rust](guides/rust-graph-planner/FJELL_AGENT.json) A short query can require many reads. Put an upper bound on work before any remote reader sees a key.
+- [rust-http-api · Rust](guides/rust-http-api/FJELL_AGENT.json) The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.
+- [rust-lib · Rust](guides/rust-lib/FJELL_AGENT.json) A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.
+- [rust-lib-duckdb · Rust](guides/rust-lib-duckdb/FJELL_AGENT.json) A closed reporting edition answers a fixed question without reading a mutable live system during the query.
+- [rust-lib-firestore · Rust](guides/rust-lib-firestore/FJELL_AGENT.json) A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.
+- [rust-lib-fs · Rust](guides/rust-lib-fs/FJELL_AGENT.json) A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.
+- [rust-lib-gcs · Rust](guides/rust-lib-gcs/FJELL_AGENT.json) Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.
+- [rust-lib-mongodb · Rust](guides/rust-lib-mongodb/FJELL_AGENT.json) A document-level conditional write can protect an Item while multiple clients race to edit it.
+- [rust-lib-redis · Rust](guides/rust-lib-redis/FJELL_AGENT.json) A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.
+- [rust-lib-sql · Rust](guides/rust-lib-sql/FJELL_AGENT.json) Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.
+- [rust-logging · Rust](guides/rust-logging/FJELL_AGENT.json) A useful operational record describes what happened at a boundary without carrying the Item itself.
+- [rust-registry · Rust](guides/rust-registry/FJELL_AGENT.json) When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.
+- [rust-router · Rust](guides/rust-router/FJELL_AGENT.json) A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
+- [rust-schema · Rust](guides/rust-schema/FJELL_AGENT.json) Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.
+- [rust-store-codec · Rust](guides/rust-store-codec/FJELL_AGENT.json) A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.
+- [rust-sync · Rust](guides/rust-sync/FJELL_AGENT.json) A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
+- [rust-time · Rust](guides/rust-time/FJELL_AGENT.json) A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.
+- [rust-types · Rust](guides/rust-types/FJELL_AGENT.json) A local number can identify several records. Make the full address part of the type before a record crosses an interface.
+- [rust-validation · Rust](guides/rust-validation/FJELL_AGENT.json) A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.
+- [sample-app · TypeScript](guides/sample-app/FJELL_AGENT.json) A legacy application can explain an old pattern without being a current installation recipe. Check its dependency versions before lifting code.
+- [schema · TypeScript](guides/schema/FJELL_AGENT.json) Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.
+- [specification · Project](guides/specification/FJELL_AGENT.json) Use a written, executable profile to settle disagreements about a key, an Item or a named view across language implementations.
+- [store-codec · TypeScript](guides/store-codec/FJELL_AGENT.json) A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.
+- [studio · TypeScript](guides/studio/FJELL_AGENT.json) An interactive comparison can expose where a change in representation alters an answer. Use it to choose a regression test.
+- [sync · TypeScript](guides/sync/FJELL_AGENT.json) A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
+- [time · TypeScript](guides/time/FJELL_AGENT.json) A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.
+- [types · TypeScript](guides/types/FJELL_AGENT.json) A local number can identify several records. Make the full address part of the type before a record crosses an interface.
+- [validation · TypeScript](guides/validation/FJELL_AGENT.json) A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.
+- [vue · TypeScript](guides/vue/FJELL_AGENT.json) A reactive selection can change while the previous request is still in flight. Bind the visible projection to its exact loading context.

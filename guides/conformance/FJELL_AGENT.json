@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "conformance",
+  "title": "Cross-language checks",
+  "role": "conformance",
+  "language": "general",
+  "distribution": {
+    "name": "conformance",
+    "channel": "source",
+    "version": null,
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Independent implementations can agree on happy-path output while disagreeing on a stale change or a typed key. Compare their full answers.",
+    "skip": "A change to one local renderer can start with its own tests until it affects a wire contract.",
+    "boundary": "A passing vector covers the named case, revisions and features. Additional data types and backend isolation need additional cases."
+  },
+  "integration": {
+    "surface": [
+      "check.py",
+      "relay.py",
+      "revisions.json"
+    ],
+    "approach": "Read the three revision sets and compare the entire harness output across implementations. The relay separately tests reading another implementation's output, which local round trips can miss.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Run the shared cases in the three pinned checkouts. Choose one small fixture to compare using native outputs, including arrays and nulls.",
+    "accept": "All three agree on the complete output of the selected case under the checked revisions.",
+    "reject": "Change the expected owner in a disposable fixture while preserving the row count. The comparison must fail on that distinction.",
+    "report": "Report the runtime versions, source pins and first differing field or an explicit statement that the results matched."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/conformance",
+    "revision": "9e24c47ca3addb82b6298b2a47f1940ba3d426b6",
+    "referenceVersion": null,
+    "path": "check.py",
+    "sha256": "008d0cde2c010568ed88d2776f4e4d68c395a4e254cc6e2de19c0bad61fcbbd5",
+    "url": "https://github.com/fjellgrunn/conformance/blob/9e24c47ca3addb82b6298b2a47f1940ba3d426b6/check.py",
+    "requirements": "Use a clean Python environment with Node.js and Cargo. Keep the revisions in revisions.json.",
+    "sourceCommands": [
+      "python -m pip install -r requirements.txt",
+      "python -m pip check",
+      "npm ci --ignore-scripts",
+      "python check.py"
+    ]
+  },
+  "related": [
+    "specification",
+    "contracts"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

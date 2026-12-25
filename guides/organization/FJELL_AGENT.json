@@ -1,0 +1,58 @@
+{
+  "format": "fjell.agent/1",
+  "id": "organization",
+  "title": "Organization profile",
+  "role": "organization",
+  "language": "general",
+  "distribution": {
+    "name": ".github",
+    "channel": "reference",
+    "version": null,
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "The organization landing page helps readers find the implementation and its published artifact. Verify the destination before suggesting an install.",
+    "skip": "A user who already has a lockfile should start with the package and revision recorded there.",
+    "boundary": "A repository's default branch may differ from its release line. Confirm the manifest and actual registry record separately."
+  },
+  "integration": {
+    "surface": [
+      "profile/README.md"
+    ],
+    "approach": "Follow the component link from the public profile. Check the repository slug, intended language, visible text without artwork and release command against a current manifest.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Choose a family and language from the profile. Trace its link to the source, release status and an executable test.",
+    "accept": "The project name, language, source revision and distribution type refer to one implementation.",
+    "reject": "Compare a preview and an npm project with a similar name. The preview must not acquire an invented registry install command.",
+    "report": "Give the canonical repository, installed revision or version, check link and whether the example can run locally."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/.github",
+    "revision": "0a1acee3eba83b8c37c8d47766cbd5af7a1914fd",
+    "referenceVersion": null,
+    "path": "profile/README.md",
+    "sha256": "1d1ebb838ff86064f74c96bd0b4275aaa0bd0eb0ad1eaec7265eb387379b587a",
+    "url": "https://github.com/fjellgrunn/.github/blob/0a1acee3eba83b8c37c8d47766cbd5af7a1914fd/profile/README.md",
+    "requirements": "Check the profile links, language labels and release status directly. No build is required.",
+    "sourceCommands": []
+  },
+  "related": [
+    "navigator",
+    "books",
+    "doctor"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

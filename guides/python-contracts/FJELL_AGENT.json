@@ -1,0 +1,65 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-contracts",
+  "title": "Answer checks",
+  "role": "contracts",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-contracts",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "fjell_contracts/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.",
+    "skip": "An isolated serialization round trip may need just a codec test. Add a contract when a second implementation answers the same business question.",
+    "boundary": "Agreement on a selected set of facts only covers those facts. Add a separate question for each decision that could harm a user."
+  },
+  "integration": {
+    "surface": [
+      "facts",
+      "verify",
+      "audit",
+      "compare"
+    ],
+    "approach": "Use the fixture and a parameterized SQL query as two sources of answers. Compare the complete result mapping, retaining explicit nulls, numeric types and array order.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Extract facts from one approved fixture. Compare the identifiers and amounts returned by an independent query with the reference answers.",
+    "accept": "Amounts, membership and ownership agree for the same scope and observation time, including the zero identifier.",
+    "reject": "Deliberately join to the current owner rather than the owner at the event. Keep the grand total constant and demonstrate a failed comparison.",
+    "report": "Return one matching answer, one counterexample with an equal total and the first differing fact."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-contracts",
+    "revision": "1318a917e36d4bb5a64c1a18084a320f49326063",
+    "referenceVersion": "0.1.0",
+    "path": "tests/test_contracts.py",
+    "sha256": "bcbb97b70db5ae7c3f034ea9a5e200dd08f7f16133e2b67a0f0ad36b4ad4481a",
+    "url": "https://github.com/fjellgrunn/python-contracts/blob/1318a917e36d4bb5a64c1a18084a320f49326063/tests/test_contracts.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contracts.py"
+    ]
+  },
+  "related": [
+    "python-schema",
+    "python-time",
+    "python-bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-registry",
+  "title": "Reader registry",
+  "role": "registry",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-registry",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.",
+    "skip": "A single injected reader used in one code path needs no dynamic dispatch.",
+    "boundary": "A registry selects an implementation. It has no basis for granting account access or deciding the caller's identity."
+  },
+  "integration": {
+    "surface": [
+      "Registry"
+    ],
+    "approach": "Register the coordinate and reader with an explicit scope lifetime. Bring the Reader trait into scope for dispatch. Verify that the selected implementation cannot substitute another parent's Item.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Wire two readers to distinct coordinates in a fresh registry. Ask for an entry under the supported parent and trace which reader answers.",
+    "accept": "The selected reader handles the valid coordinate once. The unrelated reader receives no calls.",
+    "reject": "Try to register the same coordinate twice or dispatch a missing coordinate. Require an explicit failure and verify that the original choice still works.",
+    "report": "Include the registration keys, the duplicate or missing result and the two reader counts."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-registry",
+    "revision": "a64de8951554f4fc14690a2f9b87557ae84cc225",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "df9f514a16985a95068bb39f970e6919129e18d38283a93f7cd6e82619ef5db9",
+    "url": "https://github.com/fjellgrunn/rust-registry/blob/a64de8951554f4fc14690a2f9b87557ae84cc225/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-core",
+    "rust-lib",
+    "rust-graph-api"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

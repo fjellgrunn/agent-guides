@@ -1,0 +1,283 @@
+"""Look up Fjell guides locally. Python 3.11+. No runtime imports from inspected packages."""
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LANGUAGES = ["typescript", "python", "rust", "general"]
+FILES = {
+    "contract": "FJELL_AGENT.json",
+    "start": "AGENTS.md",
+    "api": "agent/api.md",
+    "use": "agent/use.md",
+    "verify": "agent/verify.md",
+    "skill": "agent/SKILL.md",
+}
+SECTIONS = [*FILES, "prompt"]
+SLUG = re.compile("[a-z0-9][a-z0-9-]*")
+LIMIT = 256 * 1024
+
+
+def serialize(data):
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def read_file(root, name):
+    """Only consume small ordinary files under the supplied root."""
+    path = root / name
+    if not path.resolve().is_relative_to(root.resolve()) or not path.is_file():
+        raise ValueError("Missing or external file: " + name)
+    with path.open("rb") as f:
+        raw = f.read(LIMIT + 1)
+    if len(raw) > LIMIT:
+        raise ValueError("Too large: " + name)
+    return raw
+
+
+class Catalog:
+    def __init__(self, root=ROOT):
+        self.root = root
+        index = json.loads(read_file(root, "index.json"))
+        if index["format"] != "fjell.agent-index/1":
+            raise ValueError("Unsupported guide index")
+        self.rows = {}
+        for item in index["components"]:
+            key = item["id"]
+            if key in self.rows or not SLUG.fullmatch(key):
+                raise ValueError("Invalid or duplicate component ID")
+            self.rows[key] = item
+
+    def select(self, key, version=None):
+        if not isinstance(key, str) or key not in self.rows:
+            raise ValueError("Unknown component. List available IDs first.")
+        row = self.rows[key]
+        root = "guides/" + key
+        if version is not None and row["version"] != version:
+            matching = next(
+                (x for x in row.get("earlier", []) if x["version"] == version), None
+            )
+            if not matching or not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
+                raise ValueError(
+                    "No exact guide for that version. Inspect the installed public interface."
+                )
+            row = {**row, **matching}
+            root = "earlier/" + key + "/" + version
+        return row, root
+
+    def list(self, language=None, query=""):
+        if language is not None and language not in LANGUAGES:
+            raise ValueError("Unknown language")
+        if not isinstance(query, str) or len(query) > 120:
+            raise ValueError("Use at most 120 characters")
+        tokens = query.casefold().split()
+        for row in self.rows.values():
+            if language and language != row["language"]:
+                continue
+            info = {
+                k: row[k]
+                for k in (
+                    "id",
+                    "language",
+                    "title",
+                    "role",
+                    "name",
+                    "channel",
+                    "version",
+                    "when",
+                )
+            }
+            text = " ".join(str(v) for v in info.values()).casefold()
+            if all(t in text for t in tokens):
+                yield info
+
+    def raw(self, key, name, version=None):
+        row, root = self.select(key, version)
+        if name not in FILES.values():
+            raise ValueError("Unknown section")
+        data = read_file(self.root, root + "/" + name)
+        if hashlib.sha256(data).hexdigest() != row["hashes"].get(name):
+            raise ValueError(f"Guide digest mismatch for {key}/{name}")
+        return data
+
+    def read(self, key, section="contract", version=None):
+        if section not in SECTIONS:
+            raise ValueError("Unknown section")
+        if section == "prompt":
+            # The integration guide contains the same prompt, ready to copy.
+            text = self.read(key, "use", version)
+            return prompt_from(text)
+        return self.raw(key, FILES[section], version).decode("utf-8").strip()
+
+    def packet(self, key, version=None):
+        """Prepare a small, self-contained Markdown reference for a file-based handoff."""
+        data = json.loads(self.read(key, "contract", version))
+        distribution = data["distribution"]
+        source = data["evidence"]
+        decision = data["decision"]
+        exercise = data["exercise"]
+        label = distribution["name"]
+        if distribution["version"]:
+            label += " " + distribution["version"]
+        sections = [
+            f"# {label} · {data['language']}",
+            f"Component `{key}` · {distribution['channel']} · guide format {data['format']}",
+            "Reference material only. Confirm the consumer's actual package before changing code. Use synthetic records and report any unverified assumptions.",
+            "## Suggested task",
+            "> " + self.read(key, "prompt", version),
+            "## Decide whether it fits",
+            decision["when"],
+            decision["skip"],
+            decision["boundary"],
+            "## Public entry points",
+            ", ".join(f"`{s}`" for s in data["integration"]["surface"]),
+            data["integration"]["approach"],
+            f"Read [the referenced example]({source['url']}) at `{source['revision']}`. File SHA-256 `{source['sha256']}`.",
+            "## Evidence to return",
+            exercise["accept"],
+            exercise["reject"],
+            exercise["report"],
+            "## Reproduce the source check",
+            "These steps apply to the reference checkout. Read the files and confirm prerequisites and permissions first.",
+            source["requirements"],
+        ]
+        if source["sourceCommands"]:
+            sections.append("```sh\n" + "\n".join(source["sourceCommands"]) + "\n```")
+        return "\n\n".join(sections)
+
+    def compare(self, key, root, version=None):
+        """Compare only the guide set. Host applications still need to verify their lockfile."""
+        row, _ = self.select(key, version)
+        base = (
+            Path() if (root / FILES["contract"]).exists() else Path(row["entry"]).parent
+        )
+        for name in FILES.values():
+            expected = self.raw(key, name, version)
+            got = read_file(root, (base / name).as_posix())
+            # Project notes may follow the exact packaged opening.
+            note = b"\n---\n\n## Working in the source repository\n"
+            extra = name == FILES["start"] and got.startswith(expected + note)
+            if not extra and got != expected:
+                raise ValueError(
+                    f"Different guide: {name}. Check the revision and version."
+                )
+        metadata = []
+        if row["version"] is not None:
+            which = {
+                "rust": "Cargo.toml",
+                "python": "pyproject.toml",
+                "typescript": "package.json",
+            }.get(row["language"])
+            if which and (root / which).is_file():
+                raw = read_file(root, which)
+                values = (
+                    json.loads(raw)
+                    if which.endswith("json")
+                    else tomllib.loads(raw.decode())[
+                        "package" if which == "Cargo.toml" else "project"
+                    ]
+                )
+                if any(values.get(k) != row[k] for k in ("name", "version")):
+                    raise ValueError(
+                        "Manifest name or version differs from the selected guide"
+                    )
+                metadata.append(which)
+        return {
+            "component": key,
+            "version": row["version"],
+            "guides": len(FILES),
+            "matchingManifests": metadata,
+            "scope": "Six guide texts only. Check the resolved code, source pin and any appended maintainer instructions separately.",
+        }
+
+
+def prompt_from(text):
+    lines = [
+        line.removeprefix("> ") for line in text.splitlines() if line.startswith("> ")
+    ]
+    if len(lines) != 1:
+        raise ValueError("Missing task prompt")
+    return lines[0]
+
+
+def cli():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(required=True, dest="command")
+    search = sub.add_parser(
+        "list", help="List by language and words in the component summary"
+    )
+    search.add_argument("--language", choices=LANGUAGES)
+    search.add_argument("--query", default="")
+    search.add_argument("--json", action="store_true")
+    for name in ("read", "prompt", "check", "packet"):
+        command = sub.add_parser(name)
+        command.add_argument("id")
+        command.add_argument(
+            "--version", help="Require an exact documented package version"
+        )
+        if name == "read":
+            command.add_argument("--section", choices=SECTIONS, default="contract")
+        if name == "check":
+            command.add_argument(
+                "directory",
+                type=Path,
+                help="Repository, installed package or directory containing the six guides",
+            )
+    discovery = sub.add_parser(
+        "discover",
+        help="Look up one npm lockfile, Cargo.lock or pip requirements file locally",
+    )
+    discovery.add_argument("kind", choices=["npm", "cargo", "pip"])
+    discovery.add_argument("path", type=Path)
+    sub.add_parser("mcp", help="Run the optional read-only standard I/O server")
+    args = parser.parse_args()
+    catalog = Catalog()
+    if args.command == "discover":
+        from scripts.discovery import discover
+
+        try:
+            packet = discover(catalog, args.kind, args.path)
+        except (ValueError, TypeError, RecursionError):
+            sys.exit(
+                "Cannot parse input. Check the file format, supported syntax and size."
+            )
+        print(serialize(packet))
+        return
+    if args.command == "mcp":
+        from scripts.server import serve
+
+        return serve(catalog, LANGUAGES, SECTIONS)
+    if args.command == "list":
+        rows = list(catalog.list(args.language, args.query))
+        if args.json:
+            print(serialize(rows))
+        else:
+            for row in rows:
+                print(
+                    "\t".join(
+                        [
+                            row["id"],
+                            row["language"],
+                            row["channel"],
+                            row["version"] or "unversioned",
+                            row["title"],
+                        ]
+                    )
+                )
+    elif args.command == "packet":
+        print(catalog.packet(args.id, args.version))
+    elif args.command == "check":
+        print(serialize(catalog.compare(args.id, args.directory, args.version)))
+    else:
+        print(catalog.read(args.id, getattr(args, "section", "prompt"), args.version))
+
+
+if __name__ == "__main__":
+    try:
+        cli()
+    except (OSError, ValueError, KeyError) as err:
+        sys.exit("Guide unavailable: " + str(err))

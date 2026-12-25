@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-registry",
+  "title": "Reader registry",
+  "role": "registry",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-registry",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_registry/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.",
+    "skip": "A single injected reader used in one code path needs no dynamic dispatch.",
+    "boundary": "A registry selects an implementation. It has no basis for granting account access or deciding the caller's identity."
+  },
+  "integration": {
+    "surface": [
+      "Registry"
+    ],
+    "approach": "Register a reader for one coordinate and return a mismatched Item from a test double. Verify the wrong owner is rejected and a missing result has its own outcome.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Wire two readers to distinct coordinates in a fresh registry. Ask for an entry under the supported parent and trace which reader answers.",
+    "accept": "The selected reader handles the valid coordinate once. The unrelated reader receives no calls.",
+    "reject": "Try to register the same coordinate twice or dispatch a missing coordinate. Require an explicit failure and verify that the original choice still works.",
+    "report": "Include the registration keys, the duplicate or missing result and the two reader counts."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-registry",
+    "revision": "cae8657bd393d78ae7a17c924be76a0054dab63a",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "8f182751c736f16f144daa88986adff1b3321aa4ec1384dff4f95dbc9da92de8",
+    "url": "https://github.com/fjellgrunn/python-registry/blob/cae8657bd393d78ae7a17c924be76a0054dab63a/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-core",
+    "python-lib",
+    "python-graph-api"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

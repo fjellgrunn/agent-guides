@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-client-api",
+  "title": "Remote reader",
+  "role": "client-api",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-client-api",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_client_api/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.",
+    "skip": "An existing generated client which already enforces the same rules may need just a regression test.",
+    "boundary": "The application owns the allowed origin, authentication, deadlines and retry policy. A URL builder cannot decide whether a write can be replayed."
+  },
+  "integration": {
+    "surface": [
+      "Client"
+    ],
+    "approach": "Inject a function that records the outgoing path and returns a controlled response. Test absence, a mismatched key and a transport failure before using a real HTTP client.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Use a recording transport. Issue a contained read where the account text includes a slash and the child number is 0. Verify the returned address.",
+    "accept": "The transport receives one request with the slash encoded within one segment and the final zero preserved.",
+    "reject": "Make the response carry the key of a different account. Require rejection at the client boundary before state or cache changes.",
+    "report": "Return a sanitized method and path, transport count and the test for a conflicting response."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-client-api",
+    "revision": "62aed8f16879e490c31690ef43a61b5baca04846",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "d443b2dfde09c4922da1ece497c02bcae0dcf7d38d2ee697c73c408316a746b2",
+    "url": "https://github.com/fjellgrunn/python-client-api/blob/62aed8f16879e490c31690ef43a61b5baca04846/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-http-api",
+    "python-cache",
+    "python-router"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

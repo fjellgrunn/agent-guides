@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "lib-redis",
+  "title": "Redis",
+  "role": "lib-redis",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/lib-redis",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.",
+    "skip": "A single-process lookup with no shared expiry can use an in-memory cache. Child searches need a store that supports them.",
+    "boundary": "Require the supported scripting and TTL behavior. A TTL is no permission check. This adapter does not supply cross-key transactions or child enumeration."
+  },
+  "integration": {
+    "surface": [
+      "RedisStore"
+    ],
+    "approach": "Use a disposable endpoint with scripting and KEEPTTL support. Exercise expiry and conditional writes on the same key. Close the client even when an assertion fails.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Use an isolated Redis instance. Set an expiry, replace the value conditionally and observe both its contents and remaining lifetime.",
+    "accept": "Only the intended value changes. The key is still expiring. A subsequent miss can be reconciled from the designated authority.",
+    "reject": "Race two creates or replay a stale remove. Check one winner and no unintended deletion. Expire the copy and verify that the authority still holds the Item.",
+    "report": "Show the TTL category before and after, conflict outcome and fallback count using only synthetic data."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/lib-redis",
+    "revision": "979799c3334c8c07696edc094ccdddf304a5b514",
+    "referenceVersion": "0.1.0",
+    "path": "tests/store.test.mjs",
+    "sha256": "d20859cbef099c8ecbd6d7dc20e828c4f1e56b4a83674c5288608bf6eca22679",
+    "url": "https://github.com/fjellgrunn/lib-redis/blob/979799c3334c8c07696edc094ccdddf304a5b514/tests/store.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first. Set FJELL_REDIS_URL only for disposable loopback Redis with scripting and KEEPTTL. Tests write and expire keys.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "store-codec",
+    "cache",
+    "lib-mongodb"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

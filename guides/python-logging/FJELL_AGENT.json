@@ -1,0 +1,63 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-logging",
+  "title": "Operation logging",
+  "role": "logging",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-logging",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_logging/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A useful operational record describes what happened at a boundary without carrying the Item itself.",
+    "skip": "An existing application logger with an enforced field allowlist and adequate tests may already satisfy the requirement.",
+    "boundary": "Treat logging transport, sampling, retention and access policy as host decisions. Scrubbing only the happy path is insufficient."
+  },
+  "integration": {
+    "surface": [
+      "Operation",
+      "Outcome",
+      "emit"
+    ],
+    "approach": "Capture the fjell.operations logger with a test handler and submit the supported enum values. Keep exception formatting at the host boundary so raw exception text cannot enter a label.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Capture the final sink in a test. Emit one successful lookup and one rejected write. Use a conspicuous synthetic value in the request body.",
+    "accept": "The sink distinguishes the two operations and their results using a small, stable vocabulary.",
+    "reject": "Search the serialized events for the synthetic value, nested exception text and a raw key. All three must be absent, including on the failure path.",
+    "report": "Return the permitted field names and the assertions over captured bytes, with no production logs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-logging",
+    "revision": "e883770bd29160a8bf5370c15a8b6988415ddb27",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "7c5222c396e6f82bd3187144f919565d2fb2fb461f97b86354834767c1d36f67",
+    "url": "https://github.com/fjellgrunn/python-logging/blob/e883770bd29160a8bf5370c15a8b6988415ddb27/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-http-api",
+    "python-lib"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

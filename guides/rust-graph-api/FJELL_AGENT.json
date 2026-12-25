@@ -1,0 +1,60 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-graph-api",
+  "title": "Graph queries",
+  "role": "graph-api",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-graph-api",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.",
+    "skip": "A single point lookup returning a fixed view needs no graph traversal.",
+    "boundary": "A reference can point outside the owner tree. Recheck access for each target and bound expansion. This API accepts structured Fjell selections. A GraphQL request needs an application adapter."
+  },
+  "integration": {
+    "surface": [
+      "Graph"
+    ],
+    "approach": "Construct the immutable input snapshot and choose limits. Reuse the same selection with distinct request policies. Compare absent edges, fields and order. This crate accepts the Fjell graph format.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Ask for two entries and their merchant names. Make both entries refer to the same merchant and count lookups within one request.",
+    "accept": "The allowed query returns both entries in order with just the selected merchant fields. A repeated key can be reused within the authorized request.",
+    "reject": "Deny access to the merchant while allowing the entries. No hidden name, raw target body or hidden count may leak through the edge.",
+    "report": "Return the selection, visible fields and observed batch sizes for both callers."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-graph-api",
+    "revision": "2a948e77f5e712af5c440107c008a68d3f10cd5e",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "cfa1ab149c7d56afe790c04ec065c2a3a9a7494433fc34e4419ac8ed47a06a8b",
+    "url": "https://github.com/fjellgrunn/rust-graph-api/blob/2a948e77f5e712af5c440107c008a68d3f10cd5e/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-graph-planner",
+    "rust-schema",
+    "rust-registry"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

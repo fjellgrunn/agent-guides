@@ -1,0 +1,63 @@
+{
+  "format": "fjell.agent/1",
+  "id": "example-matchday",
+  "title": "Match report and correction",
+  "role": "example-matchday",
+  "language": "general",
+  "distribution": {
+    "name": "example-matchday",
+    "channel": "example",
+    "version": null,
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "An event can have an original credit and a later correction. Compare published editions without rewriting a previously closed report.",
+    "skip": "A screen displaying only current values does not require multiple editions.",
+    "boundary": "A live UI, expiring data and a closed report have separate freshness policies. A rerender is not proof of a committed edition."
+  },
+  "integration": {
+    "surface": [
+      "matchday.py",
+      "web/package.json"
+    ],
+    "approach": "Run the desk's local check and the browser project tests separately. Label any skipped service checks. Compare the closed editions against a new read of the original.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Use the synthetic desk to publish the two example states. Read the earlier edition again after the later one exists.",
+    "accept": "The corrected report shows the change and the old report is still reproducible.",
+    "reject": "Try attributing the same event through the current registration. A credit check must fail even if the match total is identical.",
+    "report": "Return the edition labels, per-owner credit and aggregate totals with the tests that compare them."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/example-matchday",
+    "revision": "12bcbc6f7cb111b7b8f50816b6966fbb22266a70",
+    "referenceVersion": null,
+    "path": "tests/test_desk.py",
+    "sha256": "dd2bc9a00a886301982d362b1989253916a9a7a25dff3bc8b49e735f71145de2",
+    "url": "https://github.com/fjellgrunn/example-matchday/blob/12bcbc6f7cb111b7b8f50816b6966fbb22266a70/tests/test_desk.py",
+    "requirements": "Use a new virtual environment. Some cases require isolated Redis and MongoDB. Count any skipped service tests.",
+    "sourceCommands": [
+      "python -m pip install -r requirements.txt",
+      "python -m pytest -q",
+      "python matchday.py --check"
+    ]
+  },
+  "related": [
+    "time",
+    "lib-duckdb",
+    "vue"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

@@ -1,0 +1,4253 @@
+{
+  "books": {
+    "cases": [],
+    "public": [
+      {
+        "kind": "file",
+        "path": "scripts/lookup.py",
+        "symbol": "scripts/lookup.py"
+      },
+      {
+        "kind": "file",
+        "path": "docs/routes.json",
+        "symbol": "docs/routes.json"
+      }
+    ]
+  },
+  "bridge": {
+    "cases": [
+      {
+        "line": 82,
+        "name": "stale, mismatched scope, corrupt plan, wrong progress and changed target stop"
+      },
+      {
+        "line": 102,
+        "name": "concurrent attempts have one winner; failed readback cannot be acknowledged"
+      },
+      {
+        "line": 112,
+        "name": "SQLite persists full typed keys across reopen and protects other tenants"
+      },
+      {
+        "line": 142,
+        "name": "cyclic references never produce a broken checkpoint"
+      },
+      {
+        "line": 159,
+        "name": "rollback requires the receipt even with an untouched target"
+      },
+      {
+        "line": 165,
+        "name": "two writers cannot both advance the same receipt"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 103,
+        "path": "src/index.ts",
+        "sha256": "d12992394531bec9acc47ccd62715cb6d78c52983aaa07500df9d79fd8e1be54",
+        "symbol": "plan",
+        "text": "export function plan(d: Domain, raw: unknown, target: Head): Plan {"
+      },
+      {
+        "kind": "declaration",
+        "line": 210,
+        "path": "src/index.ts",
+        "sha256": "c1a60329c934ff78bbe2e4b0dc3b8564b92bacdab74ded8aeebde7738e8a6e15",
+        "symbol": "advance",
+        "text": "export async function advance("
+      },
+      {
+        "kind": "declaration",
+        "line": 227,
+        "path": "src/index.ts",
+        "sha256": "06e01574ac8ef99764b5c74d3dd9159b511c55c058756f1ad78c265721155627",
+        "symbol": "rollback",
+        "text": "export async function rollback("
+      },
+      {
+        "kind": "declaration",
+        "line": 240,
+        "path": "src/index.ts",
+        "sha256": "c0deaf708f001c02868c084cb4632160912c4788008f8e3e5e8dec25c68b5564",
+        "symbol": "verify",
+        "text": "export function verify(input: Plan, target: Head) {"
+      },
+      {
+        "kind": "declaration",
+        "line": 282,
+        "path": "src/index.ts",
+        "sha256": "830daacb7bf4eafd052840e2ffef538c30f26a12ec3f3826a476afbba14c705e",
+        "symbol": "pack",
+        "text": "export function pack(d: Domain, raw: unknown) {"
+      },
+      {
+        "kind": "declaration",
+        "line": 309,
+        "path": "src/index.ts",
+        "sha256": "546e8ae084e16c6e7dd38f305c48dda721df7b31631533fb71991c7c722a7fa3",
+        "symbol": "unpack",
+        "text": "export function unpack(d: Domain, raw: unknown) {"
+      }
+    ]
+  },
+  "cache": {
+    "cases": [
+      {
+        "line": 9,
+        "name": "get operation edge cases"
+      },
+      {
+        "line": 70,
+        "name": "cache hit scenarios"
+      },
+      {
+        "line": 71,
+        "name": "should return cached item when TTL is valid"
+      },
+      {
+        "line": 83,
+        "name": "should fetch from API when TTL is expired"
+      },
+      {
+        "line": 101,
+        "name": "cache miss scenarios"
+      },
+      {
+        "line": 102,
+        "name": "should fetch from API when item not in cache"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 35,
+        "path": "src/memory/EnhancedMemoryCacheMap.ts",
+        "sha256": "a955fe209473d31feb66f63981ff1d9c6718b8a3928a3757a21ac0e3126b6cea",
+        "symbol": "EnhancedMemoryCacheMap",
+        "text": "export class EnhancedMemoryCacheMap<"
+      }
+    ]
+  },
+  "client-api": {
+    "cases": [
+      {
+        "line": 20,
+        "name": "explicit contained routes"
+      },
+      {
+        "line": 29,
+        "name": "accepts the decimal URL spelling of a numeric location without accepting a padded ID"
+      },
+      {
+        "line": 38,
+        "name": "uses exact aliases, escapes each identifier, and keeps numeric zero"
+      },
+      {
+        "line": 46,
+        "name": "rejects reversed locations for both item and collection calls before any HTTP request"
+      },
+      {
+        "line": 57,
+        "name": "cannot override an owner through separate create or upsert locations"
+      },
+      {
+        "line": 68,
+        "name": "defineContainedRoute"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 90,
+        "path": "src/CItemAPI.ts",
+        "sha256": "8d220b4cdbc89259918aa7fb67589e5f039bb6206cb0e55ed75de997273b6deb",
+        "symbol": "createCItemApi",
+        "text": "export const createCItemApi = <"
+      }
+    ]
+  },
+  "common-config": {
+    "cases": [
+      {
+        "line": 20,
+        "name": "esbuild config factories"
+      },
+      {
+        "line": 21,
+        "name": "preserves nested paths when all entries share a subdirectory"
+      },
+      {
+        "line": 34,
+        "name": "createCliConfig strips builder-only options that esbuild rejects"
+      },
+      {
+        "line": 52,
+        "name": "createLibraryConfig strips builder-only options"
+      },
+      {
+        "line": 66,
+        "name": "createReactConfig strips builder-only options"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 16,
+        "path": "esbuild-cli.js",
+        "sha256": "6abffdbcef542743ca35694fee6c178771c8ab60f0103f895df5863f68184a68",
+        "symbol": "createCliConfig",
+        "text": "export function createCliConfig(options = {}) {"
+      }
+    ]
+  },
+  "conformance": {
+    "cases": [],
+    "public": [
+      {
+        "kind": "file",
+        "path": "check.py",
+        "symbol": "check.py"
+      },
+      {
+        "kind": "file",
+        "path": "relay.py",
+        "symbol": "relay.py"
+      },
+      {
+        "kind": "file",
+        "path": "revisions.json",
+        "symbol": "revisions.json"
+      }
+    ]
+  },
+  "contracts": {
+    "cases": [
+      {
+        "line": 17,
+        "name": "same match after transfer, different full snapshot"
+      },
+      {
+        "line": 29,
+        "name": "current club is the wrong join even on identical storage"
+      },
+      {
+        "line": 46,
+        "name": "goals swapped without changing totals"
+      },
+      {
+        "line": 57,
+        "name": "duplicate answers are counted, order and object property order ignored"
+      },
+      {
+        "line": 75,
+        "name": "reject invalid rules before scanning an empty store"
+      },
+      {
+        "line": 94,
+        "name": "zero groups, deleted marker and safe total overflow"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 175,
+        "path": "src/index.ts",
+        "sha256": "520d04bf55d4b9a1d1be8410399994e695a278c881614fbaca66f21871600261",
+        "symbol": "facts",
+        "text": "export function facts(d: Domain, raw: unknown, input: unknown): Answers {"
+      },
+      {
+        "kind": "declaration",
+        "line": 211,
+        "path": "src/index.ts",
+        "sha256": "80865d597ffb942531e5e0fde807f0006fcafb6bf3f482e85b523d225d185cbc",
+        "symbol": "verify",
+        "text": "export function verify(d: Domain, input: unknown, answers: unknown) {"
+      },
+      {
+        "kind": "declaration",
+        "line": 248,
+        "path": "src/index.ts",
+        "sha256": "bf37a6b9bc71808b3928a03db0f4bfc8d76c121b0750d00a237b61e2d5d2290f",
+        "symbol": "audit",
+        "text": "export function audit(d: Domain, raw: unknown, input: unknown) {"
+      },
+      {
+        "kind": "declaration",
+        "line": 262,
+        "path": "src/index.ts",
+        "sha256": "72f08007346afca4201df9a261332206a9950919afd2bff1dcb30439789d6325",
+        "symbol": "compare",
+        "text": "export function compare(d: Domain, before: unknown, after: unknown) {"
+      }
+    ]
+  },
+  "core": {
+    "cases": [
+      {
+        "line": 34,
+        "name": "KUtils"
+      },
+      {
+        "line": 35,
+        "name": "isItemKeyEqual"
+      },
+      {
+        "line": 36,
+        "name": "should return true for equal primary keys"
+      },
+      {
+        "line": 42,
+        "name": "should return false for different primary keys"
+      },
+      {
+        "line": 48,
+        "name": "should return true for equal composite keys"
+      },
+      {
+        "line": 62,
+        "name": "should return false for different composite keys"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 155,
+        "path": "src/key/KUtils.ts",
+        "sha256": "78101e63ae95102c0ce94b4ce78f59379c3c2695a6eac94fde86e6f55b2dd1f1",
+        "symbol": "isPriKeyEqual",
+        "text": "export const isPriKeyEqual = <"
+      },
+      {
+        "kind": "declaration",
+        "line": 63,
+        "path": "src/key/KUtils.ts",
+        "sha256": "2653068b09a5182b887f7c330eced0638311fbc7924ea3823f6711c6044577e9",
+        "symbol": "isPriKeyEqualNormalized",
+        "text": "export const isPriKeyEqualNormalized = <"
+      },
+      {
+        "kind": "declaration",
+        "line": 173,
+        "path": "src/key/KUtils.ts",
+        "sha256": "a2207dbc05e159332243e3ca14bfbf169ce32f8e611f6b65312d70697f85800e",
+        "symbol": "isComKeyEqual",
+        "text": "export const isComKeyEqual = <"
+      },
+      {
+        "kind": "declaration",
+        "line": 279,
+        "path": "src/key/KUtils.ts",
+        "sha256": "b4eb5bc7763d8d15c8f36406b9468a8761c38dce51dda470c450d9c61a5596cb",
+        "symbol": "extractKeyTypeArray",
+        "text": "export const extractKeyTypeArray = <"
+      }
+    ]
+  },
+  "docs-template": {
+    "cases": [
+      {
+        "line": 41,
+        "name": "DocsApp"
+      },
+      {
+        "line": 84,
+        "name": "renders with basic configuration"
+      },
+      {
+        "line": 96,
+        "name": "loads successfully without sidebar header"
+      },
+      {
+        "line": 109,
+        "name": "loads documents for all sections"
+      },
+      {
+        "line": 125,
+        "name": "starts with first section as current"
+      },
+      {
+        "line": 132,
+        "name": "shows loading state initially"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 9,
+        "path": "src/components/DocsApp.tsx",
+        "sha256": "2d059beea135c074335ca20e7c54b201d78f7f00bc2e445c6d271dff2526427d",
+        "symbol": "DocsApp",
+        "text": "export const DocsApp: React.FC<DocsAppProps> = ({ config }) => {"
+      },
+      {
+        "kind": "declaration",
+        "line": 28,
+        "path": "src/index.ts",
+        "sha256": "2b48c1561c1a382cb330bc5bb23b31f46bb563785d0a3110b822e98e2aa71d5c",
+        "symbol": "renderDocsApp",
+        "text": "export const renderDocsApp = (config: DocsConfig) => {"
+      }
+    ]
+  },
+  "doctor": {
+    "cases": [
+      {
+        "line": 12,
+        "name": "two full snapshots, zero changes to disk"
+      },
+      {
+        "line": 31,
+        "name": "dry-run catches aliases and independent API drift without echoing contents"
+      },
+      {
+        "line": 51,
+        "name": "refuse partial, invalid and orphaned records"
+      },
+      {
+        "line": 83,
+        "name": "npm lock check respects immutable sources, duplicate versions and strict warnings"
+      },
+      {
+        "line": 109,
+        "name": "input boundaries, escaped duplicates and CLI exit codes"
+      },
+      {
+        "line": 120,
+        "name": "preserve exact integer semantics across decimal and exponent spellings"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 273,
+        "path": "src/index.ts",
+        "sha256": "7ffa81062a0d8f4286420664c27869f1745f38219215095b0bbc223b815c5314",
+        "symbol": "inspect",
+        "text": "export function inspect(raw: unknown): Report {"
+      },
+      {
+        "kind": "declaration",
+        "line": 267,
+        "path": "src/index.ts",
+        "sha256": "d35a01fd223951d025f7cbca78c33d2a85e8e4cfc4de18895e867e63cbc32aed",
+        "symbol": "inspectLock",
+        "text": "export function inspectLock(raw: unknown): Report {"
+      },
+      {
+        "kind": "declaration",
+        "line": 420,
+        "path": "src/index.ts",
+        "sha256": "f4c0cf69fe92941c1faf7fd1ceb1e599aa5443ccdbc1519c482426d42b8a8238",
+        "symbol": "render",
+        "text": "export function render(report: Report): string {"
+      }
+    ]
+  },
+  "example-crossing": {
+    "cases": [
+      {
+        "line": 10,
+        "name": "test_local_coordinates_only"
+      },
+      {
+        "line": 25,
+        "name": "test_roundtrip_all_six_kinds"
+      },
+      {
+        "line": 30,
+        "name": "test_valid_but_wrong_registration_does_not_pass"
+      },
+      {
+        "line": 42,
+        "name": "test_guard_against_type_loss_and_misplaced_rows"
+      },
+      {
+        "line": 57,
+        "name": "test_verified_trial_uses_real_drivers"
+      },
+      {
+        "line": 94,
+        "name": "test_copy_refuses_a_changed_document_on_retry"
+      }
+    ],
+    "public": [
+      {
+        "kind": "file",
+        "path": "crossing.py",
+        "symbol": "crossing.py"
+      },
+      {
+        "kind": "file",
+        "path": "report.sql",
+        "symbol": "report.sql"
+      },
+      {
+        "kind": "file",
+        "path": "short-join.sql",
+        "symbol": "short-join.sql"
+      }
+    ]
+  },
+  "example-matchday": {
+    "cases": [
+      {
+        "line": 20,
+        "name": "test_both_zeroes_and_public_response"
+      },
+      {
+        "line": 38,
+        "name": "test_official_cannot_edit_another_field_or_parent"
+      },
+      {
+        "line": 58,
+        "name": "test_atomic_edit_race_and_reversal"
+      },
+      {
+        "line": 76,
+        "name": "test_malformed_sheet_never_leaves_the_desk"
+      },
+      {
+        "line": 89,
+        "name": "test_cache_outage_only_changes_hit_count"
+      },
+      {
+        "line": 103,
+        "name": "test_invalid_cache_does_not_count_as_a_miss"
+      }
+    ],
+    "public": [
+      {
+        "kind": "file",
+        "path": "matchday.py",
+        "symbol": "matchday.py"
+      },
+      {
+        "kind": "file",
+        "path": "web/package.json",
+        "symbol": "web/package.json"
+      }
+    ]
+  },
+  "example-node": {
+    "cases": [
+      {
+        "line": 22,
+        "name": "Every published package and checked source appears exactly once"
+      },
+      {
+        "line": 77,
+        "name": "Discovery returns the exact cases and explains the limit without execution"
+      },
+      {
+        "line": 86,
+        "name": "No guessed or ambiguous command starts a case"
+      },
+      {
+        "line": 100,
+        "name": "A machine result identifies the package actually tested and the limitation"
+      }
+    ],
+    "public": [
+      {
+        "kind": "file",
+        "path": "scripts/run.mjs",
+        "symbol": "scripts/run.mjs"
+      },
+      {
+        "kind": "file",
+        "path": "recipes.json",
+        "symbol": "recipes.json"
+      }
+    ]
+  },
+  "example-rust-react": {
+    "cases": [
+      {
+        "line": 42,
+        "name": "restricted_connection_and_routes"
+      },
+      {
+        "line": 66,
+        "name": "graph_maintains_scope_and_redacts_private_fields"
+      },
+      {
+        "line": 106,
+        "name": "corrupt_or_misplaced_values_fail_closed"
+      },
+      {
+        "line": 384,
+        "name": "graphql_schema_is_an_explicit_contract"
+      },
+      {
+        "line": 393,
+        "name": "monotonic_utc_milliseconds_even_when_the_clock_is_behind"
+      }
+    ],
+    "public": [
+      {
+        "kind": "file",
+        "path": "src/api.rs",
+        "symbol": "src/api.rs"
+      },
+      {
+        "kind": "file",
+        "path": "web/src/api.ts",
+        "symbol": "web/src/api.ts"
+      }
+    ]
+  },
+  "example-team": {
+    "cases": [],
+    "public": [
+      {
+        "kind": "file",
+        "path": "tests/team.test.mjs",
+        "symbol": "tests/team.test.mjs"
+      },
+      {
+        "kind": "file",
+        "path": "tests/team.rs",
+        "symbol": "tests/team.rs"
+      },
+      {
+        "kind": "file",
+        "path": "tests/test_team.py",
+        "symbol": "tests/test_team.py"
+      }
+    ]
+  },
+  "express-router": {
+    "cases": [
+      {
+        "line": 5,
+        "name": "createFjellApp"
+      },
+      {
+        "line": 16,
+        "name": "applies JSON body parser by default"
+      },
+      {
+        "line": 30,
+        "name": "parses urlencoded bodies by default"
+      },
+      {
+        "line": 46,
+        "name": "can disable urlencoded parser"
+      },
+      {
+        "line": 64,
+        "name": "respects custom jsonLimit (returns 413 for large payloads)"
+      },
+      {
+        "line": 80,
+        "name": "attempts to enable CORS and warns if cors package is missing"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 14,
+        "path": "src/createApp.ts",
+        "sha256": "c8e031c8d0655ee0f586ff657ff3bb0c83e0dc623dfe92d9ad4734b9dde1a23a",
+        "symbol": "createFjellApp",
+        "text": "export function createFjellApp(options: FjellAppOptions = {}): Express {"
+      }
+    ]
+  },
+  "graph-api": {
+    "cases": [
+      {
+        "line": 25,
+        "name": "published Fjell 5 Core agrees on each key, zero and the full parent chain"
+      },
+      {
+        "line": 41,
+        "name": "fixture query follows both containment and a batched shared reference"
+      },
+      {
+        "line": 56,
+        "name": "pagination and equality filters use lookahead and do not expand the extra row"
+      },
+      {
+        "line": 75,
+        "name": "an explicit parent edge reconstructs the immediate statement"
+      },
+      {
+        "line": 83,
+        "name": "scope is request-local, including populated refs, with no implicit field projection"
+      },
+      {
+        "line": 104,
+        "name": "invalid or unbounded selections fail before any reads"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 28,
+        "path": "src/index.ts",
+        "sha256": "9f5da8277448f4656dd032b378939ada959b5ff2b4142214733a1f399790c3ba",
+        "symbol": "createGraph",
+        "text": "export function createGraph<C>(options: Options<C>) {"
+      },
+      {
+        "kind": "declaration",
+        "line": 89,
+        "path": "src/key.ts",
+        "sha256": "16993a465badbc690668c9a493d6d46020024aff8fdcabcb5ddfc0ea893f74bf",
+        "symbol": "childLocations",
+        "text": "export function childLocations(key: Key): LocKey<string>[] {"
+      },
+      {
+        "kind": "declaration",
+        "line": 74,
+        "path": "src/key.ts",
+        "sha256": "9c6a08b7500bf62786175f1579f95c83a6bd83dfaf51cb62738ee84bb6f4ad4c",
+        "symbol": "identity",
+        "text": "export function identity(key: Key): string {"
+      }
+    ]
+  },
+  "graph-planner": {
+    "cases": [
+      {
+        "line": 36,
+        "name": "call, depth, row and unsupported backend fail before authorization or I/O"
+      },
+      {
+        "line": 59,
+        "name": "filter and policy run before paging, hidden references resolve empty"
+      },
+      {
+        "line": 84,
+        "name": "cross-parent rows and invalid projections rejected"
+      },
+      {
+        "line": 101,
+        "name": "page limits partition by full parent and include one lookahead"
+      },
+      {
+        "line": 119,
+        "name": "reject malformed inputs and incorrect routing definitions"
+      },
+      {
+        "line": 133,
+        "name": "scalar filters are independent of the legacy graph literal boundary"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 250,
+        "path": "src/index.ts",
+        "sha256": "3805c60d336d6bdd36af4f04a86c40368798e34988ea119cfba2f10180c173f8",
+        "symbol": "explain",
+        "text": "export function explain("
+      },
+      {
+        "kind": "declaration",
+        "line": 279,
+        "path": "src/index.ts",
+        "sha256": "62d791d598b8dc134b5cfe9bd890902d32caa3619042a7ffc5d849ab9f99ea30",
+        "symbol": "execute",
+        "text": "export async function execute("
+      },
+      {
+        "kind": "declaration",
+        "line": 399,
+        "path": "src/index.ts",
+        "sha256": "3de30a3006891ca91f502be1b4173cbb1a77809d179de8b0f4af0dcc97f2f74a",
+        "symbol": "memory",
+        "text": "export function memory("
+      }
+    ]
+  },
+  "http-api": {
+    "cases": [
+      {
+        "line": 29,
+        "name": "getMethod"
+      },
+      {
+        "line": 51,
+        "name": "should call http with default options"
+      },
+      {
+        "line": 73,
+        "name": "should merge default options with provided options"
+      },
+      {
+        "line": 99,
+        "name": "should handle request with params"
+      },
+      {
+        "line": 124,
+        "name": "should handle request with authentication"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 94,
+        "path": "src/simple-api.ts",
+        "sha256": "a456c0c46f86048c35aa5b86941fa7bfb1456c74f83af8101c5414e8fdfc5e84",
+        "symbol": "get",
+        "text": "export const get = <S>(path: string, options?: SimpleGetOptions): Promise<S> => {"
+      },
+      {
+        "kind": "declaration",
+        "line": 47,
+        "path": "src/errors.ts",
+        "sha256": "aff0f509bc2918bff91c9da519cb96b4655c16f3c3754216227e71adc31e6536",
+        "symbol": "NotFoundError",
+        "text": "export class NotFoundError extends ClientError {"
+      }
+    ]
+  },
+  "lib": {
+    "cases": [
+      {
+        "line": 10,
+        "name": "OperationContext"
+      },
+      {
+        "line": 11,
+        "name": "serializeKey"
+      },
+      {
+        "line": 12,
+        "name": "should serialize a PriKey"
+      },
+      {
+        "line": 17,
+        "name": "should serialize a ComKey"
+      },
+      {
+        "line": 29,
+        "name": "should throw an error for unsupported key types"
+      },
+      {
+        "line": 35,
+        "name": "createOperationContext"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 82,
+        "path": "src/processing/OperationContext.ts",
+        "sha256": "d2d1917c6fde31c56d495626b66dc061c1854b501d0a6abc86939bb9c1223f1a",
+        "symbol": "createOperationContext",
+        "text": "export const createOperationContext = (): OperationContext => {"
+      },
+      {
+        "kind": "declaration",
+        "line": 165,
+        "path": "src/processing/OperationContext.ts",
+        "sha256": "687e56ec17edbdfeb59421e4be57de9f4fc8bccc04ebc7f02c6f0202d4e7c845",
+        "symbol": "contextManager",
+        "text": "export const contextManager = new ContextManager();"
+      }
+    ]
+  },
+  "lib-duckdb": {
+    "cases": [
+      {
+        "line": 41,
+        "name": "a fixed edition can be reopened by a read-only file consumer"
+      },
+      {
+        "line": 101,
+        "name": "a closed capture includes every parent and independent reference"
+      },
+      {
+        "line": 112,
+        "name": "a partial write failure rolls back both header and rows"
+      },
+      {
+        "line": 122,
+        "name": "mixed units or loss of precision fail before returning a sum"
+      },
+      {
+        "line": 141,
+        "name": "damaged and incomplete editions cannot provide a trusted answer"
+      },
+      {
+        "line": 159,
+        "name": "one of three racing publications wins, without mixing the payloads"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 66,
+        "path": "src/index.ts",
+        "sha256": "e02ae0c5f84c7d213ced655ea0867f2e47d6710f4902aacdb4b3852c5d31805a",
+        "symbol": "DuckArchive",
+        "text": "export class DuckArchive {"
+      },
+      {
+        "kind": "declaration",
+        "line": 110,
+        "path": "src/index.ts",
+        "sha256": "7897d340b29a75ad215ce19bac06faa89bbefb79a286dc8efda557db617a5b31",
+        "symbol": "Edition",
+        "text": "export interface Edition extends Reader {"
+      },
+      {
+        "kind": "declaration",
+        "line": 21,
+        "path": "src/index.ts",
+        "sha256": "93ffeee7a59eff45a4c557b7029b469e00010a013e1f3b3fed7c666a32c7cdc9",
+        "symbol": "MissingEdition",
+        "text": "export class MissingEdition extends Error {"
+      }
+    ]
+  },
+  "lib-firestore": {
+    "cases": [
+      {
+        "line": 86,
+        "name": "getCreateOperation"
+      },
+      {
+        "line": 119,
+        "name": "does not mark an already-exists error from a later read as an atomic conflict"
+      },
+      {
+        "line": 134,
+        "name": "creates a document with a generated key when no key is provided"
+      },
+      {
+        "line": 156,
+        "name": "creates a document with a provided PriKey"
+      },
+      {
+        "line": 164,
+        "name": "creates a document with a provided ComKey and locations"
+      },
+      {
+        "line": 185,
+        "name": "creates a document with explicit locations (no key)"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 9,
+        "path": "src/Coordinate.ts",
+        "sha256": "fc91b7985d049bc0b6d2194e488bde72744d08279c02739ccd9528314c955051",
+        "symbol": "createCoordinate",
+        "text": "export const createCoordinate = <"
+      },
+      {
+        "kind": "declaration",
+        "line": 210,
+        "path": "src/processing/ReferenceBuilder.ts",
+        "sha256": "d739cbf31ce13a70d641e5d45d41a514bf55832b2460d4ef28b4fa56cd7c7408",
+        "symbol": "stripReferenceItems",
+        "text": "export const stripReferenceItems = <"
+      }
+    ]
+  },
+  "lib-fs": {
+    "cases": [
+      {
+        "line": 20,
+        "name": "Contained Items - create operation"
+      },
+      {
+        "line": 53,
+        "name": "should create contained item in specific location"
+      },
+      {
+        "line": 70,
+        "name": "should create nested directories automatically"
+      },
+      {
+        "line": 89,
+        "name": "should be retrievable after creation"
+      },
+      {
+        "line": 117,
+        "name": "should handle custom pk"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 94,
+        "path": "src/FilesystemLibraryFactory.ts",
+        "sha256": "e937ece3cf7d3f2faa6e864ba59655feac45187d9774a9e47a14ca45d6071a18",
+        "symbol": "createContainedFilesystemLibrary2",
+        "text": "export function createContainedFilesystemLibrary2<"
+      }
+    ]
+  },
+  "lib-gcs": {
+    "cases": [
+      {
+        "line": 10,
+        "name": "conditional create duplicate contract"
+      },
+      {
+        "line": 29,
+        "name": "does not translate unrelated 412 from a hook"
+      },
+      {
+        "line": 36,
+        "name": "does not translate other SDK failures"
+      },
+      {
+        "line": 45,
+        "name": "does not translate a 412 outside conditional save"
+      },
+      {
+        "line": 54,
+        "name": "keeps validation errors separate from adapter duplicates"
+      },
+      {
+        "line": 60,
+        "name": "isolates simultaneous create invocations"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 25,
+        "path": "src/PathBuilder.ts",
+        "sha256": "5cbeedfc77bcad32426b3367312b566da491e0fff396c078ad94bb4b2109b4c8",
+        "symbol": "PathBuilder",
+        "text": "export class PathBuilder {"
+      }
+    ]
+  },
+  "lib-mongodb": {
+    "cases": [
+      {
+        "line": 47,
+        "name": "full snapshot operations, typed identities and isolated scopes"
+      },
+      {
+        "line": 73,
+        "name": "request and write values are captured before yielding to I/O"
+      },
+      {
+        "line": 84,
+        "name": "racing clients produce one winner per distinct edit"
+      },
+      {
+        "line": 109,
+        "name": "native BSON, token order, strict pages, parents and scope"
+      },
+      {
+        "line": 143,
+        "name": "one damaged record cannot be exposed, replaced or deleted"
+      },
+      {
+        "line": 166,
+        "name": "int64 values round trip, unrelated unique constraints propagate"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 97,
+        "path": "src/index.ts",
+        "sha256": "a80e5672f9a9699305264da32d7dea5ce613bcca126688f40efc3ff6a9a0a0d2",
+        "symbol": "MongoStore",
+        "text": "export class MongoStore implements Store {"
+      }
+    ]
+  },
+  "lib-redis": {
+    "cases": [
+      {
+        "line": 47,
+        "name": "full snapshot operations, typed identities and isolated scopes"
+      },
+      {
+        "line": 73,
+        "name": "request and write values are captured before yielding to I/O"
+      },
+      {
+        "line": 84,
+        "name": "racing clients produce one winner per distinct edit"
+      },
+      {
+        "line": 114,
+        "name": "expiry belongs to the key and replacement cannot resurrect it"
+      },
+      {
+        "line": 130,
+        "name": "misrouted and malformed values survive guarded writes"
+      },
+      {
+        "line": 152,
+        "name": "unexpected protocol responses are never treated as success"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 28,
+        "path": "src/index.ts",
+        "sha256": "d1dc2cc3594ce54f158b951dee934a05bcfd54f7660556d4cd3ed2c228c097e3",
+        "symbol": "RedisStore",
+        "text": "export class RedisStore implements Store {"
+      }
+    ]
+  },
+  "lib-sequelize": {
+    "cases": [
+      {
+        "line": 60,
+        "name": "create"
+      },
+      {
+        "line": 126,
+        "name": "should create item with PriKey"
+      },
+      {
+        "line": 166,
+        "name": "should create item with ComKey using location"
+      },
+      {
+        "line": 210,
+        "name": "should create item with specified ID"
+      },
+      {
+        "line": 252,
+        "name": "should throw error if location key type not found in model"
+      },
+      {
+        "line": 275,
+        "name": "should throw error if item attribute does not exist on model"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 50,
+        "path": "src/util/SequelizeInstanceWrapper.ts",
+        "sha256": "a534d1817613b2a17beabdf759333c121c4da256802d45505c1f7eb8b75e156a",
+        "symbol": "wrapSequelizeInstance",
+        "text": "export function wrapSequelizeInstance<T extends Model>("
+      }
+    ]
+  },
+  "logging": {
+    "cases": [
+      {
+        "line": 16,
+        "name": "Masking Utilities"
+      },
+      {
+        "line": 17,
+        "name": "maskString"
+      },
+      {
+        "line": 18,
+        "name": "should mask private key blocks"
+      },
+      {
+        "line": 27,
+        "name": "should mask RSA private key blocks"
+      },
+      {
+        "line": 35,
+        "name": "should mask EC private key blocks"
+      },
+      {
+        "line": 43,
+        "name": "should mask DSA private key blocks"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 28,
+        "path": "src/middleware/maskMiddleware.ts",
+        "sha256": "f27eb96d43478a88566e053ccbb5334a28a96b6df967d80832946868b9279ad7",
+        "symbol": "maskLogEntry",
+        "text": "export function maskLogEntry("
+      },
+      {
+        "kind": "declaration",
+        "line": 205,
+        "path": "src/utils/maskSensitive.ts",
+        "sha256": "3b53b4be637bb152a315740f7fa01bcca3f3a8013bfa82ee8a43b2f7c8be74d2",
+        "symbol": "defaultMaskingConfig",
+        "text": "export const defaultMaskingConfig: MaskingConfig = {"
+      }
+    ]
+  },
+  "mcp": {
+    "cases": [
+      {
+        "line": 26,
+        "name": "official MCP client handshake and read-only tools"
+      },
+      {
+        "line": 62,
+        "name": "fixed project, negotiation, readiness and exact argument checks"
+      },
+      {
+        "line": 112,
+        "name": "bounded framing recovers on next line, even at split UTF-8 boundaries"
+      },
+      {
+        "line": 132,
+        "name": "no paths or project data in startup error"
+      },
+      {
+        "line": 143,
+        "name": "server version follows the package and malformed notifications do not advance the handshake"
+      },
+      {
+        "line": 165,
+        "name": "the 64 KiB payload limit excludes the entire line ending"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 92,
+        "path": "src/index.ts",
+        "sha256": "043a2d14643d0e4894cffb1bf7ffd7815e9a78938c871196048c5e5cc489f04e",
+        "symbol": "service",
+        "text": "export function service(project: unknown) {"
+      },
+      {
+        "kind": "declaration",
+        "line": 169,
+        "path": "src/index.ts",
+        "sha256": "6bf10b740be35439d4a744e04541218f48acd7705fba14467cd52660f9c20402",
+        "symbol": "MAX_FRAME",
+        "text": "export const MAX_FRAME = 65536;"
+      }
+    ]
+  },
+  "navigator": {
+    "cases": [
+      {
+        "line": 20,
+        "name": "four high-level outcomes, with a decision and no premature install"
+      },
+      {
+        "line": 45,
+        "name": "same-name roles have different concrete packages"
+      },
+      {
+        "line": 64,
+        "name": "an unsuitable chosen store stays blocked even when another fits"
+      },
+      {
+        "line": 89,
+        "name": "registry-only policy is checked for every selected role"
+      },
+      {
+        "line": 112,
+        "name": "one job per store, explicit frontend language, visible caveats"
+      },
+      {
+        "line": 138,
+        "name": "input order never decides the outcome"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 22,
+        "path": "src/index.mjs",
+        "sha256": "d77c6c9188c1eecb542311c6169445e3ff319abed9c55aa2ef38e11066670e9e",
+        "symbol": "plan",
+        "text": "export const plan = (request) => choose(catalog, request);"
+      },
+      {
+        "kind": "declaration",
+        "line": 23,
+        "path": "src/index.mjs",
+        "sha256": "e5bea0bc88cbd61b1c89ca39290ff6c898990512a661a80fe508610195123550",
+        "symbol": "explain",
+        "text": "export const explain = (role, language) => describe(catalog, role, language);"
+      },
+      {
+        "kind": "declaration",
+        "line": 25,
+        "path": "src/index.mjs",
+        "sha256": "7fbd6ad76ca03eb6862df56177934e2edeb45b0328df611c6bfff3ed36860aea",
+        "symbol": "recipe",
+        "text": "export const recipe = (role, language) => lookupRecipe(catalog, role, language);"
+      },
+      {
+        "kind": "declaration",
+        "line": 35,
+        "path": "src/index.mjs",
+        "sha256": "efc04ef627246d9b7c4b38a55a3f119d82c49469c8c717bcc5b828b721d73db4",
+        "symbol": "reading",
+        "text": "export const reading = (topic) => readingPath(catalog, topic);"
+      }
+    ]
+  },
+  "organization": {
+    "cases": [],
+    "public": [
+      {
+        "kind": "file",
+        "path": "profile/README.md",
+        "symbol": "profile/README.md"
+      }
+    ]
+  },
+  "providers": {
+    "cases": [
+      {
+        "line": 15,
+        "name": "useCItemProvider"
+      },
+      {
+        "line": 17,
+        "name": "should return the context value if used within its provider"
+      },
+      {
+        "line": 44,
+        "name": "should throw error when used outside of provider"
+      }
+    ],
+    "public": [
+      {
+        "kind": "reference",
+        "line": 2,
+        "path": "src/index.ts",
+        "sha256": "f5c70ad8d92fd9e93ca4b032bfa09225144a3041d298755916290245495aacca",
+        "symbol": "AItem",
+        "text": "export * as AItem from \"./AItem.js\";"
+      }
+    ]
+  },
+  "python": {
+    "cases": [
+      {
+        "line": 24,
+        "name": "test_one_public_identity"
+      },
+      {
+        "line": 38,
+        "name": "test_domain_and_graph_share_items"
+      }
+    ],
+    "public": [
+      {
+        "kind": "file",
+        "path": "pyproject.toml",
+        "symbol": "pyproject.toml"
+      },
+      {
+        "kind": "file",
+        "path": "tests/test_bridges.py",
+        "symbol": "tests/test_bridges.py"
+      }
+    ]
+  },
+  "python-bridge": {
+    "cases": [
+      {
+        "line": 23,
+        "name": "test_document"
+      },
+      {
+        "line": 38,
+        "name": "test_resume_rollback"
+      },
+      {
+        "line": 69,
+        "name": "test_safety"
+      },
+      {
+        "line": 103,
+        "name": "test_sqlite_reopen_and_rollback"
+      },
+      {
+        "line": 119,
+        "name": "test_file_generation"
+      },
+      {
+        "line": 131,
+        "name": "test_cycle"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 69,
+        "path": "src/fjell_bridge/__init__.py",
+        "sha256": "66372cadf04ab982a9ec5634420357b6ad5c5fe76e62f1d67c30e6d7d1587f31",
+        "symbol": "plan",
+        "text": "def plan(d: Record, raw: Any, target: Record) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 197,
+        "path": "src/fjell_bridge/__init__.py",
+        "sha256": "beca3e0a391a51778cee7fc4c17668d865b3156a82f2a89621c89c22fc633b28",
+        "symbol": "advance",
+        "text": "def advance("
+      },
+      {
+        "kind": "declaration",
+        "line": 222,
+        "path": "src/fjell_bridge/__init__.py",
+        "sha256": "31df091f2c34e83d4cffb577b7d531f23dc3ea3a83b18240abb35032e695dfad",
+        "symbol": "verify",
+        "text": "def verify(transfer: Record, target: Record) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 213,
+        "path": "src/fjell_bridge/__init__.py",
+        "sha256": "b3a42efdf3ca8e58361a82636b0733501c2b18c212cae45d7ad081acbf535162",
+        "symbol": "rollback",
+        "text": "def rollback(transfer: Record, store: Store, prior: Record) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 237,
+        "path": "src/fjell_bridge/__init__.py",
+        "sha256": "c01f0e183a2c030d6294787bf671aa29653078a693b8eed59d948654c75f3437",
+        "symbol": "pack",
+        "text": "def pack(d: Record, raw: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 256,
+        "path": "src/fjell_bridge/__init__.py",
+        "sha256": "5ece1dbe3b47744a698b1315d8a141bbcbc05f94c70445f94796b4a45dbdff9e",
+        "symbol": "unpack",
+        "text": "def unpack(d: Record, raw: Any) -> list[Record]:"
+      }
+    ]
+  },
+  "python-cache": {
+    "cases": [
+      {
+        "line": 32,
+        "name": "test_expiry_and_lru"
+      },
+      {
+        "line": 54,
+        "name": "test_write_through"
+      },
+      {
+        "line": 69,
+        "name": "test_invalidate_during_load_prevents_stale_fill"
+      },
+      {
+        "line": 85,
+        "name": "test_mismatched_reader"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 15,
+        "path": "src/fjell_cache/__init__.py",
+        "sha256": "5623400207720033378dc457b46be04e8490d8ba9c5534d1bff8ab67e660615f",
+        "symbol": "Cache",
+        "text": "class Cache:"
+      },
+      {
+        "kind": "declaration",
+        "line": 65,
+        "path": "src/fjell_cache/__init__.py",
+        "sha256": "97439df41ea340e7eb0d8e48811bd40abdd3da73cbaacb9543ec6d9d818b5aa9",
+        "symbol": "CachedStore",
+        "text": "class CachedStore(Cache):"
+      }
+    ]
+  },
+  "python-client-api": {
+    "cases": [
+      {
+        "line": 22,
+        "name": "test_path_and_response"
+      },
+      {
+        "line": 36,
+        "name": "test_http_errors"
+      },
+      {
+        "line": 44,
+        "name": "test_wrong_scope_or_shape"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 10,
+        "path": "src/fjell_client_api/__init__.py",
+        "sha256": "deec36e0e9904444b8e1edb815bf47c0299008383ee2c1fcc24fa9459fa279dc",
+        "symbol": "Client",
+        "text": "class Client:"
+      }
+    ]
+  },
+  "python-contracts": {
+    "cases": [
+      {
+        "line": 25,
+        "name": "test_transfer"
+      },
+      {
+        "line": 35,
+        "name": "test_historical_sql"
+      },
+      {
+        "line": 84,
+        "name": "test_wrong_scorer"
+      },
+      {
+        "line": 92,
+        "name": "test_answer_types"
+      },
+      {
+        "line": 119,
+        "name": "test_atomic_rejection"
+      },
+      {
+        "line": 126,
+        "name": "test_overflow"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 163,
+        "path": "src/fjell_contracts/__init__.py",
+        "sha256": "d7a0adaf23a0d8de8d37bf878154dffe3522a560f2c30ac1e4989661726b9fe5",
+        "symbol": "facts",
+        "text": "def facts(d: Record, raw: Any, contract: Any) -> Answers:"
+      },
+      {
+        "kind": "declaration",
+        "line": 190,
+        "path": "src/fjell_contracts/__init__.py",
+        "sha256": "aaab7947260dc6fb5b3300b2d0f0acca1a4744aab167741855202ca00db56cfb",
+        "symbol": "verify",
+        "text": "def verify(d: Record, contract: Any, answers: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 210,
+        "path": "src/fjell_contracts/__init__.py",
+        "sha256": "a43ddf7c602432e51507a458b8601c1428e1dd226705c755038c98b6adb7f32d",
+        "symbol": "audit",
+        "text": "def audit(d: Record, raw: Any, contract: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 214,
+        "path": "src/fjell_contracts/__init__.py",
+        "sha256": "bd0c7022014c6c72c7158ab6384378556782577ddb58d763b2c54c9bc090e5ad",
+        "symbol": "compare",
+        "text": "def compare(d: Record, before: Any, after: Any) -> Record:"
+      }
+    ]
+  },
+  "python-core": {
+    "cases": [
+      {
+        "line": 25,
+        "name": "test_copy_retry_and_divergence"
+      },
+      {
+        "line": 38,
+        "name": "test_wrong_source"
+      },
+      {
+        "line": 45,
+        "name": "test_mutation_during_copy_and_unknown_write"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 18,
+        "path": "src/fjell_core/__init__.py",
+        "sha256": "145632dd7a9c26f0b9cc0795ee053fd60659c97c9584d4c8e45e9cd14b79199b",
+        "symbol": "Reader",
+        "text": "class Reader(Protocol):"
+      },
+      {
+        "kind": "declaration",
+        "line": 22,
+        "path": "src/fjell_core/__init__.py",
+        "sha256": "bf847732e577022efbab7a7cccf1da59c8945d492660aa8c7a81eae831e19b14",
+        "symbol": "Store",
+        "text": "class Store(Reader, Protocol):"
+      },
+      {
+        "kind": "declaration",
+        "line": 28,
+        "path": "src/fjell_core/__init__.py",
+        "sha256": "59ce8116dcaf3943ae633c8d4b72f71d11eb790acf7ac5f5fd05d2f3a7bd57c8",
+        "symbol": "Collection",
+        "text": "class Collection(Store, Protocol):"
+      },
+      {
+        "kind": "declaration",
+        "line": 34,
+        "path": "src/fjell_core/__init__.py",
+        "sha256": "0e855056b9f7a85a52e07f1cacdf9d1bd1199acceb7aabd146a97591e68aabfb",
+        "symbol": "copy_verified",
+        "text": "def copy_verified(source: Reader, destination: Store, key: Key) -> bool:"
+      },
+      {
+        "kind": "declaration",
+        "line": 14,
+        "path": "src/fjell_core/__init__.py",
+        "sha256": "b4a5ec136acb916f2cf5f0883796bbc0e6b47a949691cc30ee7e44e4d7b5bcb4",
+        "symbol": "Conflict",
+        "text": "class Conflict(Exception):"
+      }
+    ]
+  },
+  "python-graph-api": {
+    "cases": [
+      {
+        "line": 28,
+        "name": "test_shared_example_and_request_local_policy"
+      },
+      {
+        "line": 55,
+        "name": "test_typescript_conformance"
+      },
+      {
+        "line": 83,
+        "name": "test_other_owner_and_permitted_paging"
+      },
+      {
+        "line": 109,
+        "name": "test_reference_scope_and_incomplete_records"
+      },
+      {
+        "line": 145,
+        "name": "test_bad_schema"
+      },
+      {
+        "line": 152,
+        "name": "test_paging_limits_and_invalid_requests"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 105,
+        "path": "src/fjell_graph_api/__init__.py",
+        "sha256": "03fded17efd5bea6e7db519bd38f190ad5ee29d2d42fbb36f79a9521e1d64215",
+        "symbol": "Graph",
+        "text": "class Graph:"
+      }
+    ]
+  },
+  "python-graph-planner": {
+    "cases": [
+      {
+        "line": 21,
+        "name": "test_graph"
+      },
+      {
+        "line": 36,
+        "name": "test_preflight"
+      },
+      {
+        "line": 54,
+        "name": "test_scope_and_filter"
+      },
+      {
+        "line": 75,
+        "name": "test_paging_per_parent"
+      },
+      {
+        "line": 98,
+        "name": "test_invalid"
+      },
+      {
+        "line": 103,
+        "name": "test_wrong_route"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 217,
+        "path": "src/fjell_graph_planner/__init__.py",
+        "sha256": "75947aa4fd696c2c928dc50460509795c8b0631a27d79156681c25644b54ce54",
+        "symbol": "explain",
+        "text": "def explain(d: Record, readers: Any, query: Any, limits: Record | None = None) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 229,
+        "path": "src/fjell_graph_planner/__init__.py",
+        "sha256": "0e500a047f7d84083bfc4405890d37f2d48c10f189052785277a7c1412d47658",
+        "symbol": "execute",
+        "text": "def execute("
+      },
+      {
+        "kind": "declaration",
+        "line": 341,
+        "path": "src/fjell_graph_planner/__init__.py",
+        "sha256": "d5872af5184d07c332700c2b8c87bc3517c05210b404dc86c0afacffa041256d",
+        "symbol": "memory",
+        "text": "def memory(d: Record, raw: Any, allow: Callable[[Record], bool]) -> Reader:"
+      },
+      {
+        "kind": "declaration",
+        "line": 64,
+        "path": "src/fjell_graph_planner/__init__.py",
+        "sha256": "8665c5d3ec74f95c230de12a71040de1a99b6dc8e956237300bb13cdcbb031b8",
+        "symbol": "Reader",
+        "text": "class Reader:"
+      }
+    ]
+  },
+  "python-http-api": {
+    "cases": [
+      {
+        "line": 22,
+        "name": "test_roundtrip"
+      },
+      {
+        "line": 38,
+        "name": "test_bad_ids"
+      },
+      {
+        "line": 43,
+        "name": "test_bad_coordinates"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 16,
+        "path": "src/fjell_http_api/__init__.py",
+        "sha256": "768641d60d63b43dc86e9bc076b9ef2dc3c99668acffc4d6c4e172c9c937a08e",
+        "symbol": "Segment",
+        "text": "class Segment:"
+      },
+      {
+        "kind": "declaration",
+        "line": 35,
+        "path": "src/fjell_http_api/__init__.py",
+        "sha256": "a75bf19271d7387c25f12c9d851c18ec72a190ef49543210cbca6a1751774e74",
+        "symbol": "Route",
+        "text": "class Route:"
+      },
+      {
+        "kind": "declaration",
+        "line": 72,
+        "path": "src/fjell_http_api/__init__.py",
+        "sha256": "9e2cae837ad2b517b08d09520f92c3dcca1e64ff9d86203cb446d10c29334e03",
+        "symbol": "Response",
+        "text": "class Response:"
+      }
+    ]
+  },
+  "python-lib": {
+    "cases": [
+      {
+        "line": 14,
+        "name": "test_lifecycle"
+      },
+      {
+        "line": 33,
+        "name": "test_policy"
+      },
+      {
+        "line": 54,
+        "name": "test_collection"
+      },
+      {
+        "line": 63,
+        "name": "test_concurrent_replace"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 13,
+        "path": "src/fjell_lib/__init__.py",
+        "sha256": "22da1e5df8e3fdcf7336f9ee420e8d533653022e6e08cb3236b24ccc81b465ac",
+        "symbol": "MemoryStore",
+        "text": "class MemoryStore:"
+      },
+      {
+        "kind": "declaration",
+        "line": 54,
+        "path": "src/fjell_lib/__init__.py",
+        "sha256": "6e6b1e8b6a5e545cfed7b13db7139238c06e84377e8eca01433d7e47eb0fd728",
+        "symbol": "Library",
+        "text": "class Library:"
+      }
+    ]
+  },
+  "python-lib-duckdb": {
+    "cases": [
+      {
+        "line": 33,
+        "name": "test_capture_and_reopen"
+      },
+      {
+        "line": 69,
+        "name": "test_closed_snapshots_and_empty_labels"
+      },
+      {
+        "line": 84,
+        "name": "test_interrupted_capture_rolls_back_both_tables"
+      },
+      {
+        "line": 100,
+        "name": "test_no_lossy_or_mixed_totals"
+      },
+      {
+        "line": 111,
+        "name": "test_damage_is_visible"
+      },
+      {
+        "line": 127,
+        "name": "test_one_racing_capture_wins"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 25,
+        "path": "src/fjell_lib_duckdb/__init__.py",
+        "sha256": "df2966ad8e7224fe5ce6fe331dc119890b0fb8d4c00ec75748dd26c07d81f134",
+        "symbol": "DuckArchive",
+        "text": "class DuckArchive:"
+      },
+      {
+        "kind": "declaration",
+        "line": 63,
+        "path": "src/fjell_lib_duckdb/__init__.py",
+        "sha256": "0c18f980e594b731e7cb97561c970e9c6209fee912f3c7887e66e8ea57c2ff01",
+        "symbol": "Edition",
+        "text": "class Edition:"
+      },
+      {
+        "kind": "declaration",
+        "line": 21,
+        "path": "src/fjell_lib_duckdb/__init__.py",
+        "sha256": "1472fd85584fb10277d37d241696e6688429b23d08e3f010811dedc348b3dfd2",
+        "symbol": "MissingEdition",
+        "text": "class MissingEdition(LookupError):"
+      }
+    ]
+  },
+  "python-lib-firestore": {
+    "cases": [
+      {
+        "line": 43,
+        "name": "test_reserved_name"
+      },
+      {
+        "line": 49,
+        "name": "test_invalid_namespace_or_wrong_key"
+      },
+      {
+        "line": 59,
+        "name": "test_emulator_round_trip_race_and_parent_scope"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 11,
+        "path": "src/fjell_lib_firestore/__init__.py",
+        "sha256": "59b81648ef35a9fc1df519f67916da1b2482d353e48f7ae21c8386ee657ff03f",
+        "symbol": "Firestore",
+        "text": "class Firestore:"
+      }
+    ]
+  },
+  "python-lib-fs": {
+    "cases": [
+      {
+        "line": 14,
+        "name": "test_reopen_retry_and_stale_writes"
+      },
+      {
+        "line": 40,
+        "name": "test_stale_file_and_readback"
+      },
+      {
+        "line": 53,
+        "name": "test_only_one_concurrent_file_writer"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 15,
+        "path": "src/fjell_lib_fs/__init__.py",
+        "sha256": "524579a30bd492bc5415b042dd87cfb83d090352c86a87ca6d12d609ef249d99",
+        "symbol": "FileStore",
+        "text": "class FileStore:"
+      },
+      {
+        "kind": "declaration",
+        "line": 62,
+        "path": "src/fjell_lib_fs/__init__.py",
+        "sha256": "dc6b4a2d145ea8327f4e1d83764312de7e5b91a886ab6447093daed6c166ce70",
+        "symbol": "save_snapshot",
+        "text": "def save_snapshot(path: Path, items: Iterable[Item]) -> None:"
+      }
+    ]
+  },
+  "python-lib-gcs": {
+    "cases": [
+      {
+        "line": 45,
+        "name": "test_reject_oversize_and_unversioned"
+      },
+      {
+        "line": 66,
+        "name": "test_invalid_namespace_or_wrong_key"
+      },
+      {
+        "line": 76,
+        "name": "test_emulator_round_trip_race_and_parent_scope"
+      },
+      {
+        "line": 117,
+        "name": "test_guarded_operations_keep_a_concurrent_write"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 11,
+        "path": "src/fjell_lib_gcs/__init__.py",
+        "sha256": "3fe01098c128ae8c608adc20de79396454efdc3bb412ee0e617bc37a80d48099",
+        "symbol": "Gcs",
+        "text": "class Gcs:"
+      }
+    ]
+  },
+  "python-lib-mongodb": {
+    "cases": [
+      {
+        "line": 39,
+        "name": "test_store"
+      },
+      {
+        "line": 74,
+        "name": "test_races"
+      },
+      {
+        "line": 100,
+        "name": "test_direct_children"
+      },
+      {
+        "line": 128,
+        "name": "test_rejects_misplaced_and_damaged_records"
+      },
+      {
+        "line": 156,
+        "name": "test_native_int64_and_other_indexes"
+      },
+      {
+        "line": 171,
+        "name": "test_write_guard_closes_read_write_gap"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 48,
+        "path": "src/fjell_lib_mongodb/__init__.py",
+        "sha256": "a38b29c3787ab3a7de1c68b19f22b75b3f0c634caa17905d80afe084a97931bb",
+        "symbol": "MongoStore",
+        "text": "class MongoStore:"
+      }
+    ]
+  },
+  "python-lib-redis": {
+    "cases": [
+      {
+        "line": 42,
+        "name": "test_store"
+      },
+      {
+        "line": 77,
+        "name": "test_races"
+      },
+      {
+        "line": 103,
+        "name": "test_ttl"
+      },
+      {
+        "line": 122,
+        "name": "test_rejects_misrouted_and_malformed_values"
+      },
+      {
+        "line": 141,
+        "name": "test_requires_bytes"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 23,
+        "path": "src/fjell_lib_redis/__init__.py",
+        "sha256": "dc2dd02ec7f6b2301cc762ebbfde500484b7e68097917b0b67d61460acfdfbc9",
+        "symbol": "RedisStore",
+        "text": "class RedisStore:"
+      }
+    ]
+  },
+  "python-lib-sql": {
+    "cases": [
+      {
+        "line": 44,
+        "name": "test_crud_and_rollback"
+      },
+      {
+        "line": 54,
+        "name": "test_paging_and_stored_identity"
+      },
+      {
+        "line": 74,
+        "name": "test_two_connections_one_winner"
+      },
+      {
+        "line": 117,
+        "name": "test_postgres"
+      },
+      {
+        "line": 131,
+        "name": "test_sql_uses_original_representation_for_guard"
+      },
+      {
+        "line": 145,
+        "name": "test_sql_numeric_reencoding_preserves_guards"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 18,
+        "path": "src/fjell_lib_sql/__init__.py",
+        "sha256": "2a938a7162d35e3153a0b9d3223b4b5de64986c0e3e2f9694ae3c4b3fcac910a",
+        "symbol": "SqlStore",
+        "text": "class SqlStore:"
+      }
+    ]
+  },
+  "python-logging": {
+    "cases": [
+      {
+        "line": 8,
+        "name": "test_labels"
+      },
+      {
+        "line": 22,
+        "name": "test_no_raw_text"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 9,
+        "path": "src/fjell_logging/__init__.py",
+        "sha256": "4c989e2d8533a2d8639663d0e4b8ea31fc1c9446cf22954387f3fcf433ff7692",
+        "symbol": "Operation",
+        "text": "class Operation(StrEnum):"
+      },
+      {
+        "kind": "declaration",
+        "line": 17,
+        "path": "src/fjell_logging/__init__.py",
+        "sha256": "9b718af16b327f1500bd69268112cc495774731ee94b427849e18e2b102b08e1",
+        "symbol": "Outcome",
+        "text": "class Outcome(StrEnum):"
+      },
+      {
+        "kind": "declaration",
+        "line": 26,
+        "path": "src/fjell_logging/__init__.py",
+        "sha256": "ca97026c6f1add3f970e190da88e0ae1e472d77374b4acd4ac2b03dd59b1684f",
+        "symbol": "emit",
+        "text": "def emit(operation: Operation, outcome: Outcome) -> None:"
+      }
+    ]
+  },
+  "python-registry": {
+    "cases": [
+      {
+        "line": 23,
+        "name": "test_dispatch"
+      },
+      {
+        "line": 39,
+        "name": "test_bad_coordinate_and_owner"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 8,
+        "path": "src/fjell_registry/__init__.py",
+        "sha256": "6fdc48c90976aa9c366b3aa0d51c640871cf5a117b82044c9017651183a91b01",
+        "symbol": "Registry",
+        "text": "class Registry:"
+      }
+    ]
+  },
+  "python-router": {
+    "cases": [
+      {
+        "line": 39,
+        "name": "test_check_before_read"
+      },
+      {
+        "line": 51,
+        "name": "test_projection"
+      },
+      {
+        "line": 67,
+        "name": "test_invalid_projection"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 12,
+        "path": "src/fjell_router/__init__.py",
+        "sha256": "49d8de6010b5c7d1553734542070daf46fe33be174d73571a6f701c088db146c",
+        "symbol": "Endpoint",
+        "text": "class Endpoint:"
+      }
+    ]
+  },
+  "python-schema": {
+    "cases": [
+      {
+        "line": 14,
+        "name": "test_case"
+      },
+      {
+        "line": 34,
+        "name": "test_typed"
+      },
+      {
+        "line": 52,
+        "name": "test_partial"
+      },
+      {
+        "line": 70,
+        "name": "test_tombstones"
+      },
+      {
+        "line": 82,
+        "name": "test_utc_clock_never_normalizes_out_of_profile_times"
+      },
+      {
+        "line": 90,
+        "name": "test_integral_numbers_are_returned_in_integer_form"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 83,
+        "path": "src/fjell_schema/__init__.py",
+        "sha256": "7e8f79e62556933cf515fed6525109146de410e983f85be707746040eaea067e",
+        "symbol": "domain",
+        "text": "def domain(raw: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 175,
+        "path": "src/fjell_schema/__init__.py",
+        "sha256": "8e63492eac41fbd05d706b5e95efd981d91e87df36d57aa59baaa0290582fb62",
+        "symbol": "key",
+        "text": "def key(d: Record, v: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 204,
+        "path": "src/fjell_schema/__init__.py",
+        "sha256": "431d76aca904b9c98f571fc251b819b00fc300ad182ba154b8388592917339f0",
+        "symbol": "item",
+        "text": "def item(d: Record, raw: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 236,
+        "path": "src/fjell_schema/__init__.py",
+        "sha256": "8ac0aa9520906eee1cf3865ce46ac8800432f5fa06c531641e9081e7247b1e1c",
+        "symbol": "snapshot",
+        "text": "def snapshot(d: Record, raw: Any) -> list[Record]:"
+      },
+      {
+        "kind": "declaration",
+        "line": 250,
+        "path": "src/fjell_schema/__init__.py",
+        "sha256": "79e6748335017a3d73c8787adee49fb737f34f8a0d85a32052a018477af8f5d2",
+        "symbol": "project",
+        "text": "def project(d: Record, raw: Any, view: str) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 262,
+        "path": "src/fjell_schema/__init__.py",
+        "sha256": "f04885dabcae93d5365f62025defcfc6625799f83eadecf93aabdb3fa51e9a70",
+        "symbol": "patch",
+        "text": "def patch(d: Record, raw: Any, changes: Any, writable: Sequence[str]) -> Record:"
+      }
+    ]
+  },
+  "python-store-codec": {
+    "cases": [
+      {
+        "line": 23,
+        "name": "test_wire"
+      },
+      {
+        "line": 39,
+        "name": "test_rejects_storage"
+      },
+      {
+        "line": 44,
+        "name": "test_foreign_wrong_and_long"
+      },
+      {
+        "line": 63,
+        "name": "test_invalid_scopes"
+      },
+      {
+        "line": 68,
+        "name": "test_pages_and_metrics"
+      },
+      {
+        "line": 95,
+        "name": "test_snapshot"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 35,
+        "path": "src/fjell_store_codec/__init__.py",
+        "sha256": "764183a753bbe1a30d763cef96b8f5fd08252db0fa564752609d532afbcbfc2a",
+        "symbol": "StoreCodec",
+        "text": "class StoreCodec:"
+      },
+      {
+        "kind": "declaration",
+        "line": 25,
+        "path": "src/fjell_store_codec/__init__.py",
+        "sha256": "9013575321156877b2711f86b4aea7201d694822b4ffa2afa00533a95d53767d",
+        "symbol": "Packet",
+        "text": "class Packet:"
+      },
+      {
+        "kind": "declaration",
+        "line": 18,
+        "path": "src/fjell_store_codec/__init__.py",
+        "sha256": "98fc5c00c4362ad2094b95fc1b245b07b8a22e3f98dd9339b5c6c6a074ad233f",
+        "symbol": "label",
+        "text": "def label(value: str) -> str:"
+      }
+    ]
+  },
+  "python-streamlit": {
+    "cases": [
+      {
+        "line": 34,
+        "name": "test_read_boundary"
+      },
+      {
+        "line": 45,
+        "name": "test_writes_are_explicit_and_patch_only_the_view"
+      },
+      {
+        "line": 67,
+        "name": "test_losing_edit_is_not_retried"
+      },
+      {
+        "line": 79,
+        "name": "test_change_of_hidden_field_still_invalidates_a_form"
+      },
+      {
+        "line": 90,
+        "name": "test_new_scope_or_actor_cannot_inherit_a_submit"
+      },
+      {
+        "line": 102,
+        "name": "test_bad_configuration_refuses_before_fetch"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 79,
+        "path": "src/fjell_streamlit/__init__.py",
+        "sha256": "522631f64bcb25832be5f75dfcc1fde8fc26e68bfed5a026cdcf051ecfe31279",
+        "symbol": "ItemPanel",
+        "text": "class ItemPanel:"
+      },
+      {
+        "kind": "declaration",
+        "line": 35,
+        "path": "src/fjell_streamlit/__init__.py",
+        "sha256": "72ccb6c273bb36e327e98f45523008cbd0011501a0e49d0856895aafbf4c897c",
+        "symbol": "Access",
+        "text": "class Access:"
+      },
+      {
+        "kind": "declaration",
+        "line": 23,
+        "path": "src/fjell_streamlit/__init__.py",
+        "sha256": "c29f9e943b868593d67be35010883f5e20b890cef49598082c1484ec96fb8948",
+        "symbol": "Status",
+        "text": "class Status(StrEnum):"
+      }
+    ]
+  },
+  "python-sync": {
+    "cases": [
+      {
+        "line": 28,
+        "name": "test_offline"
+      },
+      {
+        "line": 55,
+        "name": "test_replay"
+      },
+      {
+        "line": 73,
+        "name": "test_validation"
+      },
+      {
+        "line": 104,
+        "name": "test_coupled_values"
+      },
+      {
+        "line": 126,
+        "name": "test_sqlite_race_and_disconnect"
+      },
+      {
+        "line": 144,
+        "name": "test_reject_inconsistent_saved_receipts"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 41,
+        "path": "src/fjell_sync/__init__.py",
+        "sha256": "cbd386ed2c714f542fc19b8017471594a651b782cdafaca4509458cef6d90cce",
+        "symbol": "start",
+        "text": "def start(d: Record, scope: str, raw: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 174,
+        "path": "src/fjell_sync/__init__.py",
+        "sha256": "de45256932543536fff34550ef8861662567c8a971055d83781d58f6e9ebd4f2",
+        "symbol": "checkout",
+        "text": "def checkout(d: Record, s: Record, g: Record) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 185,
+        "path": "src/fjell_sync/__init__.py",
+        "sha256": "5456ccc2ed0c957bf8dfc085a783bb562b21aa40fbe59f7b665c45d5a2842cfa",
+        "symbol": "edit",
+        "text": "def edit(copy: Record, operation: str, changes: Record) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 213,
+        "path": "src/fjell_sync/__init__.py",
+        "sha256": "24c21464ad0818450e0f777dc5442493bec163ca584d31816815fca5baef456c",
+        "symbol": "reconcile",
+        "text": "def reconcile(d: Record, s: Record, request: Record, g: Record, at: str) -> Record:"
+      }
+    ]
+  },
+  "python-time": {
+    "cases": [
+      {
+        "line": 21,
+        "name": "test_at"
+      },
+      {
+        "line": 26,
+        "name": "test_segments"
+      },
+      {
+        "line": 48,
+        "name": "test_replay_and_closed_graph"
+      },
+      {
+        "line": 74,
+        "name": "test_finite_correction"
+      },
+      {
+        "line": 88,
+        "name": "test_midnight_spelling_in_event"
+      },
+      {
+        "line": 93,
+        "name": "test_bounded_corrections_and_reversed_intervals"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 75,
+        "path": "src/fjell_time/__init__.py",
+        "sha256": "b92bd0d05087ec1318acb24f6a63bb37977d75eab37085e575018c5199c06323",
+        "symbol": "history",
+        "text": "def history(d: Record, scope: str, raw: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 116,
+        "path": "src/fjell_time/__init__.py",
+        "sha256": "cb61ee81b1cccd34c77a29d14cd1ccfccfbe63b9ff74a1085c424d1fbd045513",
+        "symbol": "append",
+        "text": "def append(d: Record, h: Record, scope: str, raw: Any) -> Record:"
+      },
+      {
+        "kind": "declaration",
+        "line": 150,
+        "path": "src/fjell_time/__init__.py",
+        "sha256": "4984658e72e4c0899a8a4dbcdd921eba780137f9dfa11a219be3385d880072d4",
+        "symbol": "as_of",
+        "text": "def as_of("
+      },
+      {
+        "kind": "declaration",
+        "line": 157,
+        "path": "src/fjell_time/__init__.py",
+        "sha256": "5bf952e28fde8de9b198df34810a2283a0f6266e36e8b232b31c12722abf5a80",
+        "symbol": "snapshot_at",
+        "text": "def snapshot_at("
+      },
+      {
+        "kind": "declaration",
+        "line": 176,
+        "path": "src/fjell_time/__init__.py",
+        "sha256": "cf81f05889252b74e5898e8cdf6cc94da07b522385bda8e2c5590f7766d78654",
+        "symbol": "timeline",
+        "text": "def timeline("
+      }
+    ]
+  },
+  "python-types": {
+    "cases": [
+      {
+        "line": 14,
+        "name": "test_portable_keys"
+      },
+      {
+        "line": 25,
+        "name": "test_invalid_keys"
+      },
+      {
+        "line": 30,
+        "name": "test_child_depth_and_types"
+      },
+      {
+        "line": 43,
+        "name": "test_envelope_immutable"
+      },
+      {
+        "line": 65,
+        "name": "test_bad_snapshot"
+      },
+      {
+        "line": 83,
+        "name": "test_invalid_data"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 116,
+        "path": "src/fjell_types/__init__.py",
+        "sha256": "4858dfdfc4f7330d76a57c50663e6a18e9c7873a6808483f2a0e6648177da2cb",
+        "symbol": "Key",
+        "text": "class Key:"
+      },
+      {
+        "kind": "declaration",
+        "line": 103,
+        "path": "src/fjell_types/__init__.py",
+        "sha256": "df5df099de2170b1d0aeeeee98fef7702c81c12d7a872bb00ed71d6459b442b8",
+        "symbol": "Location",
+        "text": "class Location:"
+      },
+      {
+        "kind": "declaration",
+        "line": 223,
+        "path": "src/fjell_types/__init__.py",
+        "sha256": "5023c9df0ef2c3942ad942fdb876e4f1c8aa558c3d989cf3f8a00aee439b4796",
+        "symbol": "Item",
+        "text": "class Item:"
+      },
+      {
+        "kind": "declaration",
+        "line": 267,
+        "path": "src/fjell_types/__init__.py",
+        "sha256": "2112862962d5987220ab239eca6647087cd96ae4485e780331440506eccb8475",
+        "symbol": "loads",
+        "text": "def loads(text: str) -> list[Item]:"
+      },
+      {
+        "kind": "declaration",
+        "line": 275,
+        "path": "src/fjell_types/__init__.py",
+        "sha256": "06776e0110f0cd1cfd9ea092d7aa1277eccf325540aba6e81899fb60c928f88f",
+        "symbol": "dumps",
+        "text": "def dumps(items: Iterable[Item]) -> str:"
+      }
+    ]
+  },
+  "python-validation": {
+    "cases": [
+      {
+        "line": 18,
+        "name": "test_complete_and_cyclic"
+      },
+      {
+        "line": 34,
+        "name": "test_incomplete"
+      },
+      {
+        "line": 39,
+        "name": "test_owner_and_coordinate"
+      },
+      {
+        "line": 54,
+        "name": "test_page_boundaries"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 8,
+        "path": "src/fjell_validation/__init__.py",
+        "sha256": "95b5b8a60f0f8ddbcefd8cd93604a21cad4bad79787a6c1a36190220432d126b",
+        "symbol": "validate_coordinate",
+        "text": "def validate_coordinate(key: Key, coordinate: tuple[str, ...]) -> None:"
+      },
+      {
+        "kind": "declaration",
+        "line": 13,
+        "path": "src/fjell_validation/__init__.py",
+        "sha256": "470a572b7966ad98718cee8eee8c57e4aa11bc7a36adb5c1b8b95eff1f4654e1",
+        "symbol": "validate_result",
+        "text": "def validate_result(key: Key, item: Item | None) -> None:"
+      },
+      {
+        "kind": "declaration",
+        "line": 17,
+        "path": "src/fjell_validation/__init__.py",
+        "sha256": "a414c6ca5bf6e225612c622ca6ba61543eeafd57bd92fb6ded9d60a2b387729d",
+        "symbol": "same_identity",
+        "text": "def same_identity(expected: Item, replacement: Item) -> None:"
+      },
+      {
+        "kind": "declaration",
+        "line": 27,
+        "path": "src/fjell_validation/__init__.py",
+        "sha256": "f8b1411f9230e29b5a644b9307ec7e61683f34a796df1bd2afd1e538cd05c593",
+        "symbol": "validate_snapshot",
+        "text": "def validate_snapshot(items: Iterable[Item]) -> None:"
+      }
+    ]
+  },
+  "registry": {
+    "cases": [
+      {
+        "line": 7,
+        "name": "RegistryHub"
+      },
+      {
+        "line": 18,
+        "name": "registerRegistry"
+      },
+      {
+        "line": 19,
+        "name": "should register a registry using its type property"
+      },
+      {
+        "line": 26,
+        "name": "should throw error when registering duplicate type"
+      },
+      {
+        "line": 35,
+        "name": "should allow registering different types"
+      },
+      {
+        "line": 43,
+        "name": "should reject registering a registry already bound to another hub"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 21,
+        "path": "src/RegistryHub.ts",
+        "sha256": "3be9eeb793d284acc5ece4c7bf6831756e58bc2407d04b7438c32fdbaaf0e39f",
+        "symbol": "createRegistryHub",
+        "text": "export const createRegistryHub = (): RegistryHub => {"
+      },
+      {
+        "kind": "declaration",
+        "line": 51,
+        "path": "src/Registry.ts",
+        "sha256": "7d17e4175cd5fefe2c534412c8f249bd4612ed15ce0123561d2e9bee9003cca8",
+        "symbol": "createRegistry",
+        "text": "export const createRegistry = (type: string, registryHub?: RegistryHub): Registry => {"
+      },
+      {
+        "kind": "declaration",
+        "line": 19,
+        "path": "src/errors/RegistryHubError.ts",
+        "sha256": "1c43b24a35184b7c66b617c983ab5e711ff9decf41d0d37c0146b7c7d922172e",
+        "symbol": "DuplicateRegistryTypeError",
+        "text": "export class DuplicateRegistryTypeError extends RegistryHubError {"
+      }
+    ]
+  },
+  "rust": {
+    "cases": [
+      {
+        "line": 5,
+        "name": "domain_and_graph_share_types"
+      }
+    ],
+    "public": [
+      {
+        "kind": "file",
+        "path": "Cargo.toml",
+        "symbol": "Cargo.toml"
+      },
+      {
+        "kind": "file",
+        "path": "src/lib.rs",
+        "symbol": "src/lib.rs"
+      }
+    ]
+  },
+  "rust-bridge": {
+    "cases": [
+      {
+        "line": 8,
+        "name": "document_and_wrong_parent"
+      },
+      {
+        "line": 58,
+        "name": "memory"
+      },
+      {
+        "line": 63,
+        "name": "sqlite"
+      },
+      {
+        "line": 100,
+        "name": "compare_and_swap"
+      },
+      {
+        "line": 130,
+        "name": "cycles"
+      },
+      {
+        "line": 149,
+        "name": "resume_old_integral_plan"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 129,
+        "path": "src/lib.rs",
+        "sha256": "e8cc10dea0a66bbe517510727dfd52e6634f4b9853116809627f02b2e49df7f2",
+        "symbol": "plan",
+        "text": "pub fn plan(d: &Domain, raw: &V, target: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 249,
+        "path": "src/lib.rs",
+        "sha256": "006f1845b9eb7d5a3cfbb3a9aa0e67e73a8881da00c0e832fe1d5ba6776629d1",
+        "symbol": "advance",
+        "text": "pub fn advance(p: &V, store: &mut impl Store, prior: Option<&V>, limit: usize) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 285,
+        "path": "src/lib.rs",
+        "sha256": "514009eda5db41297f1edbdfc4c7675aad7ff04d5e60beeee3855c1956ad2f81",
+        "symbol": "verify",
+        "text": "pub fn verify(p: &V, target: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 271,
+        "path": "src/lib.rs",
+        "sha256": "1c9341dbd030be7b7556fd6d0622d89ab4036805b84d5b56e1d8a9228bd9cee9",
+        "symbol": "rollback",
+        "text": "pub fn rollback(p: &V, store: &mut impl Store, prior: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 306,
+        "path": "src/lib.rs",
+        "sha256": "29e0b779a4807412ba4e133ee601b035ceffcb59adf48e8157d94a2cead1eff3",
+        "symbol": "pack",
+        "text": "pub fn pack(d: &Domain, raw: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 328,
+        "path": "src/lib.rs",
+        "sha256": "6bf128680de6a83d8fcbf8c60d3138e7a5de8fc1959d0c0bd60050e46c8176d0",
+        "symbol": "unpack",
+        "text": "pub fn unpack(d: &Domain, raw: &V) -> Result<Vec<V>> {"
+      }
+    ]
+  },
+  "rust-cache": {
+    "cases": [
+      {
+        "line": 41,
+        "name": "lru_and_expiry"
+      },
+      {
+        "line": 62,
+        "name": "invalidate_on_uncertain_writes"
+      },
+      {
+        "line": 83,
+        "name": "wrong_key"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 10,
+        "path": "src/lib.rs",
+        "sha256": "26aa1d7f0ff3f994cf5c45c75cf40424b9ad5407d4f5eddb32a874f7cca83bfe",
+        "symbol": "Cache",
+        "text": "pub struct Cache<R> {"
+      }
+    ]
+  },
+  "rust-client-api": {
+    "cases": [
+      {
+        "line": 17,
+        "name": "success_and_path_validation"
+      },
+      {
+        "line": 34,
+        "name": "mismatch_and_errors"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 9,
+        "path": "src/lib.rs",
+        "sha256": "8b79ece9800c6c09ef746348f23fa1eddca1940ef820749ddcb810c788557090",
+        "symbol": "Client",
+        "text": "pub struct Client<F> {"
+      }
+    ]
+  },
+  "rust-contracts": {
+    "cases": [
+      {
+        "line": 8,
+        "name": "transfer_and_historical_queries"
+      },
+      {
+        "line": 32,
+        "name": "equal_score_different_credit"
+      },
+      {
+        "line": 53,
+        "name": "empty_typed_and_multiset"
+      },
+      {
+        "line": 67,
+        "name": "overflows_and_paths"
+      },
+      {
+        "line": 89,
+        "name": "portable_order_and_integral_answers"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 180,
+        "path": "src/lib.rs",
+        "sha256": "223b21e6be0c395f74fd823e3f42b596023f772d4b7973b8fe9a474a56c29dc9",
+        "symbol": "facts",
+        "text": "pub fn facts(d: &Domain, raw: &V, contract: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 227,
+        "path": "src/lib.rs",
+        "sha256": "fce130b3c2dca50cd97de422ac3033b3857b7245ac84010a211c829fa7cc49cd",
+        "symbol": "verify",
+        "text": "pub fn verify(d: &Domain, contract: &V, answers: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 259,
+        "path": "src/lib.rs",
+        "sha256": "d13c68b6e9ad5e46c7f96b7fd3aad76cd6c35ac447b61b223ecf3414a4ff436a",
+        "symbol": "audit",
+        "text": "pub fn audit(d: &Domain, raw: &V, contract: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 263,
+        "path": "src/lib.rs",
+        "sha256": "b795ef4613527e20a1ad5b059e74441537f8b19e1ad74911a134c372bd016f3e",
+        "symbol": "compare",
+        "text": "pub fn compare(d: &Domain, before: &V, after: &V) -> Result<V> {"
+      }
+    ]
+  },
+  "rust-core": {
+    "cases": [
+      {
+        "line": 29,
+        "name": "copy_and_retry"
+      },
+      {
+        "line": 47,
+        "name": "missing_or_mismatch"
+      },
+      {
+        "line": 58,
+        "name": "source_changes_during_copy"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 6,
+        "path": "src/lib.rs",
+        "sha256": "11b3fea471c5962b2604737bbfe6896071d3cde9d592b30bb9fe80091ff51368",
+        "symbol": "Reader",
+        "text": "pub trait Reader {"
+      },
+      {
+        "kind": "declaration",
+        "line": 16,
+        "path": "src/lib.rs",
+        "sha256": "c2e3926e3828e7c2ef636b10da1946bb015e436d69b6cc861221760726e2a723",
+        "symbol": "Collection",
+        "text": "pub trait Collection: Store {"
+      },
+      {
+        "kind": "declaration",
+        "line": 27,
+        "path": "src/lib.rs",
+        "sha256": "bfb7228c1e802224ebae134a321aae6dacd473c5cc22ad3a6fcb9cc4fc4639f7",
+        "symbol": "Store",
+        "text": "pub trait Store: Reader {"
+      },
+      {
+        "kind": "declaration",
+        "line": 49,
+        "path": "src/lib.rs",
+        "sha256": "55131d37e03e2fb8fc445a06543968ee6a1b11372cd3d3e3fc7e413a92b72a62",
+        "symbol": "copy_verified",
+        "text": "pub fn copy_verified("
+      }
+    ]
+  },
+  "rust-graph-api": {
+    "cases": [
+      {
+        "line": 20,
+        "name": "shared_example_and_local_authorization"
+      },
+      {
+        "line": 37,
+        "name": "typescript_conformance"
+      },
+      {
+        "line": 76,
+        "name": "per_parent_pages_and_visibility_before_paging"
+      },
+      {
+        "line": 117,
+        "name": "filter_number_types_and_missing_values"
+      },
+      {
+        "line": 150,
+        "name": "references_must_match_declared_type"
+      },
+      {
+        "line": 168,
+        "name": "reject_invalid_schemas_and_server_limits"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 239,
+        "path": "src/lib.rs",
+        "sha256": "79fab3e348037e7220a0559efa222f602200a4bc85171b7d7f41efb199d2c8e3",
+        "symbol": "Graph",
+        "text": "pub struct Graph {"
+      }
+    ]
+  },
+  "rust-graph-planner": {
+    "cases": [
+      {
+        "line": 10,
+        "name": "matches_graph_api"
+      },
+      {
+        "line": 47,
+        "name": "preflight"
+      },
+      {
+        "line": 71,
+        "name": "policy_and_paging"
+      },
+      {
+        "line": 125,
+        "name": "reject_bad_reader_and_query"
+      },
+      {
+        "line": 144,
+        "name": "field_literal_and_graph_mode"
+      },
+      {
+        "line": 167,
+        "name": "one_snapshot_per_query"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 276,
+        "path": "src/lib.rs",
+        "sha256": "ff6f76608f10ac7eec438219a0c4bc27f5563a2b413cc4c5a3383f2f8a877316",
+        "symbol": "explain",
+        "text": "pub fn explain(d: &Domain, config: &V, q: &V, limits: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 421,
+        "path": "src/lib.rs",
+        "sha256": "d73fb0592c08d127ac1d64d2b0a7be329b616104f043b9b396ce79b3d488f601",
+        "symbol": "execute",
+        "text": "pub fn execute(d: &Domain, config: &V, q: &V, reader: &mut impl Reader, limits: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 447,
+        "path": "src/lib.rs",
+        "sha256": "b1698b491445b5d3ca8b3d9455e85ad4625be1a2576f6cca6c51dc74256057c4",
+        "symbol": "memory",
+        "text": "pub fn memory<F: Fn(&V) -> bool>(d: &Domain, raw: &V, allow: F) -> Result<Memory<F>> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 21,
+        "path": "src/lib.rs",
+        "sha256": "11b3fea471c5962b2604737bbfe6896071d3cde9d592b30bb9fe80091ff51368",
+        "symbol": "Reader",
+        "text": "pub trait Reader {"
+      }
+    ]
+  },
+  "rust-http-api": {
+    "cases": [
+      {
+        "line": 15,
+        "name": "paths_are_root_first_and_typed"
+      },
+      {
+        "line": 36,
+        "name": "private_responses_and_bad_coordinates"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 6,
+        "path": "src/lib.rs",
+        "sha256": "38b3bd234dd28ab1ed0f69fd76c382837f444621ff7fd9953480d66de74baeea",
+        "symbol": "IdType",
+        "text": "pub enum IdType {"
+      },
+      {
+        "kind": "declaration",
+        "line": 11,
+        "path": "src/lib.rs",
+        "sha256": "931c4bb9e556c69b20a35340772a9069d0ca85ae5515fea46356ff5f6747eacb",
+        "symbol": "Segment",
+        "text": "pub struct Segment {"
+      },
+      {
+        "kind": "declaration",
+        "line": 49,
+        "path": "src/lib.rs",
+        "sha256": "058616217eeccd35fdcc8dfd931430fdf0fde2ff229782abb3419fecb9a51cbe",
+        "symbol": "Route",
+        "text": "pub struct Route(Vec<Segment>);"
+      },
+      {
+        "kind": "declaration",
+        "line": 94,
+        "path": "src/lib.rs",
+        "sha256": "c6285185ebc7841cad5ec9f0bd7552472df4579cf8f8b07ecf8e7df5931654ba",
+        "symbol": "Response",
+        "text": "pub struct Response {"
+      }
+    ]
+  },
+  "rust-lib": {
+    "cases": [
+      {
+        "line": 56,
+        "name": "lifecycle_and_listing"
+      },
+      {
+        "line": 62,
+        "name": "policy_rejections_and_permitted_change"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 9,
+        "path": "src/lib.rs",
+        "sha256": "2fa1277b8d3a5da854446b04182bef9ac26f4c6317c97ffcaf5ea5e28b57e31d",
+        "symbol": "MemoryStore",
+        "text": "pub struct MemoryStore(HashMap<Key, Item>);"
+      },
+      {
+        "kind": "declaration",
+        "line": 74,
+        "path": "src/lib.rs",
+        "sha256": "252ca7bd94e5a7765e7897e15f80809062257664e6867fa629d4a7cb4e2218e4",
+        "symbol": "Library",
+        "text": "pub struct Library<S, P> {"
+      }
+    ]
+  },
+  "rust-lib-duckdb": {
+    "cases": [
+      {
+        "line": 23,
+        "name": "capture_and_reopen"
+      },
+      {
+        "line": 82,
+        "name": "closed_editions_and_empty_sets"
+      },
+      {
+        "line": 97,
+        "name": "partial_failure_rolls_back_the_header_and_items"
+      },
+      {
+        "line": 115,
+        "name": "safe_totals"
+      },
+      {
+        "line": 138,
+        "name": "detect_damage"
+      },
+      {
+        "line": 160,
+        "name": "one_winner_for_concurrent_captures"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 16,
+        "path": "src/lib.rs",
+        "sha256": "91ad1dbadd5d3cba3a0020985a912619bdc13f21fe55e96db3bda51e31f69f39",
+        "symbol": "DuckArchive",
+        "text": "pub struct DuckArchive {"
+      },
+      {
+        "kind": "declaration",
+        "line": 79,
+        "path": "src/lib.rs",
+        "sha256": "3139a7ffa3f99349355354cb2a65a29b2dbe1dde2d820750eeafd7f28076c242",
+        "symbol": "Edition",
+        "text": "pub struct Edition<'a> {"
+      }
+    ]
+  },
+  "rust-lib-firestore": {
+    "cases": [
+      {
+        "line": 27,
+        "name": "real_loopback_storage"
+      },
+      {
+        "line": 81,
+        "name": "scope_preconditions_and_access_errors"
+      },
+      {
+        "line": 125,
+        "name": "changed_update_time_blocks_replace_and_delete"
+      },
+      {
+        "line": 177,
+        "name": "reject_truncated_or_misrouted_documents"
+      },
+      {
+        "line": 203,
+        "name": "concurrent_changes_are_preserved_by_the_service"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 14,
+        "path": "src/lib.rs",
+        "sha256": "5a61b12b11565e5dba31afe6594bebb543941cc3019ff0c904a35b77b5a6f6cb",
+        "symbol": "Firestore",
+        "text": "pub struct Firestore<F> {"
+      }
+    ]
+  },
+  "rust-lib-fs": {
+    "cases": [
+      {
+        "line": 40,
+        "name": "portable_files_and_collision"
+      },
+      {
+        "line": 56,
+        "name": "concurrent_creates_keep_one_winner"
+      },
+      {
+        "line": 82,
+        "name": "shared_path_and_reopen"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 30,
+        "path": "src/lib.rs",
+        "sha256": "ea64233fa65209fa7a80d450e63c0b70f09cfed83a8d828585d324a65bfa79bc",
+        "symbol": "FileStore",
+        "text": "pub struct FileStore(std::path::PathBuf);"
+      },
+      {
+        "kind": "declaration",
+        "line": 12,
+        "path": "src/lib.rs",
+        "sha256": "8e88c1cb37d047c398cd590ef3306a4cdd924bd513dc33394ff4c30b42e14eba",
+        "symbol": "save_snapshot",
+        "text": "pub fn save_snapshot(path: &Path, items: &[Item]) -> Result<()> {"
+      }
+    ]
+  },
+  "rust-lib-gcs": {
+    "cases": [
+      {
+        "line": 27,
+        "name": "real_loopback_storage"
+      },
+      {
+        "line": 88,
+        "name": "object_name_generation_and_access_errors"
+      },
+      {
+        "line": 113,
+        "name": "changed_generation_is_a_conflict"
+      },
+      {
+        "line": 143,
+        "name": "reject_inconsistent_storage"
+      },
+      {
+        "line": 162,
+        "name": "concurrent_changes_are_preserved_by_the_service"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 13,
+        "path": "src/lib.rs",
+        "sha256": "2e41e19a4d7a45dac07472e73647048c852aa4b98fcda19d099b581592447822",
+        "symbol": "Gcs",
+        "text": "pub struct Gcs<F> {"
+      }
+    ]
+  },
+  "rust-lib-mongodb": {
+    "cases": [
+      {
+        "line": 51,
+        "name": "store_contract"
+      },
+      {
+        "line": 87,
+        "name": "concurrent_create_and_compare"
+      },
+      {
+        "line": 126,
+        "name": "indexed_direct_children"
+      },
+      {
+        "line": 174,
+        "name": "reject_misplaced_or_damaged_records"
+      },
+      {
+        "line": 204,
+        "name": "integers_and_unrelated_unique_index"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 51,
+        "path": "src/lib.rs",
+        "sha256": "f3372e63b6b0396c4506428a4deaa270db0f9f5e63b54df0c5d48ebf77cbc0bd",
+        "symbol": "MongoStore",
+        "text": "pub struct MongoStore {"
+      }
+    ]
+  },
+  "rust-lib-redis": {
+    "cases": [
+      {
+        "line": 49,
+        "name": "store_contract"
+      },
+      {
+        "line": 84,
+        "name": "concurrent_create_and_compare"
+      },
+      {
+        "line": 122,
+        "name": "expiry_and_permanent_records"
+      },
+      {
+        "line": 157,
+        "name": "malformed_and_misrouted"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 24,
+        "path": "src/lib.rs",
+        "sha256": "ac46c693e760786869ead0fd106c0853b307711ad0f8950a4befd69f1434c7e7",
+        "symbol": "RedisStore",
+        "text": "pub struct RedisStore<C> {"
+      }
+    ]
+  },
+  "rust-lib-sql": {
+    "cases": [
+      {
+        "line": 59,
+        "name": "sqlite"
+      },
+      {
+        "line": 73,
+        "name": "postgres_temp"
+      },
+      {
+        "line": 90,
+        "name": "preserve_noncanonical_json_on_conditional_write"
+      },
+      {
+        "line": 109,
+        "name": "sql_numeric_reencoding_preserves_guards"
+      },
+      {
+        "line": 144,
+        "name": "independent_connections_and_conflicting_revisions"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 47,
+        "path": "src/lib.rs",
+        "sha256": "b1793720d6396b73c78296425fa387b2f9afb6d47b738fbe769db0b0852327b9",
+        "symbol": "SqliteStore",
+        "text": "pub struct SqliteStore<'a>(pub &'a rusqlite::Connection);"
+      },
+      {
+        "kind": "declaration",
+        "line": 173,
+        "path": "src/lib.rs",
+        "sha256": "78867e3af88d1b6bc2cf1115f347b29e7f6b87a56e4a85b7ef146e8e202fd9eb",
+        "symbol": "PostgresStore",
+        "text": "pub struct PostgresStore<'a, C: postgres::GenericClient>(pub &'a mut C);"
+      }
+    ]
+  },
+  "rust-logging": {
+    "cases": [
+      {
+        "line": 18,
+        "name": "log_only_the_two_labels"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 5,
+        "path": "src/lib.rs",
+        "sha256": "1deeabde04f23c69806ed8b5301c52f7e46796c703629d42f0383e0af64cca0c",
+        "symbol": "Operation",
+        "text": "pub enum Operation {"
+      },
+      {
+        "kind": "declaration",
+        "line": 24,
+        "path": "src/lib.rs",
+        "sha256": "a991e0281ea472adab88b03062420ee46cacacf26d7b02c4008186762f08d384",
+        "symbol": "Outcome",
+        "text": "pub enum Outcome {"
+      },
+      {
+        "kind": "declaration",
+        "line": 45,
+        "path": "src/lib.rs",
+        "sha256": "16b500ba718ae4b74d2f3a45c1db2b9a4ad8bb8757769a76b8dc915b8d5c06fa",
+        "symbol": "emit",
+        "text": "pub fn emit(operation: Operation, outcome: Outcome) {"
+      }
+    ]
+  },
+  "rust-registry": {
+    "cases": [
+      {
+        "line": 14,
+        "name": "dispatch_and_reject_mismatches"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 9,
+        "path": "src/lib.rs",
+        "sha256": "2ad9eb92fb4046cbf82a9b9f9336140932e97e43e305b64b4a749b2ba3f15363",
+        "symbol": "Registry",
+        "text": "pub struct Registry<'a>(HashMap<Vec<String>, Box<dyn Reader + 'a>>);"
+      }
+    ]
+  },
+  "rust-router": {
+    "cases": [
+      {
+        "line": 31,
+        "name": "before_lookup_and_absence"
+      },
+      {
+        "line": 45,
+        "name": "projections_and_independent_reference_grants"
+      },
+      {
+        "line": 76,
+        "name": "bad_projection_or_reader"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 12,
+        "path": "src/lib.rs",
+        "sha256": "f7a765fd6b773ee9823a2fc9c04696799565593bd89a9000e8bd70f04cad99be",
+        "symbol": "Endpoint",
+        "text": "pub struct Endpoint<R, F> {"
+      }
+    ]
+  },
+  "rust-schema": {
+    "cases": [
+      {
+        "line": 7,
+        "name": "vectors"
+      },
+      {
+        "line": 31,
+        "name": "nested_zero"
+      },
+      {
+        "line": 55,
+        "name": "projection_and_authorized_patch"
+      },
+      {
+        "line": 79,
+        "name": "leap_and_optional"
+      },
+      {
+        "line": 92,
+        "name": "integral_values_have_one_representation"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 18,
+        "path": "src/lib.rs",
+        "sha256": "fea419c49ed1117a9c961d8e6a2d5941eb70cae970cbf061b45b6ad27d2797f8",
+        "symbol": "Domain",
+        "text": "pub struct Domain(V);"
+      },
+      {
+        "kind": "declaration",
+        "line": 127,
+        "path": "src/lib.rs",
+        "sha256": "5c307feb8c6d96942f19d68be6388333e36a2f20247844ae1b10bef533cc0601",
+        "symbol": "domain",
+        "text": "pub fn domain(x: &V) -> Result<Domain> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 228,
+        "path": "src/lib.rs",
+        "sha256": "2c10996fc561b2bfef4885736a79bf84d74ac25d1639ad0520c69eaee091eb8b",
+        "symbol": "key",
+        "text": "pub fn key(d: &Domain, x: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 258,
+        "path": "src/lib.rs",
+        "sha256": "099d9b336be8ef390dc1dbf7dad70fa9aed75996bc2a8e7570d72754b4b2f8f5",
+        "symbol": "item",
+        "text": "pub fn item(d: &Domain, x: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 333,
+        "path": "src/lib.rs",
+        "sha256": "f31bc39f05ee424e310d73816b70d8a09099c75ab40727ce758b9aa891e7d6c5",
+        "symbol": "project",
+        "text": "pub fn project(d: &Domain, raw: &V, view: &str) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 348,
+        "path": "src/lib.rs",
+        "sha256": "108e3400b9a261d0d9eb37e657465e4b190db84a44acf193d7a2900863169034",
+        "symbol": "patch",
+        "text": "pub fn patch(d: &Domain, raw: &V, changes: &V, writable: &[&str]) -> Result<V> {"
+      }
+    ]
+  },
+  "rust-store-codec": {
+    "cases": [
+      {
+        "line": 24,
+        "name": "reference_bytes"
+      },
+      {
+        "line": 47,
+        "name": "reject_bad_input"
+      },
+      {
+        "line": 88,
+        "name": "scope_pages_metrics"
+      },
+      {
+        "line": 126,
+        "name": "closed_imports"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 37,
+        "path": "src/lib.rs",
+        "sha256": "4e002a43389579bca7d804e08ffaf58609272c3e57c82aa6972eb3af90706902",
+        "symbol": "StoreCodec",
+        "text": "pub struct StoreCodec {"
+      },
+      {
+        "kind": "declaration",
+        "line": 27,
+        "path": "src/lib.rs",
+        "sha256": "72eeecc9e66b97f8c77e92aff891311ff629e68c7db5d4de8217c20e0f10f925",
+        "symbol": "Packet",
+        "text": "pub struct Packet {"
+      },
+      {
+        "kind": "declaration",
+        "line": 15,
+        "path": "src/lib.rs",
+        "sha256": "55ab8e34888c108585f8c7efa2a476940da77a611756ca047da60bad1eaed59f",
+        "symbol": "label",
+        "text": "pub fn label(value: &str) -> Result<&str> {"
+      }
+    ]
+  },
+  "rust-sync": {
+    "cases": [
+      {
+        "line": 11,
+        "name": "offline_steps"
+      },
+      {
+        "line": 44,
+        "name": "replay_and_rejection"
+      },
+      {
+        "line": 96,
+        "name": "coupled_fields"
+      },
+      {
+        "line": 124,
+        "name": "validate_saved_receipts_and_distinct_actors"
+      },
+      {
+        "line": 169,
+        "name": "full_valid_journal_accepts_duplicate_only"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 75,
+        "path": "src/lib.rs",
+        "sha256": "683587ee06cd26f9b923053d37bad4dcd51e87bd8341ce22628a2cbb7dad611f",
+        "symbol": "start",
+        "text": "pub fn start(d: &Domain, scope: &str, raw: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 206,
+        "path": "src/lib.rs",
+        "sha256": "889159c38d3109b9804fe967706fdc4d93399c43389c74ab383d7c69e634c307",
+        "symbol": "checkout",
+        "text": "pub fn checkout(d: &Domain, s: &V, g: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 214,
+        "path": "src/lib.rs",
+        "sha256": "be1de7422debf59d61b30885f88c8a8cb8ba7df6e17122ee4ac4a47c5fc67ea6",
+        "symbol": "edit",
+        "text": "pub fn edit(copy: &V, op: &str, changes: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 235,
+        "path": "src/lib.rs",
+        "sha256": "8ecf2c1f73b40d5766fcfab89e7ba7c77e295cd1dcb1d91d0dd2dd69353222af",
+        "symbol": "reconcile",
+        "text": "pub fn reconcile(d: &Domain, s: &V, request: &V, g: &V, at: &str) -> Result<V> {"
+      }
+    ]
+  },
+  "rust-time": {
+    "cases": [
+      {
+        "line": 10,
+        "name": "beliefs"
+      },
+      {
+        "line": 57,
+        "name": "append_integrity"
+      },
+      {
+        "line": 92,
+        "name": "expiry"
+      },
+      {
+        "line": 116,
+        "name": "bounded_corrections_and_reversed_intervals"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 100,
+        "path": "src/lib.rs",
+        "sha256": "d3622ed8b08b9561b0ad5366755f5a17d6ec2e437b3cf5a43fd02ec59cd61893",
+        "symbol": "history",
+        "text": "pub fn history(d: &Domain, scope: &str, raw: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 138,
+        "path": "src/lib.rs",
+        "sha256": "136a77ce1695f3030181a3958cfc196a5aab2a3cd04884881c27beb543f21100",
+        "symbol": "append",
+        "text": "pub fn append(d: &Domain, h: &V, scope: &str, c: &V) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 170,
+        "path": "src/lib.rs",
+        "sha256": "3a20e6878fee574155415db71e2983f6951342e258fe5f6c253335ab89268df9",
+        "symbol": "as_of",
+        "text": "pub fn as_of(d: &Domain, h: &V, scope: &str, k: &V, effective: &str, known_at: &str) -> Result<V> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 177,
+        "path": "src/lib.rs",
+        "sha256": "b09f7763968a74db49f883d339a25af1e38a1b896a3d7d712addf9fe9f8d59aa",
+        "symbol": "snapshot_at",
+        "text": "pub fn snapshot_at("
+      },
+      {
+        "kind": "declaration",
+        "line": 208,
+        "path": "src/lib.rs",
+        "sha256": "59bd9c167624d9325cb349024457918c5d4ab9cc714c42889f8446e0f07bb516",
+        "symbol": "timeline",
+        "text": "pub fn timeline("
+      }
+    ]
+  },
+  "rust-types": {
+    "cases": [
+      {
+        "line": 8,
+        "name": "key_corpus"
+      },
+      {
+        "line": 31,
+        "name": "document_contract"
+      },
+      {
+        "line": 66,
+        "name": "numeric_snapshot_equality_is_recursive_and_type_safe"
+      },
+      {
+        "line": 92,
+        "name": "managed_event_profile_uses_real_calendar_dates_and_exact_milliseconds"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 73,
+        "path": "src/lib.rs",
+        "sha256": "570576740bcf7e29e95c86f3e6b80e27ffab1af9e19747846d3e9787c9a68206",
+        "symbol": "Key",
+        "text": "pub struct Key {"
+      },
+      {
+        "kind": "declaration",
+        "line": 34,
+        "path": "src/lib.rs",
+        "sha256": "92f27d5d29e630c16be7a7af07d9627d55e6a4fd2d486704afeb49e04f2ed9ad",
+        "symbol": "Id",
+        "text": "pub enum Id {"
+      },
+      {
+        "kind": "declaration",
+        "line": 67,
+        "path": "src/lib.rs",
+        "sha256": "69c430dbe30bbfaeb72600c4cf312a22f77778c68d2a402dfbaf75e1b3c95c84",
+        "symbol": "Location",
+        "text": "pub struct Location {"
+      },
+      {
+        "kind": "declaration",
+        "line": 188,
+        "path": "src/lib.rs",
+        "sha256": "08bb70f777622afb0ac8e3d52ff1a3cba077c804b64046e9281a433180af8e5b",
+        "symbol": "Item",
+        "text": "pub struct Item {"
+      },
+      {
+        "kind": "declaration",
+        "line": 361,
+        "path": "src/lib.rs",
+        "sha256": "c1008809c8244f9654f66c3330db12a1ccab7b31897fa5d28922f81fe6d100df",
+        "symbol": "loads",
+        "text": "pub fn loads(text: &str) -> Result<Vec<Item>> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 372,
+        "path": "src/lib.rs",
+        "sha256": "dd8df013af3f580e0c0f376e6d4fd7e2650593e306a15456233c697aa603fc2e",
+        "symbol": "dumps",
+        "text": "pub fn dumps(items: &[Item]) -> Result<String> {"
+      }
+    ]
+  },
+  "rust-validation": {
+    "cases": [
+      {
+        "line": 8,
+        "name": "closed_snapshots"
+      },
+      {
+        "line": 22,
+        "name": "scope_and_identity"
+      },
+      {
+        "line": 39,
+        "name": "page_bounds"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 7,
+        "path": "src/lib.rs",
+        "sha256": "4314fc06074ca37c8e256a23589d42b28d11a503aaa47f13b2640af4942e7447",
+        "symbol": "validate_coordinate",
+        "text": "pub fn validate_coordinate(key: &Key, coordinate: &[&str]) -> Result<()> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 15,
+        "path": "src/lib.rs",
+        "sha256": "5ca33e2a59e96e7b1bac982f426f1f7bf228fce631e4c3c9088b6da40dd226e7",
+        "symbol": "validate_result",
+        "text": "pub fn validate_result(key: &Key, item: Option<&Item>) -> Result<()> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 32,
+        "path": "src/lib.rs",
+        "sha256": "10d2eb9148e635e79ef5c9d34724b5c98cc18c842e431e951fef52456800e960",
+        "symbol": "validate_snapshot",
+        "text": "pub fn validate_snapshot(items: &[Item]) -> Result<()> {"
+      },
+      {
+        "kind": "declaration",
+        "line": 18,
+        "path": "src/lib.rs",
+        "sha256": "a209ac111f481f93a942e778dd47c79e567cdb39b369d065e6ef187bf73fb4ae",
+        "symbol": "same_identity",
+        "text": "pub fn same_identity(expected: &Item, replacement: &Item) -> Result<()> {"
+      }
+    ]
+  },
+  "sample-app": {
+    "cases": [
+      {
+        "line": 7,
+        "name": "SampleApp"
+      },
+      {
+        "line": 19,
+        "name": "Constructor"
+      },
+      {
+        "line": 20,
+        "name": "should create SampleApp with default port"
+      },
+      {
+        "line": 28,
+        "name": "should create SampleApp with custom port"
+      },
+      {
+        "line": 37,
+        "name": "isDirectExecution"
+      },
+      {
+        "line": 38,
+        "name": "should return true for equivalent relative/absolute argv paths"
+      }
+    ],
+    "public": [
+      {
+        "kind": "directory",
+        "path": "src",
+        "symbol": "src"
+      },
+      {
+        "kind": "directory",
+        "path": "tests",
+        "symbol": "tests"
+      }
+    ]
+  },
+  "schema": {
+    "cases": [
+      {
+        "line": 35,
+        "name": "typed ordered identity is collision free across delimiters, parents and id types"
+      },
+      {
+        "line": 53,
+        "name": "authorized changes preserve private fields and do not mutate inputs"
+      },
+      {
+        "line": 71,
+        "name": "timestamps, tombstones and scalar limits"
+      },
+      {
+        "line": 87,
+        "name": "return normalized integer zero without mutating the input"
+      },
+      {
+        "line": 100,
+        "name": "patch expects an explicit list of writable names"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 119,
+        "path": "src/profile.ts",
+        "sha256": "5bc41988af585f03d98c397c5848645dcf8b6574dcbe8b0d9a6aca094432f201",
+        "symbol": "domain",
+        "text": "export function domain(raw: unknown): Domain {"
+      },
+      {
+        "kind": "declaration",
+        "line": 251,
+        "path": "src/profile.ts",
+        "sha256": "6ff73bc1f62a37c3b78296d0fa7a3daa37369378f48cc5bf7163aa402bc62178",
+        "symbol": "key",
+        "text": "export function key(d: Domain, v: unknown): Key {"
+      },
+      {
+        "kind": "declaration",
+        "line": 282,
+        "path": "src/profile.ts",
+        "sha256": "2d0c64f363610830a8a95046e65f5dda3ff430119a6eb3fcaf168492a1befac9",
+        "symbol": "item",
+        "text": "export function item(d: Domain, v: unknown): Snapshot {"
+      },
+      {
+        "kind": "declaration",
+        "line": 321,
+        "path": "src/profile.ts",
+        "sha256": "53184a6227642904d2320219bc7086b4e7034d5ef5a55f3c5deb8e1099ce7ad4",
+        "symbol": "snapshot",
+        "text": "export function snapshot(d: Domain, raw: unknown): Snapshot[] {"
+      },
+      {
+        "kind": "declaration",
+        "line": 339,
+        "path": "src/profile.ts",
+        "sha256": "ef42e0640ec20c86c93229995833866cf45caf8a7fddd964375d9ba6b559d435",
+        "symbol": "project",
+        "text": "export function project(d: Domain, raw: unknown, view: string): Projection {"
+      },
+      {
+        "kind": "declaration",
+        "line": 356,
+        "path": "src/profile.ts",
+        "sha256": "ec42ae20841be17f216aada0b95978aee6648c456ca150fb0c57298c80d68c0c",
+        "symbol": "patch",
+        "text": "export function patch("
+      }
+    ]
+  },
+  "specification": {
+    "cases": [],
+    "public": [
+      {
+        "kind": "file",
+        "path": "domain.schema.json",
+        "symbol": "domain.schema.json"
+      },
+      {
+        "kind": "file",
+        "path": "check.py",
+        "symbol": "check.py"
+      }
+    ]
+  },
+  "store-codec": {
+    "cases": [
+      {
+        "line": 22,
+        "name": "wire format is stable for both included domains, including escaped ids and a deleted record"
+      },
+      {
+        "line": 40,
+        "name": "a parser accepting input does not suffice to load it"
+      },
+      {
+        "line": 65,
+        "name": "neither the domain nor a mutable input escapes as authoritative state"
+      },
+      {
+        "line": 77,
+        "name": "distinct checked labels, group coordinates and bounded pages"
+      },
+      {
+        "line": 122,
+        "name": "the complete import checks parents and references, a single row checks only shape"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 86,
+        "path": "src/index.ts",
+        "sha256": "349b39ad82a097ac040a374cb4cab30bf5e45879d9c9d5aa20e157f5b37ad530",
+        "symbol": "StoreCodec",
+        "text": "export class StoreCodec {"
+      },
+      {
+        "kind": "declaration",
+        "line": 52,
+        "path": "src/index.ts",
+        "sha256": "95fd7b8c3d3331aca7b6605f74d0cfb6f4a87ef6835d0cd34965575e06cffae1",
+        "symbol": "Packet",
+        "text": "export interface Packet {"
+      },
+      {
+        "kind": "declaration",
+        "line": 66,
+        "path": "src/index.ts",
+        "sha256": "1465a7e740d85fdbfaa91bb998c3b40db9bdf766e18398f97034bd7587c1c4a2",
+        "symbol": "label",
+        "text": "export function label(value: unknown): string {"
+      }
+    ]
+  },
+  "studio": {
+    "cases": [
+      {
+        "line": 60,
+        "name": "mutating a scenario never rewrites either fixture"
+      },
+      {
+        "line": 217,
+        "name": "SQLite transaction abort leaves the whole prior statement intact"
+      },
+      {
+        "line": 234,
+        "name": "the same local ID under two accounts stays distinct"
+      },
+      {
+        "line": 252,
+        "name": "all eighteen native examples link to exact immutable sources"
+      },
+      {
+        "line": 277,
+        "name": "single document build with bundled font, credits and no external dependencies"
+      },
+      {
+        "line": 288,
+        "name": "an exported Doctor project is detached from subsequent journeys"
+      }
+    ],
+    "public": [
+      {
+        "kind": "file",
+        "path": "src/engine.ts",
+        "symbol": "src/engine.ts"
+      },
+      {
+        "kind": "file",
+        "path": "src/catalog.ts",
+        "symbol": "src/catalog.ts"
+      }
+    ]
+  },
+  "sync": {
+    "cases": [
+      {
+        "line": 16,
+        "name": "portable offline series includes replay, stale edits, opt-in merge, ABA and no-op"
+      },
+      {
+        "line": 44,
+        "name": "replay after later changes returns the original outcome without another write"
+      },
+      {
+        "line": 70,
+        "name": "untrusted envelope, unauthorized field, lifecycle and server clock"
+      },
+      {
+        "line": 108,
+        "name": "explicit guard couples balance and currency without exposing category"
+      },
+      {
+        "line": 141,
+        "name": "reject partial or inconsistent saved receipts before replaying a reply"
+      },
+      {
+        "line": 181,
+        "name": "an actor"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 97,
+        "path": "src/index.ts",
+        "sha256": "06cb9d0d70bbf65f93d819a9a76f19ed964772b812415abe58c8667043f417fe",
+        "symbol": "start",
+        "text": "export function start(d: Domain, scope: string, raw: unknown): State {"
+      },
+      {
+        "kind": "declaration",
+        "line": 233,
+        "path": "src/index.ts",
+        "sha256": "873ca55847b41d38c36a17b4656380bc2fbaf7a707a3e6f32d044e2b4af275f0",
+        "symbol": "checkout",
+        "text": "export function checkout(d: Domain, s: State, g: Grant): Checkout {"
+      },
+      {
+        "kind": "declaration",
+        "line": 243,
+        "path": "src/index.ts",
+        "sha256": "3c4747797c253ac348c91d81969355bc8ad8ec4072b8fd7a1f31bb49f1e42587",
+        "symbol": "edit",
+        "text": "export function edit(copy: Checkout, id: string, changes: Change): Edit {"
+      },
+      {
+        "kind": "declaration",
+        "line": 278,
+        "path": "src/index.ts",
+        "sha256": "e712adf29caa3f18bca6af73b34e5a80a77a395a4dd2aca2a2cd6fa8b787c763",
+        "symbol": "reconcile",
+        "text": "export function reconcile("
+      }
+    ]
+  },
+  "time": {
+    "cases": [
+      {
+        "line": 20,
+        "name": "gaps, backdated corrections, future changes, and schedule deletion"
+      },
+      {
+        "line": 46,
+        "name": "delivery, ownership and closed history checks"
+      },
+      {
+        "line": 84,
+        "name": "a finite correction expires and reveals the prior belief"
+      },
+      {
+        "line": 97,
+        "name": "a prior version returns after a bounded correction expires"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 117,
+        "path": "src/index.ts",
+        "sha256": "7e3f429079333737cd37d27dbf6ced50526d9890b3fe93eb381f090241ed302e",
+        "symbol": "history",
+        "text": "export function history(d: Domain, scope: string, raw: unknown): History {"
+      },
+      {
+        "kind": "declaration",
+        "line": 159,
+        "path": "src/index.ts",
+        "sha256": "57ea2cc3148b4a22cbc6e1266da96e43d31ba5892f48930d3d2f39acbdb4c909",
+        "symbol": "append",
+        "text": "export function append("
+      },
+      {
+        "kind": "declaration",
+        "line": 186,
+        "path": "src/index.ts",
+        "sha256": "32588cb912dbdda1cc6b5bc11396775fd6e66eeebd0b704b50f346ac16848bda",
+        "symbol": "asOf",
+        "text": "export function asOf("
+      },
+      {
+        "kind": "declaration",
+        "line": 198,
+        "path": "src/index.ts",
+        "sha256": "504de09a8cc4e6ab4aaf8bf914a74ddc33555abcca12503b47a9cc5d937c094f",
+        "symbol": "snapshotAt",
+        "text": "export function snapshotAt("
+      },
+      {
+        "kind": "declaration",
+        "line": 244,
+        "path": "src/index.ts",
+        "sha256": "d28d4aa7c7108ca218dd4454286e2a4bb36a9207e61c8b7aafee4205f0620ce0",
+        "symbol": "timeline",
+        "text": "export function timeline("
+      }
+    ]
+  },
+  "types": {
+    "cases": [
+      {
+        "line": 13,
+        "name": "keys"
+      },
+      {
+        "line": 14,
+        "name": "UUID type"
+      },
+      {
+        "line": 15,
+        "name": "should accept valid UUID format"
+      },
+      {
+        "line": 29,
+        "name": "should handle UUID with different characters"
+      },
+      {
+        "line": 35,
+        "name": "PriKey interface"
+      },
+      {
+        "line": 36,
+        "name": "should create primary key with UUID"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 3,
+        "path": "src/key/Primary.ts",
+        "sha256": "f3e8fd73a58eba5f33d88117b7ee5e86950a82a3387791048f359b7fdd547aa0",
+        "symbol": "PriKey",
+        "text": "export interface PriKey<"
+      },
+      {
+        "kind": "declaration",
+        "line": 4,
+        "path": "src/key/Composite.ts",
+        "sha256": "6256ba95ce244e8217becb08c8b85f3e0eaf903d62ad17351b896002dcc48b52",
+        "symbol": "ComKey",
+        "text": "export interface ComKey<"
+      },
+      {
+        "kind": "declaration",
+        "line": 14,
+        "path": "src/item/Item.ts",
+        "sha256": "4824fcd573337b58cbbe0375149d6e07971bd706ff53c501197ca5112b039b1c",
+        "symbol": "Item",
+        "text": "export interface Item<S extends string = never,"
+      },
+      {
+        "kind": "declaration",
+        "line": 646,
+        "path": "src/operations/Operations.ts",
+        "sha256": "0ad5799b74059441887f00c1d32d27fe981b4694cceb4203456698a0ffa74f3d",
+        "symbol": "isPriKey",
+        "text": "export function isPriKey<S extends string>("
+      },
+      {
+        "kind": "declaration",
+        "line": 671,
+        "path": "src/operations/Operations.ts",
+        "sha256": "0a6d32aab2d85c077e3936db8dabf082345fc5c163dc00c213e002a293f6e73a",
+        "symbol": "isComKey",
+        "text": "export function isComKey<"
+      }
+    ]
+  },
+  "validation": {
+    "cases": [
+      {
+        "line": 12,
+        "name": "KeyValidator"
+      },
+      {
+        "line": 13,
+        "name": "validateKey"
+      },
+      {
+        "line": 14,
+        "name": "primary library (kta.length === 1)"
+      },
+      {
+        "line": 15,
+        "name": "should accept valid PriKey"
+      },
+      {
+        "line": 22,
+        "name": "should accept PriKey with UUID"
+      },
+      {
+        "line": 32,
+        "name": "should accept PriKey with number pk"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 307,
+        "path": "src/KeyValidator.ts",
+        "sha256": "a4c815ef923fa7fe263f336ac0adecfec3264b926abd05d7aa5d29c6c67de050",
+        "symbol": "validateComKey",
+        "text": "export const validateComKey = <"
+      }
+    ]
+  },
+  "vue": {
+    "cases": [
+      {
+        "line": 37,
+        "name": "the newest context wins even if a transport ignores cancellation"
+      },
+      {
+        "line": 66,
+        "name": "a same-key refresh replaces state and does not retry a failed request"
+      },
+      {
+        "line": 90,
+        "name": "invalid requests are blocked before I/O"
+      },
+      {
+        "line": 126,
+        "name": "a response can expose only the exact projected shape for this coordinate"
+      },
+      {
+        "line": 156,
+        "name": "a page never mixes teams, repeated identities, more than the limit or malformed rows"
+      },
+      {
+        "line": 177,
+        "name": "parents, page selection, reactivity and independent player lists"
+      }
+    ],
+    "public": [
+      {
+        "kind": "declaration",
+        "line": 225,
+        "path": "src/index.ts",
+        "sha256": "572a1c215ef8446ff205fc73602b70f2c4c5604b96e7ad9d861cd51b50e8780b",
+        "symbol": "useFjellView",
+        "text": "export function useFjellView("
+      },
+      {
+        "kind": "declaration",
+        "line": 249,
+        "path": "src/index.ts",
+        "sha256": "534cd7962a21cdd8f2f72a031985beab669b841863176078b1bb4fb14d7ba8a5",
+        "symbol": "useFjellPage",
+        "text": "export function useFjellPage("
+      }
+    ]
+  }
+}

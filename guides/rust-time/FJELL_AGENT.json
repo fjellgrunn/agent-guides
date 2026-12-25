@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-time",
+  "title": "Two clocks",
+  "role": "time",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-time",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.",
+    "skip": "Use a current-value lookup if a later correction is always meant to change the answer for every viewer.",
+    "boundary": "Document the time zone, exact boundary convention and tie rule. A last-updated timestamp alone cannot reconstruct a prior belief."
+  },
+  "integration": {
+    "surface": [
+      "history",
+      "append",
+      "as_of",
+      "snapshot_at",
+      "timeline"
+    ],
+    "approach": "Build the checked history before answering a time query. Exercise the instants on either side of a correction. Retain the event order and explicit knowledge cutoff when projecting a snapshot.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Record a fact effective on Monday, then append a correction learned on Friday that also applies to Monday. Query Monday using two knowledge cutoffs.",
+    "accept": "An earlier cutoff preserves the original belief. A later cutoff includes the correction without erasing the earlier observation.",
+    "reject": "Choose a cutoff immediately before the correction was recorded. If the new value appears, the query has used future knowledge.",
+    "report": "Return the four instants and two answers, with a check immediately on each boundary."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-time",
+    "revision": "5bf0231c92ef6163289b503f6c0c1421b7f4ccb4",
+    "referenceVersion": "0.1.0",
+    "path": "tests/ledger.rs",
+    "sha256": "958dd8d7f9881423a9c3b77f78bfd530e2a01e92ad8fbfaea3bd9c6c214096dc",
+    "url": "https://github.com/fjellgrunn/rust-time/blob/5bf0231c92ef6163289b503f6c0c1421b7f4ccb4/tests/ledger.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test ledger"
+    ]
+  },
+  "related": [
+    "rust-contracts",
+    "rust-lib-duckdb",
+    "rust-sync"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

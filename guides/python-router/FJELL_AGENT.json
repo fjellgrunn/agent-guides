@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-router",
+  "title": "HTTP endpoint",
+  "role": "express-router",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-router",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_router/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.",
+    "skip": "An existing handler with equivalent typed parsing and policy enforcement needs no second routing layer.",
+    "boundary": "Business policy belongs to the service. Installing routing or request-parsing middleware alone cannot enforce containment or projection."
+  },
+  "integration": {
+    "surface": [
+      "Endpoint"
+    ],
+    "approach": "Exercise Endpoint.get with a counting reader. Test access before lookup and check the projection of an allowed result. Independently deny a related record.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Read the principal from a trusted request context. Resolve the path and compare any body identity with it before dispatch.",
+    "accept": "The allowed route for A/0 reaches the correct operation and returns only the fields permitted by the response contract.",
+    "reject": "Send a body naming B/0 to the route for A/0. Observe a rejection and zero calls to the writer. Repeat without permission.",
+    "report": "Record the handler test, its response shape and call counts, including the denied path."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-router",
+    "revision": "7b978cc3b2605e10f9aa390e633394d8adbc7471",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "42c40356b670761c406723da0f89bbedd2fe00a5c8de883210e36556208b0b8e",
+    "url": "https://github.com/fjellgrunn/python-router/blob/7b978cc3b2605e10f9aa390e633394d8adbc7471/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-http-api",
+    "python-client-api",
+    "python-schema"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

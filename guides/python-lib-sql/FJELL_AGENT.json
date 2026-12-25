@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-lib-sql",
+  "title": "Relational storage",
+  "role": "lib-sequelize",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-lib-sql",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_lib_sql/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.",
+    "skip": "A report over an existing view can use a query directly when it does not reconstruct or mutate Items.",
+    "boundary": "SQLite and PostgreSQL use different locking and driver behavior. Name the engine actually tested. Never infer a production schema migration from a demonstration."
+  },
+  "integration": {
+    "surface": [
+      "SqlStore"
+    ],
+    "approach": "Use a fresh SQLite connection for the first test. Check schema initialization and reopen after rollback. For PostgreSQL use the dedicated factory and repeat under the actual driver. Treat the JSON Item schema as a distinct mapping.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Build an isolated SQL fixture containing entry 0 under A and B. Verify round trips. Change A inside a transaction and deliberately abort it.",
+    "accept": "A read after rollback returns the two original amounts. A separate committed update affects only A.",
+    "reject": "Insert the same complete identity twice. An explicit duplicate outcome must leave one row and preserve the original body.",
+    "report": "Return the identity constraint, parameter bindings using synthetic inputs and a read from outside the transaction."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-lib-sql",
+    "revision": "f3514bd8d2bae6df3c2cd7302bc0349d8c1404b3",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "e9792405b8d253744645fad657c493f73218bbce18eee56cac2b123eb98aa0ac",
+    "url": "https://github.com/fjellgrunn/python-lib-sql/blob/f3514bd8d2bae6df3c2cd7302bc0349d8c1404b3/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result. The first check is local. A PostgreSQL claim requires a PostgreSQL run with the actual driver.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-lib",
+    "python-time",
+    "python-lib-duckdb"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

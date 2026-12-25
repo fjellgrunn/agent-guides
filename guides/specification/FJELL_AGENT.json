@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "specification",
+  "title": "Portable specification",
+  "role": "specification",
+  "language": "general",
+  "distribution": {
+    "name": "specification",
+    "channel": "reference",
+    "version": null,
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Use a written, executable profile to settle disagreements about a key, an Item or a named view across language implementations.",
+    "skip": "A model confined to one module can stay local until another consumer needs an independent definition.",
+    "boundary": "The portable profile covers a defined subset of representations. Never attribute an implementation extension to all consumers."
+  },
+  "integration": {
+    "surface": [
+      "domain.schema.json",
+      "check.py"
+    ],
+    "approach": "Read the schema beside the valid and rejected examples. Use the repository checker to distinguish structural acceptance from agreement on the query results.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Write a valid contained key and a failing key with the same fields but a different parent order. Identify the rule each exercises.",
+    "accept": "The defined type, local identifier and ordered location path survive a complete encode and decode.",
+    "reject": "Change the declared identifier type or use an unknown view name. The consuming implementation must detect the disagreement.",
+    "report": "Give the exact rule, fixture path and observed difference before requesting a change to the shared profile."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/specification",
+    "revision": "4931cc1cf4cb42e805f864cba996c14c080fec74",
+    "referenceVersion": null,
+    "path": "check.py",
+    "sha256": "a8675477b0bb90c07f41ecad262726ea8a5352f46214647f08a86e219de2600e",
+    "url": "https://github.com/fjellgrunn/specification/blob/4931cc1cf4cb42e805f864cba996c14c080fec74/check.py",
+    "requirements": "Run in a source checkout using Python 3.11 or later.",
+    "sourceCommands": [
+      "python3 check.py"
+    ]
+  },
+  "related": [
+    "conformance",
+    "schema",
+    "types"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

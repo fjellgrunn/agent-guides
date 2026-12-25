@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "sync",
+  "title": "Offline edits",
+  "role": "sync",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/sync",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
+    "skip": "An always-online form with an atomic conditional write and no offline queue can use the store's native revision check.",
+    "boundary": "Persist the outcome and record consistently in the host. An in-memory replay test cannot establish crash recovery across process restarts."
+  },
+  "integration": {
+    "surface": [
+      "start",
+      "checkout",
+      "edit",
+      "reconcile"
+    ],
+    "approach": "Keep authority state on the trusted side and give the device only its issued checkout. Submit one identified edit. Store the returned state and replay the operation against that state.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Check out a permitted view. Queue one identified edit. Deliver it twice to the authority, then replay a different edit from the original base.",
+    "accept": "The repeated operation preserves the first accepted result without applying a second mutation. The authority chooses the revision.",
+    "reject": "Revoke the grant before delivery or advance the authoritative revision. A stale or disallowed change must not overwrite the newer value.",
+    "report": "Show operation IDs, base and result revisions, and the number of committed effects. Keep actual user payloads out of the report."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/sync",
+    "revision": "df4181e4dbfc80c2eb192cc0e66774dade368020",
+    "referenceVersion": "0.1.0",
+    "path": "tests/reconcile.test.mjs",
+    "sha256": "a38adf07e692fa0a5d9b58dba1877a228fd750bed8d84f6160a29e91db14ab25",
+    "url": "https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/tests/reconcile.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "schema",
+    "cache",
+    "time"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

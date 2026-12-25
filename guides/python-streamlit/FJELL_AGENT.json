@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-streamlit",
+  "title": "Streamlit panels",
+  "role": "streamlit",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-streamlit",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "fjell_streamlit/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A Python UI reruns after interaction. A displayed view, an unsaved edit and a committed operation need separate state.",
+    "skip": "A read-only table of aggregate facts can be rendered directly when it has no Item identity or editable fields.",
+    "boundary": "Treat every rerun as a fresh opportunity to check access. Session state is no substitute for an authoritative conditional update."
+  },
+  "integration": {
+    "surface": [
+      "ItemPanel",
+      "Access",
+      "Status"
+    ],
+    "approach": "Bind the panel to an authorized projection and explicit save callback. Use the Streamlit application tests to distinguish rerender, changed scope, rejected patch and successful submit.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Use a synthetic session. Render one authorized view, change one visible field and trigger a rerun before the explicit save action.",
+    "accept": "A rerun produces no write. The explicit action submits one permitted patch against the observed revision.",
+    "reject": "Switch owners or revoke access while an edit is pending. Clear the old form and suppress its submission. Simulate a stale save and show recovery.",
+    "report": "Return the widget actions, save counts and conflict display from a local fixture. Do not share session data."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-streamlit",
+    "revision": "a6a1ef28022ed985bed86a4cab02f9c3bfcc9fe9",
+    "referenceVersion": "0.1.0",
+    "path": "tests/test_panel.py",
+    "sha256": "0d887a590f761575b75d4d583211615f474ecbf617879bf77b287464a13d3998",
+    "url": "https://github.com/fjellgrunn/python-streamlit/blob/a6a1ef28022ed985bed86a4cab02f9c3bfcc9fe9/tests/test_panel.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result. Use the artificial session data. Review optional dependencies, including Pillow, before accepting image input.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_panel.py"
+    ]
+  },
+  "related": [
+    "python-schema",
+    "python-sync",
+    "python-lib-duckdb"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

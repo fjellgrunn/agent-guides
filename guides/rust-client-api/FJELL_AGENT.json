@@ -1,0 +1,60 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-client-api",
+  "title": "Remote reader",
+  "role": "client-api",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-client-api",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.",
+    "skip": "An existing generated client which already enforces the same rules may need just a regression test.",
+    "boundary": "The application owns the allowed origin, authentication, deadlines and retry policy. A URL builder cannot decide whether a write can be replayed."
+  },
+  "integration": {
+    "surface": [
+      "Client"
+    ],
+    "approach": "Inject a recording send closure. Use the Reader trait to exercise decoding. Match Ok(None) separately from a failing transport or a mismatched key and test that distinction at the service edge.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Use a recording transport. Issue a contained read where the account text includes a slash and the child number is 0. Verify the returned address.",
+    "accept": "The transport receives one request with the slash encoded within one segment and the final zero preserved.",
+    "reject": "Make the response carry the key of a different account. Require rejection at the client boundary before state or cache changes.",
+    "report": "Return a sanitized method and path, transport count and the test for a conflicting response."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-client-api",
+    "revision": "e580172809e3701b54402ae8a73379f7b63ae33b",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "cd47e3c5c35820e2ed41fb82516151d8546407651c1a4d2bf0ba841ec4aaf328",
+    "url": "https://github.com/fjellgrunn/rust-client-api/blob/e580172809e3701b54402ae8a73379f7b63ae33b/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-http-api",
+    "rust-cache",
+    "rust-router"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

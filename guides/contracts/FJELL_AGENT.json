@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "contracts",
+  "title": "Answer checks",
+  "role": "contracts",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/contracts",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.",
+    "skip": "An isolated serialization round trip may need just a codec test. Add a contract when a second implementation answers the same business question.",
+    "boundary": "Agreement on a selected set of facts only covers those facts. Add a separate question for each decision that could harm a user."
+  },
+  "integration": {
+    "surface": [
+      "facts",
+      "verify",
+      "audit",
+      "compare"
+    ],
+    "approach": "Extract answers from the canonical fixture, then obtain a second answer through a genuinely independent adapter or SQL query. Feed the two results into the comparison layer without sorting away ownership.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Extract facts from one approved fixture. Compare the identifiers and amounts returned by an independent query with the reference answers.",
+    "accept": "Amounts, membership and ownership agree for the same scope and observation time, including the zero identifier.",
+    "reject": "Deliberately join to the current owner rather than the owner at the event. Keep the grand total constant and demonstrate a failed comparison.",
+    "report": "Return one matching answer, one counterexample with an equal total and the first differing fact."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/contracts",
+    "revision": "d64bb757c7edc165b1723b173d36f56ebae78b88",
+    "referenceVersion": "0.1.0",
+    "path": "tests/contracts.test.mjs",
+    "sha256": "0d5720defd6c347197520a2777c71e7aeee52e8c48ddc0364db556bc18987e21",
+    "url": "https://github.com/fjellgrunn/contracts/blob/d64bb757c7edc165b1723b173d36f56ebae78b88/tests/contracts.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "schema",
+    "time",
+    "bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

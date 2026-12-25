@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "studio",
+  "title": "Studio",
+  "role": "studio",
+  "language": "typescript",
+  "distribution": {
+    "name": "fjell-studio",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "An interactive comparison can expose where a change in representation alters an answer. Use it to choose a regression test.",
+    "skip": "A single well-understood serializer may need only its existing fixture.",
+    "boundary": "The browser uses isolated data and local simulations. Performance and access guarantees belong to the real service implementation."
+  },
+  "integration": {
+    "surface": [
+      "src/engine.ts",
+      "src/catalog.ts"
+    ],
+    "approach": "Trace one comparison through the TypeScript engine, then use the browser suite for user-visible behavior. The static browser application can be checked independently of any production database.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Load an included dataset, record a lookup and switch one representation or query rule at a time. Reproduce the changed answer in a test.",
+    "accept": "Equivalent representations preserve the typed address and expected answer for the selected query.",
+    "reject": "Choose a current relationship when the query asks about a past event. Observe the incorrect attribution even if the score stays constant.",
+    "report": "Report the fixture name, selected representation, changed rule and an assertion a backend test can reuse."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/studio",
+    "revision": "f63014d80ec7710b0eb8dd8d91d8998fdd149dcc",
+    "referenceVersion": "0.1.0",
+    "path": "tests/core.test.mjs",
+    "sha256": "3a38fc1a2d8e621f9c75c680be4d9f13b2dfb05c26815ae944a48a2949b7e329",
+    "url": "https://github.com/fjellgrunn/studio/blob/f63014d80ec7710b0eb8dd8d91d8998fdd149dcc/tests/core.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "contracts",
+    "example-team",
+    "graph-planner"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

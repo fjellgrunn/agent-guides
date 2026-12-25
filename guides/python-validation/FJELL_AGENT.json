@@ -1,0 +1,65 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-validation",
+  "title": "Input validation",
+  "role": "validation",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-validation",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_validation/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.",
+    "skip": "A service that never accepts external data and has equivalent checks at this exact boundary may reuse those checks.",
+    "boundary": "A structurally valid key may still be outside the principal's scope. A separate authorization decision is required."
+  },
+  "integration": {
+    "surface": [
+      "validate_coordinate",
+      "validate_result",
+      "same_identity",
+      "validate_snapshot"
+    ],
+    "approach": "Validate the result against the requested key. Before a closed export, validate the whole snapshot as well. Test a missing owner and an independent reference cycle separately.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Add validation before the adapter is called. Include a child of a statement inside an account, with two different kinds of parent.",
+    "accept": "A key whose nearest location is the statement and whose next location is the account reaches the reader once.",
+    "reject": "Reverse the two locations while retaining all values. Check that the reader call count stays zero for the rejected input.",
+    "report": "Return the malformed fixture, the rejection category and counts from the fake reader."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-validation",
+    "revision": "f35f435b939695f5b3b4d2dd4ee6f919e76302f2",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "a9d908e501818c3591ac86926496c679398c408a8b6993a79863309fdce563d3",
+    "url": "https://github.com/fjellgrunn/python-validation/blob/f35f435b939695f5b3b4d2dd4ee6f919e76302f2/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-types",
+    "python-schema",
+    "python-http-api"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

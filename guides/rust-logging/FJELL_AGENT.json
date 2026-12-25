@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-logging",
+  "title": "Operation logging",
+  "role": "logging",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-logging",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A useful operational record describes what happened at a boundary without carrying the Item itself.",
+    "skip": "An existing application logger with an enforced field allowlist and adequate tests may already satisfy the requirement.",
+    "boundary": "Treat logging transport, sampling, retention and access policy as host decisions. Scrubbing only the happy path is insufficient."
+  },
+  "integration": {
+    "surface": [
+      "Operation",
+      "Outcome",
+      "emit"
+    ],
+    "approach": "Pass only the typed operation and outcome labels. Capture the host logger in the test harness and inspect the final rendered event. Keep the application's error context separate.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Capture the final sink in a test. Emit one successful lookup and one rejected write. Use a conspicuous synthetic value in the request body.",
+    "accept": "The sink distinguishes the two operations and their results using a small, stable vocabulary.",
+    "reject": "Search the serialized events for the synthetic value, nested exception text and a raw key. All three must be absent, including on the failure path.",
+    "report": "Return the permitted field names and the assertions over captured bytes, with no production logs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-logging",
+    "revision": "d1687c7cae0b01e9143d5eb0c73eff31b743f9d8",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "15a2ad14920171808fbf0b154aa58fa8b9f7e8e504144c409abfa9da27a3e5ce",
+    "url": "https://github.com/fjellgrunn/rust-logging/blob/d1687c7cae0b01e9143d5eb0c73eff31b743f9d8/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-http-api",
+    "rust-lib"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

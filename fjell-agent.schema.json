@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://getfjell.com/agents/fjell-agent.schema.json",
+  "title": "Fjell component guide, revision 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "fjell.agent/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][-a-z0-9]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "pattern": "^[a-z0-9][-a-z0-9]*$"
+    },
+    "language": {
+      "enum": [
+        "typescript",
+        "python",
+        "rust",
+        "general"
+      ]
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "enum": [
+            "example",
+            "reference",
+            "preview",
+            "source",
+            "npm"
+          ]
+        },
+        "version": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+[.][0-9]+[.][0-9]+[.a-z0-9-]*$"
+            }
+          ]
+        },
+        "entry": {
+          "type": "string",
+          "pattern": "^([a-z0-9_]+/guides/)?AGENTS[.]md$"
+        }
+      },
+      "required": [
+        "name",
+        "channel",
+        "version",
+        "entry"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skip": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "when",
+        "skip",
+        "boundary"
+      ]
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "approach": {
+          "type": "string",
+          "minLength": 1
+        },
+        "discovery": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "surface",
+        "approach",
+        "discovery"
+      ]
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accept": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "report": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "task",
+        "accept",
+        "reject",
+        "report"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^https://github[.]com/fjellgrunn/[.a-z0-9-]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "referenceVersion": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]+[.][0-9]+[.][0-9]+[.a-z0-9-]*$"
+            }
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*[.][.]/)[-A-Za-z_0-9/+.@]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://github[.]com/fjellgrunn/[.a-z0-9-]+/blob/[a-f0-9]{40}/"
+        },
+        "requirements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceCommands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "repository",
+        "revision",
+        "referenceVersion",
+        "path",
+        "sha256",
+        "url",
+        "requirements",
+        "sourceCommands"
+      ]
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][-a-z0-9]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "integration": {
+          "const": "agent/use.md"
+        },
+        "test": {
+          "const": "agent/verify.md"
+        },
+        "workflow": {
+          "const": "agent/SKILL.md"
+        },
+        "api": {
+          "const": "agent/api.md"
+        }
+      },
+      "required": [
+        "integration",
+        "test",
+        "workflow",
+        "api"
+      ]
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instructions": {
+          "const": "advisory"
+        },
+        "externalWrites": {
+          "const": false
+        },
+        "productionData": {
+          "const": false
+        },
+        "exampleData": {
+          "const": "synthetic"
+        }
+      },
+      "required": [
+        "instructions",
+        "externalWrites",
+        "productionData",
+        "exampleData"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "title",
+    "role",
+    "language",
+    "distribution",
+    "decision",
+    "integration",
+    "exercise",
+    "evidence",
+    "related",
+    "reading",
+    "permissions"
+  ]
+}

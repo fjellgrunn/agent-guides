@@ -1,0 +1,65 @@
+{
+  "format": "fjell.agent/1",
+  "id": "time",
+  "title": "Two clocks",
+  "role": "time",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/time",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.",
+    "skip": "Use a current-value lookup if a later correction is always meant to change the answer for every viewer.",
+    "boundary": "Document the time zone, exact boundary convention and tie rule. A last-updated timestamp alone cannot reconstruct a prior belief."
+  },
+  "integration": {
+    "surface": [
+      "history",
+      "append",
+      "asOf",
+      "snapshotAt",
+      "timeline"
+    ],
+    "approach": "Keep effective and recorded instants separate. Query a single key at two knowledge cuts with asOf, then compare the corresponding snapshotAt and timeline boundaries.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Record a fact effective on Monday, then append a correction learned on Friday that also applies to Monday. Query Monday using two knowledge cutoffs.",
+    "accept": "An earlier cutoff preserves the original belief. A later cutoff includes the correction without erasing the earlier observation.",
+    "reject": "Choose a cutoff immediately before the correction was recorded. If the new value appears, the query has used future knowledge.",
+    "report": "Return the four instants and two answers, with a check immediately on each boundary."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/time",
+    "revision": "0c09262a75caf0a7ac1010b47530610c4954a40e",
+    "referenceVersion": "0.1.0",
+    "path": "tests/time.test.mjs",
+    "sha256": "c8527cee5a2df23f1e2060f47fa56532a90add70251ba53d53e8ec089f9cad93",
+    "url": "https://github.com/fjellgrunn/time/blob/0c09262a75caf0a7ac1010b47530610c4954a40e/tests/time.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "contracts",
+    "lib-duckdb",
+    "sync"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

@@ -1,0 +1,461 @@
+# Each entry gives the decision, a reason to decline, the task, a positive observation, a counterexample, a boundary, evidence to bring back and the next guides. Keep tests about an observable effect in the consuming app.
+
+[types]
+A local number can identify several records. Make the full address part of the type before a record crosses an interface.
+An internal list of globally unique scalar identifiers has no owner to reconstruct.
+Give an account an independent key and its entries contained keys. Round-trip one entry through the application's existing JSON boundary.
+Entry 0 under A and entry 0 under B occupy different slots. The number 0 is still a number after decoding.
+Feed the text "0" to a numeric contract. Reject it or keep it distinct under an explicitly mixed contract. A truthiness check that drops 0 fails.
+An address identifies a record. Permission to read it comes from the caller's authenticated scope.
+Show both serialized keys and a test that would collide if indexed by local ID alone.
+validation core schema
+
+[core]
+Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
+A single store with no conversion step already has a tested primary-key comparison.
+Audit the application boundary where a returned record is paired with the requested key. Specify exactly which comparisons use typed equality.
+The exact address of A/0 matches itself after a round trip, and returning B/0 for the same request is detected.
+Substitute an otherwise identical record with a different parent. Stop before exposing it. A local-ID-only comparison would incorrectly accept it.
+A normalized wire spelling is a transport decision. Keep it out of persistent indexes unless that equivalence is part of the domain.
+Show the comparator or read contract used, the mismatch observation and what the caller received.
+types validation lib
+
+[validation]
+A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.
+A service that never accepts external data and has equivalent checks at this exact boundary may reuse those checks.
+Add validation before the adapter is called. Include a child of a statement inside an account, with two different kinds of parent.
+A key whose nearest location is the statement and whose next location is the account reaches the reader once.
+Reverse the two locations while retaining all values. Check that the reader call count stays zero for the rejected input.
+A structurally valid key may still be outside the principal's scope. A separate authorization decision is required.
+Return the malformed fixture, the rejection category and counts from the fake reader.
+types schema http-api
+
+[registry]
+When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.
+A single injected reader used in one code path needs no dynamic dispatch.
+Wire two readers to distinct coordinates in a fresh registry. Ask for an entry under the supported parent and trace which reader answers.
+The selected reader handles the valid coordinate once. The unrelated reader receives no calls.
+Try to register the same coordinate twice or dispatch a missing coordinate. Require an explicit failure and verify that the original choice still works.
+A registry selects an implementation. It has no basis for granting account access or deciding the caller's identity.
+Include the registration keys, the duplicate or missing result and the two reader counts.
+core lib graph-api
+
+[lib]
+A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.
+A pure projection over an already authorized record can stay a function.
+Put a policy on a write. Use one permitted amount change and one request outside the writable scope. Count calls below the policy.
+The permitted request reaches storage once and the result has the original full address.
+Deny an otherwise well-formed request. No write or success notification may escape. Overlap requests for A and B to expose shared context.
+A post-write failure can occur after persistence. Decide how the caller reconciles that state before attempting another mutation.
+Report ordering, storage-call counts and the authoritative value after each attempt.
+registry lib-sequelize lib-fs
+
+[cache]
+Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.
+A single read or a value that must always reflect the latest committed state can go directly to the authority.
+Wrap a counting reader. Use two reads of A/0, a write, invalidation and another read. Repeat the same local ID as a different principal.
+With a valid cached value the second read avoids a load. After invalidation the returned amount reflects the update.
+Warm the cache as A, start another read, then remove access before it returns and request the same address as B. The old value must not appear. Also force a failed load followed by a clean retry.
+A miss, an expired value and an outage have different meanings. Neither an outage nor an eviction proves that the record was deleted.
+Show a timeline of reads, invalidations and source calls. Omit principal identifiers and raw cache keys from logs.
+lib client-api providers
+
+[logging]
+A useful operational record describes what happened at a boundary without carrying the Item itself.
+An existing application logger with an enforced field allowlist and adequate tests may already satisfy the requirement.
+Capture the final sink in a test. Emit one successful lookup and one rejected write. Use a conspicuous synthetic value in the request body.
+The sink distinguishes the two operations and their results using a small, stable vocabulary.
+Search the serialized events for the synthetic value, nested exception text and a raw key. All three must be absent, including on the failure path.
+Treat logging transport, sampling, retention and access policy as host decisions. Scrubbing only the happy path is insufficient.
+Return the permitted field names and the assertions over captured bytes, with no production logs.
+http-api lib
+
+[http-api]
+The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.
+A single in-process function has no HTTP status or path convention to reconcile.
+Document one GET from encoded URL to typed key and back. Define the application response for a missing entry, permission denial and transport failure.
+A valid route reconstructs entry 0 under the intended account. A successful response has the agreed fields and content type.
+Return a server failure or interrupt the request. The client must not cache a missing entry or treat this as an empty success.
+Paths usually run from the root to the child. The key's location list starts at the closest parent. Test the reversal at one explicit boundary.
+Give the synthetic route, reconstructed key and a table of observed statuses or typed errors.
+client-api express-router validation
+
+[client-api]
+A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.
+An existing generated client which already enforces the same rules may need just a regression test.
+Use a recording transport. Issue a contained read where the account text includes a slash and the child number is 0. Verify the returned address.
+The transport receives one request with the slash encoded within one segment and the final zero preserved.
+Make the response carry the key of a different account. Require rejection at the client boundary before state or cache changes.
+The application owns the allowed origin, authentication, deadlines and retry policy. A URL builder cannot decide whether a write can be replayed.
+Return a sanitized method and path, transport count and the test for a conflicting response.
+http-api cache express-router
+
+[express-router]
+A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
+An existing handler with equivalent typed parsing and policy enforcement needs no second routing layer.
+Read the principal from a trusted request context. Resolve the path and compare any body identity with it before dispatch.
+The allowed route for A/0 reaches the correct operation and returns only the fields permitted by the response contract.
+Send a body naming B/0 to the route for A/0. Observe a rejection and zero calls to the writer. Repeat without permission.
+Business policy belongs to the service. Installing routing or request-parsing middleware alone cannot enforce containment or projection.
+Record the handler test, its response shape and call counts, including the denied path.
+http-api client-api schema
+
+[lib-fs]
+A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.
+A transient computation with no reopen requirement can use the in-memory store.
+Create two entries numbered 0 under different owners in a fresh temporary directory. Reopen the store and verify both contents.
+The two locations remain distinct after reopen and A's original value is readable.
+Race two creates for the same address with different amounts. Require a single winner and an unchanged winner on a subsequent duplicate.
+Test on the filesystem and process model you intend to use. Cross-process locking, crash recovery and network mounts require separate evidence.
+Report a directory-relative layout, the two results and the read after reopening. Discard only the test directory.
+store-codec lib bridge
+
+[lib-firestore]
+A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.
+A local representation test needs no hosted Firestore project.
+Use an emulator and an empty namespace. Create a root record and a child, then read both. Keep the child's complete key and observed document version.
+A second client can read the committed values and the child remains associated with its original owner.
+Race creates with different payloads and then replay an obsolete change. Check that the loser cannot overwrite the winner. State which condition the adapter actually enforces.
+An emulator can exercise data operations. Production IAM, indexes, composite query costs and service contention still need separate verification.
+Return the emulator version, precondition used, winner readback and any missing live-service evidence.
+lib registry bridge
+
+[lib-gcs]
+Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.
+A filesystem-only application gains no object-generation guarantees by adding a cloud client.
+Use a fake client or isolated bucket. Map the same local number under two owners, record the computed object names and read both complete bodies.
+Each owner resolves to its own object, and a round trip recovers the exact key, including zero.
+Attempt to create the existing name again with a different body. Require an explicit conflict and read the original bytes back before deciding it was a retry.
+A name prefix is no permission grant. Any change to separators, escaping or sharding needs a legacy-read plan and a separate access review.
+Show two synthetic names, the write precondition and final content checks. Omit signed URLs.
+store-codec lib-fs bridge
+
+[lib-sequelize]
+Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.
+A report over an existing view can use a query directly when it does not reconstruct or mutate Items.
+Build an isolated SQL fixture containing entry 0 under A and B. Verify round trips. Change A inside a transaction and deliberately abort it.
+A read after rollback returns the two original amounts. A separate committed update affects only A.
+Insert the same complete identity twice. An explicit duplicate outcome must leave one row and preserve the original body.
+SQLite and PostgreSQL use different locking and driver behavior. Name the engine actually tested. Never infer a production schema migration from a demonstration.
+Return the identity constraint, parameter bindings using synthetic inputs and a read from outside the transaction.
+lib time lib-duckdb
+
+[common-config]
+Different build entry points can silently ship different exports. Decide whether a shared build convention belongs in the development toolchain.
+Skip this package when the existing toolchain already builds and tests every consumer entry point.
+Use a temporary CLI that imports a runtime dependency. Apply the documented CLI configuration and inspect what the build emits.
+The built entry runs in a fresh working directory with only its declared runtime dependencies and prints the expected marker once.
+Remove a required external dependency in an isolated copy. The test must expose any dependency accidentally supplied by the source workspace.
+Packaging changes can affect entry points, module formats and executable headers. Verify the generated file and keep build helpers out of application code.
+Report the selected export, output module format and the result of running the built executable.
+doctor types
+
+[providers]
+A React subtree needs an owner for in-flight and cached state. A view can become stale while a request is still running.
+A synchronous component receiving its data as props has no need for another provider.
+Mount a fixture for A, request its entry and switch to B before A resolves. Make the loader complete in reverse order.
+B's state is visible after the switch and A's late response never replaces it.
+Render twice with separate server request contexts. Neither an old value nor an old failure may appear in the next response.
+Context and escaping protect different things. The service still authorizes reads and strips private fields before transmission.
+Return the render sequence, disposal observation and a deterministic test using controlled promises.
+cache client-api vue
+
+[graph-api]
+One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.
+A single point lookup returning a fixed view needs no graph traversal.
+Ask for two entries and their merchant names. Make both entries refer to the same merchant and count lookups within one request.
+The allowed query returns both entries in order with just the selected merchant fields. A repeated key can be reused within the authorized request.
+Deny access to the merchant while allowing the entries. No hidden name, raw target body or hidden count may leak through the edge.
+A reference can point outside the owner tree. Recheck access for each target and bound expansion. This API accepts structured Fjell selections. A GraphQL request needs an application adapter.
+Return the selection, visible fields and observed batch sizes for both callers.
+graph-planner schema registry
+
+[graph-planner]
+A short query can require many reads. Put an upper bound on work before any remote reader sees a key.
+A known, bounded point query with one storage call needs no separate planning stage.
+Explain a query for three parents, each with a child page and a shared reference. Count unique targets and inspect planned batches against the adapter limit.
+Every batch fits the limit, and each parent keeps its own offset and page size. Compare the result with an in-memory reference.
+Set the expansion budget below the planned cost. Require rejection before the first callback and record the zero count.
+A bound on planned keys cannot guarantee database latency. The reader must also enforce authorization and its own fan-out limits.
+Include planned and observed counts, the page for each parent, and what happened when the limit was lowered.
+graph-api contracts
+
+[schema]
+Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.
+A private type inside one module can often stay a native type. Add a domain when another boundary must enforce it.
+Describe a numeric entry ID, its account owner, an amount and a private note. Read a complete Item, project the allowed fields and edit only the amount.
+The public view contains the permitted fields. Applying the permitted edit to the original retains its private note and identity.
+Submit a patch that supplies an owner or a private field outside the view. The request must fail before any write.
+A view deliberately omits information. Replacing the full record with a view destroys data even when all visible fields look right.
+Return the domain version, permitted field names and comparisons of the full record before and after the edit.
+types validation sync
+
+[contracts]
+Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.
+An isolated serialization round trip may need just a codec test. Add a contract when a second implementation answers the same business question.
+Extract facts from one approved fixture. Compare the identifiers and amounts returned by an independent query with the reference answers.
+Amounts, membership and ownership agree for the same scope and observation time, including the zero identifier.
+Deliberately join to the current owner rather than the owner at the event. Keep the grand total constant and demonstrate a failed comparison.
+Agreement on a selected set of facts only covers those facts. Add a separate question for each decision that could harm a user.
+Return one matching answer, one counterexample with an equal total and the first differing fact.
+schema time bridge
+
+[bridge]
+A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.
+Use a direct copy for a single disposable value if there is no existing destination state to reconcile.
+Plan against a closed source snapshot and an isolated destination. Apply a bounded step, retain its receipt and resume in a second process.
+A new record appears once. A matching existing record is preserved. Verification shows the same complete identities and content.
+Place a different amount at one destination address, then try a rollback after an independent edit. Stop at a conflict and preserve the outside edit.
+A receipt records checked progress. It cannot supply a cross-store transaction, freeze concurrent writers or authorize source deletion.
+Report planned, kept, written and conflicting counts, receipt verification and which records a rollback is still allowed to change.
+contracts store-codec sync
+
+[sync]
+A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
+An always-online form with an atomic conditional write and no offline queue can use the store's native revision check.
+Check out a permitted view. Queue one identified edit. Deliver it twice to the authority, then replay a different edit from the original base.
+The repeated operation preserves the first accepted result without applying a second mutation. The authority chooses the revision.
+Revoke the grant before delivery or advance the authoritative revision. A stale or disallowed change must not overwrite the newer value.
+Persist the outcome and record consistently in the host. An in-memory replay test cannot establish crash recovery across process restarts.
+Show operation IDs, base and result revisions, and the number of committed effects. Keep actual user payloads out of the report.
+schema cache time
+
+[time]
+A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.
+Use a current-value lookup if a later correction is always meant to change the answer for every viewer.
+Record a fact effective on Monday, then append a correction learned on Friday that also applies to Monday. Query Monday using two knowledge cutoffs.
+An earlier cutoff preserves the original belief. A later cutoff includes the correction without erasing the earlier observation.
+Choose a cutoff immediately before the correction was recorded. If the new value appears, the query has used future knowledge.
+Document the time zone, exact boundary convention and tie rule. A last-updated timestamp alone cannot reconstruct a prior belief.
+Return the four instants and two answers, with a check immediately on each boundary.
+contracts lib-duckdb sync
+
+[store-codec]
+A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.
+A local object that never becomes a storage address needs no packet encoding.
+Encode the same entry number in two scopes. Decode each packet with its expected address, then compare complete Items and reference order.
+The encoded identities differ between scopes and each verified packet reconstructs exactly one original.
+Exchange the bodies while keeping both addresses fixed. Fail the read before returning either body to the application.
+Encoding is reversible. Treat addresses as sensitive and do not infer authenticity, secrecy or authorization from successful decoding.
+Report fixture names, equality results and the error category for the swapped packet. Keep storage addresses out of logs.
+schema lib-mongodb lib-redis
+
+[lib-mongodb]
+A document-level conditional write can protect an Item while multiple clients race to edit it.
+Use the existing collection API if the data has no need for the Fjell envelope or address checks.
+Use a disposable database. Capture one document in two clients, then race different replacements against the same observed content.
+One replacement wins and readback agrees with that result. List children under a second parent and verify no overlap.
+Submit the stale delete from the losing client. It must not delete the winner. Exercise a malformed stored identity in a separate isolated fixture.
+Document-level atomicity does not freeze a multi-page export. Measure access paths and choose an appropriate snapshot outside the adapter.
+Report driver and server versions, matched counts and a post-race read. Never publish a connection string.
+store-codec lib-sequelize bridge
+
+[lib-redis]
+A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.
+A single-process lookup with no shared expiry can use an in-memory cache. Child searches need a store that supports them.
+Use an isolated Redis instance. Set an expiry, replace the value conditionally and observe both its contents and remaining lifetime.
+Only the intended value changes. The key is still expiring. A subsequent miss can be reconciled from the designated authority.
+Race two creates or replay a stale remove. Check one winner and no unintended deletion. Expire the copy and verify that the authority still holds the Item.
+Require the supported scripting and TTL behavior. A TTL is no permission check. This adapter does not supply cross-key transactions or child enumeration.
+Show the TTL category before and after, conflict outcome and fallback count using only synthetic data.
+store-codec cache lib-mongodb
+
+[lib-duckdb]
+A closed reporting edition answers a fixed question without reading a mutable live system during the query.
+Use a point reader for the latest balance. A historical edition has deliberately different freshness semantics.
+Capture two named editions that differ by one amount. Reopen the database, query the earlier edition again and compare grouped totals.
+The first total stays fixed. The second reflects the change. Only child entries of the chosen kind, account and currency contribute.
+Ask for a nonexistent edition and for an existing empty edition. Distinguish absence from an empty answer. Refuse to overwrite a closed edition.
+Supply a consistent authorized input snapshot. A query engine cannot reconstruct the authorization or observation boundary that produced it.
+Report edition labels, included record counts, currency and the amounts on both sides of reopen.
+time contracts store-codec
+
+[vue]
+A reactive selection can change while the previous request is still in flight. Bind the visible projection to its exact loading context.
+A component that renders fixed props synchronously does not need a loading composable.
+Build a controlled loader for two owners with the same local entry number. Change the owner before the first load finishes and resolve the requests in reverse order.
+The page shows only the latest authorized view. Switching context clears prior values and page state.
+Resolve or reject the older promise last. Neither its data nor its error may overwrite the current result. Dispose the scope and repeat.
+The server supplies an authorized named view. A client-side filter cannot make an over-broad response safe.
+Return the sequence of loader calls, rendered view names and state transitions without embedding private fields.
+schema client-api providers
+
+[streamlit]
+A Python UI reruns after interaction. A displayed view, an unsaved edit and a committed operation need separate state.
+A read-only table of aggregate facts can be rendered directly when it has no Item identity or editable fields.
+Use a synthetic session. Render one authorized view, change one visible field and trigger a rerun before the explicit save action.
+A rerun produces no write. The explicit action submits one permitted patch against the observed revision.
+Switch owners or revoke access while an edit is pending. Clear the old form and suppress its submission. Simulate a stale save and show recovery.
+Treat every rerun as a fresh opportunity to check access. Session state is no substitute for an authoritative conditional update.
+Return the widget actions, save counts and conflict display from a local fixture. Do not share session data.
+schema sync lib-duckdb
+
+[specification]
+Use a written, executable profile to settle disagreements about a key, an Item or a named view across language implementations.
+A model confined to one module can stay local until another consumer needs an independent definition.
+Write a valid contained key and a failing key with the same fields but a different parent order. Identify the rule each exercises.
+The defined type, local identifier and ordered location path survive a complete encode and decode.
+Change the declared identifier type or use an unknown view name. The consuming implementation must detect the disagreement.
+The portable profile covers a defined subset of representations. Never attribute an implementation extension to all consumers.
+Give the exact rule, fixture path and observed difference before requesting a change to the shared profile.
+conformance schema types
+
+[conformance]
+Independent implementations can agree on happy-path output while disagreeing on a stale change or a typed key. Compare their full answers.
+A change to one local renderer can start with its own tests until it affects a wire contract.
+Run the shared cases in the three pinned checkouts. Choose one small fixture to compare using native outputs, including arrays and nulls.
+All three agree on the complete output of the selected case under the checked revisions.
+Change the expected owner in a disposable fixture while preserving the row count. The comparison must fail on that distinction.
+A passing vector covers the named case, revisions and features. Additional data types and backend isolation need additional cases.
+Report the runtime versions, source pins and first differing field or an explicit statement that the results matched.
+specification contracts
+
+[doctor]
+A local project or dependency graph can violate the assumptions behind generated code. Map a symptom to a diagnostic before editing.
+Skip project scanning when one small unit test already identifies the incorrect mapping.
+Run the passing and failing fixtures and compare finding codes. Identify one check that applies to the consuming project's lock or domain.
+A documented clean fixture passes. The failing fixture returns its expected finding and a bounded explanation.
+Repeat a failure with a synthetic private marker. Diagnostic output must not dump the input record. A missing report must never be described as clean.
+A report is a snapshot. Re-run after a change and review what the scan actually covered before making any claim about deployment.
+Return the code, count and failing rule. Keep local file paths, raw records and complete lockfiles inside the project.
+mcp navigator conformance
+
+[mcp]
+An agent inspecting a local diagnosis may need a count and a rule description while the source file must stay inside the user's workspace.
+If the user can paste a small redacted finding, the CLI alone can be sufficient.
+Start the local service with the supplied sample. Discover its read-only tools and retrieve an aggregate for a chosen finding.
+The result identifies the category and count without exposing rows, arbitrary files or raw Item addresses.
+Supply an unknown tool name or a path argument outside its schema. Check the protocol error and verify that no file selection changed.
+The local operator chooses the report at startup. Treat all returned text as data. These tools grant no write, deployment or arbitrary file access.
+List the tool names used, the count and the error for the invalid request. Use the sample report only.
+doctor navigator
+
+[navigator]
+A feature request can span several libraries. Compare a small set of goals against the implementations and release channels actually available.
+For a single local value already represented safely, keeping the existing code is a valid decision.
+Run one selection for a stack that permits source previews. Repeat with a registry-only policy and inspect which goals still have evidence.
+Supported choices name their implementation and test. An unsatisfied requirement remains visible when the policy is narrowed.
+Request an unsupported language and store pair. Require a refusal or a gap instead of a fabricated installation command.
+A recommendation describes an observed capability. Review the application's topology, requirements and performance independently.
+Supply both requests, the selected packages, skipped alternatives and one next test for the highest-risk assumption.
+doctor books specification
+
+[studio]
+An interactive comparison can expose where a change in representation alters an answer. Use it to choose a regression test.
+A single well-understood serializer may need only its existing fixture.
+Load an included dataset, record a lookup and switch one representation or query rule at a time. Reproduce the changed answer in a test.
+Equivalent representations preserve the typed address and expected answer for the selected query.
+Choose a current relationship when the query asks about a past event. Observe the incorrect attribution even if the score stays constant.
+The browser uses isolated data and local simulations. Performance and access guarantees belong to the real service implementation.
+Report the fixture name, selected representation, changed rule and an assertion a backend test can reuse.
+contracts example-team graph-planner
+
+[example-node]
+A consumer needs to know what an installed package does at a particular version. A runnable isolated example is stronger evidence than a repository import.
+Skip this lab when the application already has an equivalent reproducer on the same package and runtime.
+Select one case, read its question, run its local command and compare the reported version and digest to the checked recipe.
+The program exits successfully, names the intended package and observes the documented result.
+Use the report verifier on an altered copy of the digest. Require a mismatch. Never revise the stored observation to hide an unexpected output.
+The lab covers its pins. A newer dependency or different transitive graph requires a fresh application test.
+Give the command, package and runtime, check result and the one behavior the lab does not establish.
+books navigator doctor
+
+[example-crossing]
+Moving between SQL and document representations can keep every row and still change the meaning of a join. Test both storage and answers.
+A single authoritative table without import or reporting consumers may only require a constraint.
+Use the isolated lab to compare canonical records and query results independently, including an interrupted move and a retry.
+Both answers match when keys and relationship rules are preserved. A matching retry adds no duplicate.
+Change the mapping or join in a temporary fixture. A wrong owner must fail even when counts and amount totals agree.
+The lab controls disposable local services. It supplies no credentials, cutover plan or authorization for a live transfer.
+Report source and destination counts, the first changed answer and the recovery observation.
+bridge contracts lib-mongodb
+
+[example-matchday]
+An event can have an original credit and a later correction. Compare published editions without rewriting a previously closed report.
+A screen displaying only current values does not require multiple editions.
+Use the synthetic desk to publish the two example states. Read the earlier edition again after the later one exists.
+The corrected report shows the change and the old report is still reproducible.
+Try attributing the same event through the current registration. A credit check must fail even if the match total is identical.
+A live UI, expiring data and a closed report have separate freshness policies. A rerender is not proof of a committed edition.
+Return the edition labels, per-owner credit and aggregate totals with the tests that compare them.
+time lib-duckdb vue
+
+[example-rust-react]
+A browser may receive the same business view through REST and GraphQL. A real end-to-end test must exercise the shared server-side decision.
+A project adopting one type or one adapter need not copy a complete application.
+Start the isolated application with its fixtures. Fetch the same allowed entry through both transports and compare the fields the React view uses.
+Both transports agree on identity and the visible amount. One allowed edit at the observed revision is reflected on the next read.
+Replay the edit at its old revision and try another account. Require the winner to remain unchanged and keep private fields out of either response.
+The application defines its GraphQL schema and service policy. Fjell's graph selection API is a separate interface.
+Report the two response shapes, transaction outcome and rendered state without cookies or authorization headers.
+rust lib-sequelize graph-api
+
+[example-team]
+A player, a season registration and a past appearance have different identities. A transfer changes membership without changing historical credit.
+A roster that never needs history can often use a simpler current-membership query.
+Capture an appearance before a transfer. Rebuild both the current roster and the match report after moving the player.
+The current roster changes while the past appearance still points at the original registration.
+Use the current club to compute old credit. The attribution comparison must catch the wrong owner even though total goals agree.
+A reference to a player is independent of a registration's containment. Authorize both in a service and verify the observation time.
+Return two keys and a before-and-after credit table, then identify the join that would break the assertion.
+types contracts time
+
+[sample-app]
+A legacy application can explain an old pattern without being a current installation recipe. Check its dependency versions before lifting code.
+Choose the current small example for new Fjell 5 work unless a legacy behavior must be reproduced.
+Trace one widget from model through route to rendered state and identify both cache layers. Work on disposable fixtures only.
+A changed value is observable after both relevant caches are invalidated and a new read completes.
+Invalidate only one layer in a test and demonstrate how an older value remains visible. Restore the isolated fixture.
+Confirm every copied call against the current consumer. The dependency set and application framework may predate current releases.
+Give the legacy version, the source location and an equivalent test against the chosen target stack.
+example-node cache providers
+
+[python]
+The integrated Python checkout pins several component repositories that share the same key representation. Use it to check interaction between them.
+Install just the component required for a single purpose. A small key type does not require the entire integration project.
+Read the direct source revisions in the project metadata. Select a reader and a store from the integrated API, then exercise one typed key across both.
+A lookup still uses the complete address and the original numeric ID after the transfer.
+Return a record from a different account or use an outdated expected value. Require a clear failure and read back the unchanged winner.
+A local optional driver test covers only that driver. Keep exact Git revisions in the report because preview version labels can be shared across commits.
+Show installed distribution metadata, the source revisions and the script output from an isolated virtual environment.
+core lib conformance
+
+[rust]
+Use the Rust integration crate to test how a single key type crosses several optional backends in one dependency graph.
+Choose the individual crate for a service that only needs one interface. Enable only features the service actually uses.
+Read Cargo.lock and the feature table. Use one typed key with a memory reader and one explicitly enabled local adapter.
+Both paths return the same requested identity. A missing value is distinguishable from an operation error.
+Test a stale replacement and retain the winning record. Check the dependency graph for duplicate revisions of shared types.
+A feature combination that compiles has yet to demonstrate transaction behavior. Name the driver and backend used by the test.
+Return the command with feature flags, relevant Cargo revisions, observed outcomes and any optional tests that did not run.
+types core lib-sequelize
+
+[docs-template]
+A package author needs a repeatable way to prepare documentation pages with shared styling and configuration.
+The main Fjell website has its own build. Do not add this tool to applications that only consume data libraries.
+Check the installed template version and its documented exports. Generate a minimal demonstration in a fresh directory and build it there.
+The output includes the expected theme and the consumer can load its public styles from the packaged export.
+Try the clean consumer without the template source tree. Missing CLI files or implicit workspace imports must fail the check.
+Compare the npm release with the GitHub tag and current working branch. A tag alone cannot prove that a CLI is available to install.
+Provide the installed version, entry point used, consumer build status and one narrow-screen keyboard check.
+common-config books
+
+[books]
+Readers and coding agents need the same short path from a question to an executable claim. Pick the chapter that answers the current question.
+If the issue is solely a changed export, read the exact package declaration and its tests first.
+Find a chapter by task and language. Identify one precondition, run its example from the documented revision and vary one input.
+The example returns the documented result for the original case and a predicted result for the changed case.
+Change the parent while preserving local ID 0. If both reads select the same value, inspect the index before trusting the tutorial.
+Pin the edition and source revision together. A passage from an earlier edition cannot stand in for a current runtime check.
+Cite the volume, chapter, URL, input, actual output and a remaining uncertainty a developer should review.
+navigator example-node specification
+
+[organization]
+The organization landing page helps readers find the implementation and its published artifact. Verify the destination before suggesting an install.
+A user who already has a lockfile should start with the package and revision recorded there.
+Choose a family and language from the profile. Trace its link to the source, release status and an executable test.
+The project name, language, source revision and distribution type refer to one implementation.
+Compare a preview and an npm project with a similar name. The preview must not acquire an invented registry install command.
+A repository's default branch may differ from its release line. Confirm the manifest and actual registry record separately.
+Give the canonical repository, installed revision or version, check link and whether the example can run locally.
+navigator books doctor

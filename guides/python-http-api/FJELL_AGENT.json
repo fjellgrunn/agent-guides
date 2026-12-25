@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-http-api",
+  "title": "HTTP contract",
+  "role": "http-api",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-http-api",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_http_api/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.",
+    "skip": "A single in-process function has no HTTP status or path convention to reconcile.",
+    "boundary": "Paths usually run from the root to the child. The key's location list starts at the closest parent. Test the reversal at one explicit boundary."
+  },
+  "integration": {
+    "surface": [
+      "Segment",
+      "Route",
+      "Response"
+    ],
+    "approach": "Specify the identifier type of every path segment from the root outward. Build and parse one URL. Confirm that decoding produces the expected child-first location order and preserves zero.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Document one GET from encoded URL to typed key and back. Define the application response for a missing entry, permission denial and transport failure.",
+    "accept": "A valid route reconstructs entry 0 under the intended account. A successful response has the agreed fields and content type.",
+    "reject": "Return a server failure or interrupt the request. The client must not cache a missing entry or treat this as an empty success.",
+    "report": "Give the synthetic route, reconstructed key and a table of observed statuses or typed errors."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-http-api",
+    "revision": "0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "bae7d106a33440db461d11a67430da64e0dc357e2d499a3bf7b32a828663be91",
+    "url": "https://github.com/fjellgrunn/python-http-api/blob/0d920b3f0a9ebc4cf7beefa4ae684ddbc1a02167/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-client-api",
+    "python-router",
+    "python-validation"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

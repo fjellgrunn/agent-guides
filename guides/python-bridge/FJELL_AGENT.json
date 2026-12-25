@@ -1,0 +1,67 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-bridge",
+  "title": "Transfer",
+  "role": "bridge",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-bridge",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "fjell_bridge/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.",
+    "skip": "Use a direct copy for a single disposable value if there is no existing destination state to reconcile.",
+    "boundary": "A receipt records checked progress. It cannot supply a cross-store transaction, freeze concurrent writers or authorize source deletion."
+  },
+  "integration": {
+    "surface": [
+      "plan",
+      "advance",
+      "verify",
+      "rollback",
+      "pack",
+      "unpack"
+    ],
+    "approach": "Use the supplied memory fixture before adapting a store. Interrupt between two advances, serialize the receipt, reopen it and check the complete target before compensation.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Plan against a closed source snapshot and an isolated destination. Apply a bounded step, retain its receipt and resume in a second process.",
+    "accept": "A new record appears once. A matching existing record is preserved. Verification shows the same complete identities and content.",
+    "reject": "Place a different amount at one destination address, then try a rollback after an independent edit. Stop at a conflict and preserve the outside edit.",
+    "report": "Report planned, kept, written and conflicting counts, receipt verification and which records a rollback is still allowed to change."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-bridge",
+    "revision": "0b0e79fc2bc63b601f37b83d823db4eeec9e630d",
+    "referenceVersion": "0.1.0",
+    "path": "tests/test_bridge.py",
+    "sha256": "d077b9877ccea2b8b1374af37c5ffd4d58b04c6ba75871c7f29f7e1c672e991c",
+    "url": "https://github.com/fjellgrunn/python-bridge/blob/0b0e79fc2bc63b601f37b83d823db4eeec9e630d/tests/test_bridge.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_bridge.py"
+    ]
+  },
+  "related": [
+    "python-contracts",
+    "python-store-codec",
+    "python-sync"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

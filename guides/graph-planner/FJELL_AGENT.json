@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "graph-planner",
+  "title": "Read planning",
+  "role": "graph-planner",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/graph-planner",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A short query can require many reads. Put an upper bound on work before any remote reader sees a key.",
+    "skip": "A known, bounded point query with one storage call needs no separate planning stage.",
+    "boundary": "A bound on planned keys cannot guarantee database latency. The reader must also enforce authorization and its own fan-out limits."
+  },
+  "integration": {
+    "surface": [
+      "explain",
+      "execute",
+      "memory"
+    ],
+    "approach": "Run the plan on the memory reader first. Instrument batch sizes and per-parent limits before replacing it with a database reader. Derive budgets on the server so the request cannot raise its own allowance.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Explain a query for three parents, each with a child page and a shared reference. Count unique targets and inspect planned batches against the adapter limit.",
+    "accept": "Every batch fits the limit, and each parent keeps its own offset and page size. Compare the result with an in-memory reference.",
+    "reject": "Set the expansion budget below the planned cost. Require rejection before the first callback and record the zero count.",
+    "report": "Include planned and observed counts, the page for each parent, and what happened when the limit was lowered."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/graph-planner",
+    "revision": "508a9c2c0c6482b8ac7076a80fea5c33a18fe268",
+    "referenceVersion": "0.1.0",
+    "path": "tests/planner.test.mjs",
+    "sha256": "546b7de5ce2e96270d3c20906922eeb5dddad5d2dd3789b1f35f451aa3cd9e0d",
+    "url": "https://github.com/fjellgrunn/graph-planner/blob/508a9c2c0c6482b8ac7076a80fea5c33a18fe268/tests/planner.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "graph-api",
+    "contracts"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

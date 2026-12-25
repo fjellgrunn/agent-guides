@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "lib-mongodb",
+  "title": "MongoDB",
+  "role": "lib-mongodb",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/lib-mongodb",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A document-level conditional write can protect an Item while multiple clients race to edit it.",
+    "skip": "Use the existing collection API if the data has no need for the Fjell envelope or address checks.",
+    "boundary": "Document-level atomicity does not freeze a multi-page export. Measure access paths and choose an appropriate snapshot outside the adapter."
+  },
+  "integration": {
+    "surface": [
+      "MongoStore"
+    ],
+    "approach": "Initialize the store on a disposable collection. Check the unique storage identity and the child-listing order before comparing a two-client race. Clean up only the explicitly allocated test database.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
+  },
+  "exercise": {
+    "task": "Use a disposable database. Capture one document in two clients, then race different replacements against the same observed content.",
+    "accept": "One replacement wins and readback agrees with that result. List children under a second parent and verify no overlap.",
+    "reject": "Submit the stale delete from the losing client. It must not delete the winner. Exercise a malformed stored identity in a separate isolated fixture.",
+    "report": "Report driver and server versions, matched counts and a post-race read. Never publish a connection string."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/lib-mongodb",
+    "revision": "bfaf13df3351e153fa62c08abbb60f9fd9653fa0",
+    "referenceVersion": "0.1.0",
+    "path": "tests/store.test.mjs",
+    "sha256": "fff5a6f47144d89248f6bb78388baacfbe155d202941eb6a5cfe41fb9c90a07f",
+    "url": "https://github.com/fjellgrunn/lib-mongodb/blob/bfaf13df3351e153fa62c08abbb60f9fd9653fa0/tests/store.test.mjs",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first. Set FJELL_MONGO_URL only for a disposable loopback MongoDB server. Tests create and remove test data.",
+    "sourceCommands": [
+      "npm ci",
+      "npm test"
+    ]
+  },
+  "related": [
+    "store-codec",
+    "lib-sequelize",
+    "bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

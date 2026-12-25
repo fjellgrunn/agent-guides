@@ -1,0 +1,60 @@
+{
+  "format": "fjell.agent/1",
+  "id": "common-config",
+  "title": "TypeScript tooling",
+  "role": "common-config",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/common-config",
+    "channel": "npm",
+    "version": "1.1.45",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Different build entry points can silently ship different exports. Decide whether a shared build convention belongs in the development toolchain.",
+    "skip": "Skip this package when the existing toolchain already builds and tests every consumer entry point.",
+    "boundary": "Packaging changes can affect entry points, module formats and executable headers. Verify the generated file and keep build helpers out of application code."
+  },
+  "integration": {
+    "surface": [
+      "createCliConfig"
+    ],
+    "approach": "Import the CLI helper from @fjell/common-config/esbuild/cli. Inspect external modules and the output entry after esbuild runs. A successful bundle inside a monorepo can still hide a missing runtime dependency.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Use a temporary CLI that imports a runtime dependency. Apply the documented CLI configuration and inspect what the build emits.",
+    "accept": "The built entry runs in a fresh working directory with only its declared runtime dependencies and prints the expected marker once.",
+    "reject": "Remove a required external dependency in an isolated copy. The test must expose any dependency accidentally supplied by the source workspace.",
+    "report": "Report the selected export, output module format and the result of running the built executable."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/common-config",
+    "revision": "d8e34f8afc0e9742d25d619980f5ed47a62af6f0",
+    "referenceVersion": "1.1.44",
+    "path": "tests/esbuild-config.test.js",
+    "sha256": "2ee3eda30d2243f74fb5e5c648356dff3fd13cd3957c1903973dc1f0d0649f4c",
+    "url": "https://github.com/fjellgrunn/common-config/blob/d8e34f8afc0e9742d25d619980f5ed47a62af6f0/tests/esbuild-config.test.js",
+    "requirements": "Use the specified Node.js toolchain and the locked esbuild dependency.",
+    "sourceCommands": [
+      "npm ci",
+      "node --test tests/esbuild-config.test.js"
+    ]
+  },
+  "related": [
+    "doctor",
+    "types"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

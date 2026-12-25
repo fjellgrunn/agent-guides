@@ -1,0 +1,62 @@
+{
+  "format": "fjell.agent/1",
+  "id": "python-graph-api",
+  "title": "Graph queries",
+  "role": "graph-api",
+  "language": "python",
+  "distribution": {
+    "name": "fjell-graph-api",
+    "channel": "preview",
+    "version": "0.1.0a1",
+    "entry": "fjell_graph_api/guides/AGENTS.md"
+  },
+  "decision": {
+    "when": "One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.",
+    "skip": "A single point lookup returning a fixed view needs no graph traversal.",
+    "boundary": "A reference can point outside the owner tree. Recheck access for each target and bound expansion. This API accepts structured Fjell selections. A GraphQL request needs an application adapter."
+  },
+  "integration": {
+    "surface": [
+      "Graph"
+    ],
+    "approach": "Build a graph from the complete approved snapshot. Run the same selection with two policy callbacks and require different permitted edges. Rebuild the graph when the source snapshot changes.",
+    "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code."
+  },
+  "exercise": {
+    "task": "Ask for two entries and their merchant names. Make both entries refer to the same merchant and count lookups within one request.",
+    "accept": "The allowed query returns both entries in order with just the selected merchant fields. A repeated key can be reused within the authorized request.",
+    "reject": "Deny access to the merchant while allowing the entries. No hidden name, raw target body or hidden count may leak through the edge.",
+    "report": "Return the selection, visible fields and observed batch sizes for both callers."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/python-graph-api",
+    "revision": "e76f81feb8be8f5643b2227861fafd69dee9735c",
+    "referenceVersion": "0.1.0a1",
+    "path": "tests/test_contract.py",
+    "sha256": "0d2d4317a984e6c8734fb951000bf36941fd6a30e04686b5d4b5e906ae22b3e8",
+    "url": "https://github.com/fjellgrunn/python-graph-api/blob/e76f81feb8be8f5643b2227861fafd69dee9735c/tests/test_contract.py",
+    "requirements": "Start in a fresh Python 3.11+ virtual environment with Git available. Read skipped-test reasons. A skipped service case gives no backend result.",
+    "sourceCommands": [
+      "python -m pip install -e '.[dev]'",
+      "python -m pip check",
+      "python -m pytest -q tests/test_contract.py"
+    ]
+  },
+  "related": [
+    "python-graph-planner",
+    "python-schema",
+    "python-registry"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
