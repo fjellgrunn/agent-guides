@@ -1,10 +1,10 @@
-# Verify fjell-node-examples 0.1.0
+# Verify fjell-node-examples 0.2.0
 
 ## Reproduce from source
 
 [Baseline 0.1.0 at d71c1bad37d3](https://github.com/fjellgrunn/example-node/tree/d71c1bad37d379ef32249147e934a664a9f5f891) · [Evidence file](https://github.com/fjellgrunn/example-node/blob/d71c1bad37d379ef32249147e934a664a9f5f891/tests/recipes.test.mjs)
 
-Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
+Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. The linked baseline predates this documentation package. Repeat the check on the installed version before claiming it passed there. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
 
 Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.
 

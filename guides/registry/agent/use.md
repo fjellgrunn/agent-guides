@@ -1,4 +1,4 @@
-# Reader registry in TypeScript · @fjell/registry 5.0.2
+# Reader registry in TypeScript · @fjell/registry 5.0.3
 
 When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.
 

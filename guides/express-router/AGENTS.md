@@ -1,4 +1,4 @@
-# Using @fjell/express-router 5.0.1 with an agent
+# Using @fjell/express-router 5.0.2 with an agent
 
 A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
 

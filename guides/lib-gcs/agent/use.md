@@ -1,4 +1,4 @@
-# Cloud Storage in TypeScript · @fjell/lib-gcs 5.0.1
+# Cloud Storage in TypeScript · @fjell/lib-gcs 5.0.2
 
 Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.
 

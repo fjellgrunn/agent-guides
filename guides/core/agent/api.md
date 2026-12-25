@@ -1,4 +1,4 @@
-# Source map · @fjell/core 5.0.2
+# Source map · @fjell/core 5.0.3
 
 Resolve `@fjell/core` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

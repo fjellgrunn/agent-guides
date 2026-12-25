@@ -20,6 +20,48 @@ Attach the contract, one public declaration and a small synthetic input. Use `py
 
 Supply the actual transcript and changed lines, omitting customer records, private paths and credentials. Ask for an independent counterexample.
 
+## Review two components together
+
+Suppose a Node.js application writes entry `0` to disk and reads it through a different process. You want to check whether the file lookup preserves the key built by the caller. Start in this checkout with the [books example](https://github.com/fjellgrunn/books/tree/v0.3.0/examples/node) beside it.
+
+```sh
+python3 guide.py discover npm ../books/examples/node/package-lock.json
+python3 guide.py brief npm ../books/examples/node/package-lock.json types lib-fs
+```
+
+Find the two versions in the output. The example uses `@fjell/types` 5.0.0. Its guide lives under `earlier/types/5.0.0/`. An agent reading the default guide for the most recent version could make a claim about an API this project cannot call. The brief selects an exact guide for each package using [dependency discovery](format.md#dependency-discovery).
+
+Give the output and a concrete request to your assistant.
+
+> Account A and account B each have an entry numbered 0. Read the code that builds the key and the path that opens the file. Identify what must be unique, propose a test that restarts the reader and show how to check that replacing A keeps B unchanged. Stop after the proposal.
+
+A useful reply names the caller, preserves the parent as well as the local identifier and checks the stored results after a fresh open. A passing test against a process-local map alone would miss path collisions on disk. If the assistant only has the brief, it should ask for the caller or describe the proposed check as a prediction.
+
+**When selection stops.** If the lock contains two copies of `@fjell/types`, the command refuses to choose one. Inspect which copy the caller resolves. Read the matching guide with `--version` and compare it with the actual declaration. A missing ID, an integrity mismatch or a source revision outside the catalog also stops the entire brief.
+
+For Python, the book's `requirements.txt` includes `first.txt`. Check that file separately. For Rust, the book's own application appears as an unrecognized local package. A partial-input notice counts parser warnings and other unmatched records. It does not copy their contents. Only selected public guide data and the matching evidence enter the brief. Before sharing, review the output for relevance and follow the application's policy on source disclosure.
+
+## Take one skill into a project
+
+For a repeated task, export only the component the application uses. A skill packages a short set of instructions and a few local references that a compatible client can load when the task matches. Use Python 3.11 or later from this checkout. Choose a new output filename.
+
+```sh
+python3 guide.py read rust-lib-sql --section skill
+python3 guide.py export-skill rust-lib-sql ./fjell-rust-lib-sql.zip
+python3 -m zipfile -l ./fjell-rust-lib-sql.zip
+```
+
+The first command shows the shipped workflow. The second writes a ZIP and prints its SHA-256. It cannot overwrite an existing file. Use `--version` for an earlier documented version. The ZIP contains only a folder named `fjell-rust-lib-sql` with `SKILL.md` and five files in `references/`. No scripts, credentials, hooks or automatic installation are included. The description helps a client select the right skill. Markdown links work inside the folder. The JSON contract retains its original package paths.
+
+1. Inspect all six files in a fresh directory. Compare the name, version or Git revision to the project's resolved dependency. Check what this client and project allow an agent to run.
+2. For Claude Code, copy the reviewed `fjell-rust-lib-sql` folder to the project's `.claude/skills/` directory. For Codex, use `.agents/skills/`. Keep one version per skill name. If a folder already exists, review the differences first. Start a fresh session where necessary.
+3. Try the prompt below. Ensure the agent finds the correct trait, cites a real method and proposes a way to observe a rollback. Inspect every proposed write. Keep the fixture local.
+4. Remove the copied folder to retire the skill. If a client cannot load a local skill, attach the Markdown brief to a conversation instead. No local service is necessary.
+
+> Use the fjell-rust-lib-sql skill. Identify the checked-out Store implementation and its revision. Show how to test whether a cancelled transfer leaves registration 0 unchanged under both teams. Cite a public method and name the database engine that would actually run. Stop before writing any files.
+
+The same steps work for `cache`, `python-core` and other component IDs. An exported skill is a snapshot. After changing a dependency, repeat discovery and review the new skill before replacing the old one.
+
 ## Local MCP
 
 Use a client that supports a local MCP server over standard I/O. Replace the paths with a Python 3.11+ executable and the absolute path to the reviewed script. This example uses the configuration shape accepted by clients with an `mcpServers` section.

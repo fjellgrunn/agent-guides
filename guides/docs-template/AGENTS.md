@@ -1,4 +1,4 @@
-# Using @fjell/docs-template 1.0.48 with an agent
+# Using @fjell/docs-template 1.0.50 with an agent
 
 A package author needs a repeatable way to prepare documentation pages with shared styling and configuration.
 

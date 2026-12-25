@@ -1,4 +1,4 @@
-# Application cache in TypeScript · @fjell/cache 5.1.0
+# Application cache in TypeScript · @fjell/cache 5.1.1
 
 Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.
 

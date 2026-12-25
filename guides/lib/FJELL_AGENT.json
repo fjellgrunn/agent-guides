@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/lib",
     "channel": "npm",
-    "version": "5.0.3",
+    "version": "5.0.4",
     "entry": "AGENTS.md"
   },
   "decision": {

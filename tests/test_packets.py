@@ -1,5 +1,6 @@
 """Verify the files used for handoff without any model or external service."""
 
+import hashlib
 import json
 import re
 import unittest
@@ -29,9 +30,29 @@ class PacketTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog.packet("types", "0.0.1")
 
+    def test_reader_documents_its_own_interface(self):
+        data = json.loads((ROOT / "FJELL_AGENT.json").read_bytes())
+        self.assertEqual(data["id"], "agent-guides")
+        self.assertNotIn(data["id"], Catalog().rows)
+        self.assertFalse(set(data["related"]) - Catalog().rows.keys())
+        stored = data["evidence"]
+        self.assertEqual(
+            hashlib.sha256((ROOT / stored["path"]).read_bytes()).hexdigest(),
+            stored["sha256"],
+        )
+        self.assertTrue((ROOT / data["distribution"]["entry"]).is_file())
+        for key, doc in data["reading"].items():
+            self.assertTrue((ROOT / doc).is_file(), key)
+        api = (ROOT / data["reading"]["api"]).read_text()
+        for name in data["integration"]["surface"]:
+            self.assertIn(name, api)
+        self.assertIn(
+            data["exercise"]["reject"], (ROOT / data["reading"]["workflow"]).read_text()
+        )
+
     def test_local_destinations(self):
         paths = list(ROOT.glob("*.md")) + [ROOT / "llms.txt"]
-        for folder in ("docs", "skills", "examples", "earlier", "guides"):
+        for folder in ("agent", "docs", "skills", "examples", "earlier", "guides"):
             paths.extend((ROOT / folder).rglob("*.md"))
         for path in paths:
             for href in re.findall(r"\]\(([^)]+)\)", path.read_text()):

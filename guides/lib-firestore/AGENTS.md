@@ -1,4 +1,4 @@
-# Using @fjell/lib-firestore 5.0.0 with an agent
+# Using @fjell/lib-firestore 5.0.1 with an agent
 
 A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.
 

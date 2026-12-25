@@ -12,7 +12,7 @@
 - [conformance · Project](guides/conformance/FJELL_AGENT.json) Independent implementations can agree on happy-path output while disagreeing on a stale change or a typed key. Compare their full answers.
 - [contracts · TypeScript](guides/contracts/FJELL_AGENT.json) Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.
 - [core · TypeScript](guides/core/FJELL_AGENT.json) Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
-- [docs-template · TypeScript](guides/docs-template/FJELL_AGENT.json) A package author needs a repeatable way to prepare documentation pages with shared styling and configuration.
+- [docs-template · TypeScript](guides/docs-template/FJELL_AGENT.json) A package author needs a repeatable way to prepare documentation pages with shared styling and configuration. [GitHub package 1.0.50](https://github.com/fjellgrunn/docs-template/releases/download/v1.0.50/fjell-docs-template-1.0.50.tgz). Verify this archive separately from npm.
 - [doctor · TypeScript](guides/doctor/FJELL_AGENT.json) A local project or dependency graph can violate the assumptions behind generated code. Map a symptom to a diagnostic before editing.
 - [example-crossing · Project](guides/example-crossing/FJELL_AGENT.json) Moving between SQL and document representations can keep every row and still change the meaning of a join. Test both storage and answers.
 - [example-matchday · Project](guides/example-matchday/FJELL_AGENT.json) An event can have an original credit and a later correction. Compare published editions without rewriting a previously closed report.

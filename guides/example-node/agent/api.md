@@ -1,4 +1,4 @@
-# Source map · fjell-node-examples 0.1.0
+# Source map · fjell-node-examples 0.2.0
 
 Inspect the scripts in package.json and the cited application files. This is an application checkout.
 

@@ -1,4 +1,4 @@
-# Core operations in TypeScript · @fjell/core 5.0.2
+# Core operations in TypeScript · @fjell/core 5.0.3
 
 Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
 

@@ -1,4 +1,4 @@
-# Documentation template in TypeScript · @fjell/docs-template 1.0.48
+# Documentation template in TypeScript · @fjell/docs-template 1.0.50
 
 A package author needs a repeatable way to prepare documentation pages with shared styling and configuration.
 

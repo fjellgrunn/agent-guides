@@ -1,4 +1,4 @@
-# Source map · @fjell/client-api 5.1.0
+# Source map · @fjell/client-api 5.1.1
 
 Resolve `@fjell/client-api` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

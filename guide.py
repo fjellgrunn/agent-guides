@@ -66,6 +66,7 @@ class Catalog:
                     "No exact guide for that version. Inspect the installed public interface."
                 )
             row = {**row, **matching}
+            row.pop("githubAsset", None)
             root = "earlier/" + key + "/" + version
         return row, root
 
@@ -89,8 +90,11 @@ class Catalog:
                     "channel",
                     "version",
                     "when",
+                    "surface",
                 )
             }
+            if "githubAsset" in row:
+                info["githubAsset"] = row["githubAsset"]
             text = " ".join(str(v) for v in info.values()).casefold()
             if all(t in text for t in tokens):
                 yield info
@@ -147,7 +151,33 @@ class Catalog:
         ]
         if source["sourceCommands"]:
             sections.append("```sh\n" + "\n".join(source["sourceCommands"]) + "\n```")
+        row, _ = self.select(key, version)
+        if release := row.get("githubAsset"):
+            sections[1] = (
+                f"Component `{key}` · GitHub release asset · guide format {data['format']}"
+            )
+            sections.insert(
+                2,
+                f"Use the [GitHub package]({release['url']}) at `{release['revision']}`. This guide covers the downloaded archive. Check its integrity `{release['integrity']}`. Registry availability is separate.",
+            )
+        if checkout := row.get("checkout"):
+            sections.extend(
+                [
+                    "## Source with these files",
+                    f"[Reviewed checkout]({row['origin']}/tree/{checkout['revision']}) · [CI]({checkout['check']}). It contains the guide files. Keep the application’s existing source pin unless a version change is part of the task.",
+                ]
+            )
         return "\n\n".join(sections)
+
+    def compare_text(self, key, name, got, version=None):
+        expected = self.raw(key, name, version)
+        # Project notes may follow the exact packaged opening.
+        note = b"\n---\n\n## Working in the source repository\n"
+        extra = name == FILES["start"] and got.startswith(expected + note)
+        if not extra and got != expected:
+            raise ValueError(
+                f"Different guide: {name}. Check the revision and version."
+            )
 
     def compare(self, key, root, version=None):
         """Compare only the guide set. Host applications still need to verify their lockfile."""
@@ -156,15 +186,8 @@ class Catalog:
             Path() if (root / FILES["contract"]).exists() else Path(row["entry"]).parent
         )
         for name in FILES.values():
-            expected = self.raw(key, name, version)
             got = read_file(root, (base / name).as_posix())
-            # Project notes may follow the exact packaged opening.
-            note = b"\n---\n\n## Working in the source repository\n"
-            extra = name == FILES["start"] and got.startswith(expected + note)
-            if not extra and got != expected:
-                raise ValueError(
-                    f"Different guide: {name}. Check the revision and version."
-                )
+            self.compare_text(key, name, got, version)
         metadata = []
         if row["version"] is not None:
             which = {
@@ -213,7 +236,7 @@ def cli():
     search.add_argument("--language", choices=LANGUAGES)
     search.add_argument("--query", default="")
     search.add_argument("--json", action="store_true")
-    for name in ("read", "prompt", "check", "packet"):
+    for name in ("read", "prompt", "check", "packet", "artifact", "export-skill"):
         command = sub.add_parser(name)
         command.add_argument("id")
         command.add_argument(
@@ -221,6 +244,19 @@ def cli():
         )
         if name == "read":
             command.add_argument("--section", choices=SECTIONS, default="contract")
+        if name == "export-skill":
+            command.add_argument(
+                "output", type=Path, help="New .zip file for one portable skill"
+            )
+        if name == "artifact":
+            command.add_argument(
+                "path", type=Path, help="Local .tgz, .crate, .tar.gz or .whl package"
+            )
+            command.add_argument(
+                "--npm-integrity",
+                action="store_true",
+                help="Also require the recorded npm archive SHA-512",
+            )
         if name == "check":
             command.add_argument(
                 "directory",
@@ -233,10 +269,17 @@ def cli():
     )
     discovery.add_argument("kind", choices=["npm", "cargo", "pip"])
     discovery.add_argument("path", type=Path)
+    brief_parser = sub.add_parser(
+        "brief",
+        help="Prepare a review brief from one dependency file for one to four components",
+    )
+    brief_parser.add_argument("kind", choices=["npm", "cargo", "pip"])
+    brief_parser.add_argument("path", type=Path)
+    brief_parser.add_argument("ids", nargs="+", metavar="ID")
     sub.add_parser("mcp", help="Run the optional read-only standard I/O server")
     args = parser.parse_args()
     catalog = Catalog()
-    if args.command == "discover":
+    if args.command in ("discover", "brief"):
         from scripts.discovery import discover
 
         try:
@@ -245,7 +288,12 @@ def cli():
             sys.exit(
                 "Cannot parse input. Check the file format, supported syntax and size."
             )
-        print(serialize(packet))
+        if args.command == "brief":
+            from scripts.brief import brief
+
+            print(brief(catalog, packet, args.ids))
+        else:
+            print(serialize(packet))
         return
     if args.command == "mcp":
         from scripts.server import serve
@@ -262,7 +310,7 @@ def cli():
                         [
                             row["id"],
                             row["language"],
-                            row["channel"],
+                            "github-asset" if "githubAsset" in row else row["channel"],
                             row["version"] or "unversioned",
                             row["title"],
                         ]
@@ -270,6 +318,37 @@ def cli():
                 )
     elif args.command == "packet":
         print(catalog.packet(args.id, args.version))
+    elif args.command == "export-skill":
+        from scripts.skill import skill_zip
+
+        if args.output.suffix != ".zip":
+            raise ValueError("Use a new file ending in .zip")
+        content = skill_zip(catalog, args.id, args.version)
+        with args.output.open("xb") as f:
+            f.write(content)
+        print(
+            serialize(
+                {
+                    "skill": "fjell-" + args.id,
+                    "sha256": hashlib.sha256(content).hexdigest(),
+                }
+            )
+        )
+    elif args.command == "artifact":
+        from scripts.artifact import inspect
+
+        print(
+            serialize(
+                inspect(
+                    catalog,
+                    args.id,
+                    args.path,
+                    FILES.values(),
+                    args.version,
+                    args.npm_integrity,
+                )
+            )
+        )
     elif args.command == "check":
         print(serialize(catalog.compare(args.id, args.directory, args.version)))
     else:

@@ -1,4 +1,4 @@
-# Using @fjell/lib-sequelize 5.2.0 with an agent
+# Using @fjell/lib-sequelize 5.2.1 with an agent
 
 Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.
 

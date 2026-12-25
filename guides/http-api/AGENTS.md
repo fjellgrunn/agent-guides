@@ -1,4 +1,4 @@
-# Using @fjell/http-api 5.0.1 with an agent
+# Using @fjell/http-api 5.0.2 with an agent
 
 The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.
 

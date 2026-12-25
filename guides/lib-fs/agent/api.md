@@ -1,4 +1,4 @@
-# Source map · @fjell/lib-fs 5.0.1
+# Source map · @fjell/lib-fs 5.0.2
 
 Resolve `@fjell/lib-fs` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

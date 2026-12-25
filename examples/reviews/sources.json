@@ -1,0 +1,12 @@
+{
+  "revision": "6f485563919ce23b40817b0c3712391101a8a1ff",
+  "sha256": {
+    "examples/node/lookup.ts": "dde17443e28c3b62dc9a21ac01b2937136765003e328b8fb579e3c5de192a393",
+    "examples/node/package-lock.json": "f5fb03b1804666bc5d7dd9fa42c5105b70e005bee6084ad1524a3b3218bf622e",
+    "examples/node/storage.ts": "af44dc4038bef2cd8a934830f9804d03a16f71083fee2e0c19c95370e65edfa9",
+    "examples/python/first.txt": "4c5f140af7e94ae0ee61020ab7a40ff70988d528d1ca5ea0e661766df6fbf6e5",
+    "examples/python/policy.py": "8f8e6cdb491a17ba5d636bbfb158575b8399f52329c5b0e7a87c2afe7900615a",
+    "examples/rust/Cargo.lock": "13e6a40a4f83104ed96cd5422cf2e346812a5f50ab184d49a2bacbe091d9ad63",
+    "examples/rust/src/bin/transfer.rs": "5d0173d4d5437bf59d0adfaad3e4e0bd7fe8e50a4e5c9fc9f4325da137cf424f"
+  }
+}

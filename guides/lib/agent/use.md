@@ -1,4 +1,4 @@
-# Domain library in TypeScript · @fjell/lib 5.0.3
+# Domain library in TypeScript · @fjell/lib 5.0.4
 
 A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.
 

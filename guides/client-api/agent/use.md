@@ -1,4 +1,4 @@
-# Remote reader in TypeScript · @fjell/client-api 5.1.0
+# Remote reader in TypeScript · @fjell/client-api 5.1.1
 
 A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.
 

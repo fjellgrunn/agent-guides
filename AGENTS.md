@@ -1,5 +1,7 @@
 # Using this repository with an agent
 
+The reader has its own [contract](FJELL_AGENT.json), [integration notes](agent/use.md), [interface map](agent/api.md), [tests](agent/verify.md) and [playbook](agent/SKILL.md).
+
 For application work, begin with the [selection playbook](skills/fjell-guide/SKILL.md). For a conversation without tooling, open [llms.txt](llms.txt), then share just the matching contract and one API example. [Client setup](docs/clients.md) covers Claude Code, ChatGPT and local MCP.
 
 - Use the consumer's actual revision and package name. A current page cannot certify an old installation. A reported npm version is independent of a source preview.

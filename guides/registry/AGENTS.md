@@ -1,4 +1,4 @@
-# Using @fjell/registry 5.0.2 with an agent
+# Using @fjell/registry 5.0.3 with an agent
 
 When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.
 
