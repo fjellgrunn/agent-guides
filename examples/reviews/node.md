@@ -1,12 +1,18 @@
-# Can a retried create change the stored amount?
+# Can a second create change the amount?
 
 Fjell · TypeScript · local review · synthetic data
 
 ## Request for the assistant
 
-> The next operation is `store.create(record(a, 1), { key: a })`. Predict the outcome and the two amounts on a fresh read. Give one assertion about the error and two about the data. Explain why an assertion that accepts every rejection could pass for the wrong reason. What would you add to check persistence across a restart?
+> The next create uses the same key as the first A entry and a **different** amount. Predict the result of `store.create(record(a, 1), { key: a })` and the next two reads. This is a conflicting duplicate. What else would you test for an identical retry and for a restart? Why could a test that accepts every rejection pass for the wrong reason?
 
-Work from these excerpts first. Separate predictions, assumptions and observations. If you need more context, name the precise definition you would inspect. Stop after the proposal. No commands, source changes, service access or customer data are needed.
+Work only from these excerpts first. Begin with one flat JSON object on its own line. Replace each `"unknown"` with your prediction where possible. Keep `"unknown"` if you need another definition.
+
+`{"rejected":"unknown","causeCode":"unknown","aCents":"unknown","bCents":"unknown"}`
+
+Use a Boolean for `rejected`, the value of the nested `cause.code` for `causeCode` (null if absent), and whole cents for the next read of A and B. If the excerpt cannot establish the code, identify the declaration or test that would resolve it.
+
+After the object, explain each assumption, give an assertion for each claim and name any missing definition. Separate predictions from observations. Wait for review before running commands or changing anything. Use only the synthetic data below.
 
 ## Inputs
 

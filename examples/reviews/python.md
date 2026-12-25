@@ -1,12 +1,18 @@
-# Which edits should reach storage?
+# Which edits reach storage?
 
 Fjell · Python · local review · synthetic data
 
 ## Request for the assistant
 
-> Consider three independent edits. Submit an A edit that also changes its memo, submit a B edit for one cent, then submit a valid change of A to zero cents. For each, predict whether `Observed.replace` runs and what the two reads should return. Name the extra assertion that distinguishes refusal before a write from a change undone afterwards. What would happen to a Boolean amount at the policy check?
+> Treat these as three independent trials. Start **each** with a fresh store, the original two entries and an empty `changes` list. First propose changing A to 1300 cents and changing its memo. In a second trial propose changing B to one cent. In a third, change only A’s amount to zero. Use `candidate` for all three, with the extra memo edit in the first. What would the trace reveal that a final read could miss?
 
-Work from these excerpts first. Separate predictions, assumptions and observations. If you need more context, name the precise definition you would inspect. Stop after the proposal. No commands, source changes, service access or customer data are needed.
+Work only from these excerpts first. Begin with one flat JSON object on its own line. Replace each `"unknown"` with your prediction where possible. Keep `"unknown"` if you need another definition.
+
+`{"memoWrites":"unknown","otherWrites":"unknown","zeroWrites":"unknown","aCents":"unknown","bCents":"unknown","boolAllowed":"unknown"}`
+
+Report the number of calls to `Observed.replace` in each trial. Give the two amounts after the zero edit. For `boolAllowed` predict whether the policy accepts a Boolean that reaches its cents comparison. Explain the balances after the first and second trials separately.
+
+After the object, explain each assumption, give an assertion for each claim and name any missing definition. Separate predictions from observations. Wait for review before running commands or changing anything. Use only the synthetic data below.
 
 ## Inputs
 

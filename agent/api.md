@@ -4,6 +4,7 @@ The [index](../index.json) describes the available packages. The [reader's own c
 
 | Input | Interface | Output |
 | --- | --- | --- |
+| A stack and optional prediction | `python3 guide.py practice rust`, then `python3 guide.py practice rust --check < prediction.json` | The Markdown exercise, then a field comparison with the recorded example |
 | Words and an optional language | `python3 guide.py list --query core --language python --json` | Matching IDs and public names |
 | One ID and optional exact version | `python3 guide.py read types --version 5.0.0` | One verified component contract |
 | One lockfile or set of requirements | `python3 guide.py discover npm /path/to/package-lock.json` | Individual dependency matches, ambiguity counts and warnings |

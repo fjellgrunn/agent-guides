@@ -7,7 +7,7 @@
   "distribution": {
     "name": "fjellgrunn/agent-guides",
     "channel": "source",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -19,6 +19,7 @@
     "surface": [
       "guide.py",
       "index.json",
+      "guide.py practice",
       "find_fjell",
       "read_fjell"
     ],
