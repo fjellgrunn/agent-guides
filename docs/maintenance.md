@@ -14,6 +14,21 @@ For a source distribution, compare the implementation with the pinned API refere
 
 When a packable release is available only as a GitHub asset, independently download the asset and compare it to the reviewed build. Verify the release commit and retained package files. Record that exact version and digest in [github-assets.json](../editorial/github-assets.json) and select its guide in `targets.json`. Never put an unpublished archive in `integrity.json`. If the registry publishes the release, check its bytes again before changing the availability record.
 
+## Change a review exercise
+
+The [exercises](../examples/reviews/README.md) pair an incomplete excerpt with a prediction a reader can check. Give the selected Markdown file to the agent first. Keep observations separate. Each answer must follow from a run with the specified dependency versions. Use a new directory for the Node.js store, a fresh Python store for each case and explicit reads before and after the Rust rollback. Record how an independent reader can repeat any check that goes beyond the printed program.
+
+When the code changes, verify the book revision and attribution in [sources.json](../examples/reviews/sources.json) and check every excerpt. Read the assertions again before changing [observations.json](../examples/reviews/observations.json) and the independent expectations in the tests. The offline page is generated from the three prompts, those observations, the cover and a local [template](../scripts/practice.template.html). It does not fetch data or execute pasted text.
+
+```sh
+python3 scripts/check_reviews.py /path/to/books
+python3 -m scripts.render_practice
+python3 -m scripts.render_practice --check
+python3 -m unittest tests.test_practice
+```
+
+Open the generated HTML locally, switch exercises and try a correct reply, an unknown field value and a wrong type. Compare with `guide.py practice` using the same input. With JavaScript turned off, the prompts, references, observations and commands should still be readable.
+
 ## Rebuild and inspect
 
 ```sh

@@ -10,11 +10,22 @@ This repository is a local reference for 96 Fjell libraries, applications and pr
 
 ## Try one review without sharing your project
 
-Give Claude Code or ChatGPT **one** small file. Each contains a request and code from the third edition books. Compare the prediction with [the answers and runnable checks](examples/reviews/README.md).
+Open **[Practice with a coding agent](https://getfjell.com/agent-docs/reviews/practice.html)** or open `examples/reviews/practice.html` from the extracted download. Choose a language, copy the exercise, then paste just the predicted JSON into the page. The comparison runs locally without calling a model. Each field leads to an assertion to inspect.
 
-- [Node.js](examples/reviews/node.md) · Will a retried create change either account?
+For a chat without tools, give Claude Code or ChatGPT **one** small file. Each contains a request and code from the third edition books. Compare the prediction with [the answers and runnable checks](examples/reviews/README.md).
+
+- [Node.js](examples/reviews/node.md) · Will a second create with a different amount change either account?
 - [Python](examples/reviews/python.md) · Which edits will reach storage?
 - [Rust](examples/reviews/rust.md) · What survives a conflict inside SQLite?
+
+If you use a coding agent in the terminal, try the same review with the CLI. Save the agent’s JSON object alone in a new file named `prediction.json`. Choose `node`, `python` or `rust` in both commands.
+
+```sh
+python3 guide.py practice node
+python3 guide.py practice node --check < prediction.json
+```
+
+Read [how to interpret a comparison](examples/reviews/README.md) before treating any prediction as evidence.
 
 ## Start with a question
 

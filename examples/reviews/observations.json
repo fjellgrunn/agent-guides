@@ -1,0 +1,58 @@
+{
+  "node": {
+    "label": "Node.js",
+    "topic": "Duplicate create",
+    "title": "Can a second create change the amount?",
+    "setup": "Accounts A and B both have entry zero. A second create reuses A’s key and asks to store one cent where there are already 1,250.",
+    "task": "Ask what the filesystem adapter will return, which error code would explain a failure and how much the next read will show for each account.",
+    "fields": {
+      "rejected": [true, "Did the create reject?", "Distinguish creation from an explicit update."],
+      "causeCode": ["EEXIST", "Error cause code", "Inspect the nested cause. A permissions error could also reject."],
+      "aCents": [1250, "A after the call", "Read entry zero under A. The original record survives."],
+      "bCents": [900, "B after the call", "Read the same local number under B to catch an incomplete key."]
+    },
+    "lesson": "The duplicate is a different payload at an existing key. A retry with an identical payload is a separate case. To prove restart behavior, close the first process, keep the directory and read both keys from another process.",
+    "path": "node/storage.ts#L43-L64",
+    "commands": ["cd examples/node", "npm ci", "npm run storage --silent"],
+    "needs": "Node.js 22.14+ or 24 and npm",
+    "chapter": 7
+  },
+  "python": {
+    "label": "Python",
+    "topic": "Write policy",
+    "title": "Which edits reach storage?",
+    "setup": "A holds 1,250 cents and B holds 900. Each proposal starts with fresh copies of both entries and an empty write trace.",
+    "task": "Count attempted writes for three proposals. Then distinguish the integer zero from a Boolean.",
+    "fields": {
+      "memoWrites": [0, "Write attempts with a new memo", "The policy reconstructs an allowed edit. It cannot reproduce a changed memo."],
+      "otherWrites": [0, "Write attempts for B", "The grant covers only entries whose parent is account A."],
+      "zeroWrites": [1, "Write attempts setting A to zero", "Zero is an allowed integer amount. Check the attempt as well as the final value."],
+      "aCents": [0, "A after the zero edit", "Read A after submitting the permitted replacement."],
+      "bCents": [900, "B after the zero edit", "Check the unchanged account independently."],
+      "boolAllowed": [false, "Would the policy accept a Boolean?", "An exact type check distinguishes False from the integer 0. This is an extra check at the policy boundary."]
+    },
+    "lesson": "For each refusal the trace is empty and A and B retain 1250 and 900 cents. Unchanged balances alone could hide a write that was undone. The program also exercises several refusals in sequence. The fresh trials and the Boolean question extend that test.",
+    "path": "python/policy.py#L28-L83",
+    "commands": ["cd examples/python", "python3 -m venv .venv", ".venv/bin/python -m pip install -r first.txt", ".venv/bin/python policy.py"],
+    "needs": "Python 3.11–3.14, Git and a POSIX shell",
+    "chapter": 20
+  },
+  "rust": {
+    "label": "Rust",
+    "topic": "SQLite transaction",
+    "title": "Does a conflict undo a staged copy?",
+    "setup": "Two reads of A’s entry zero return 1,250 and then 1,300 cents. The destination is an empty SQLite database.",
+    "task": "Predict the error, the value inside the open transaction and the value after the caller rolls it back.",
+    "fields": {
+      "error": ["Conflict", "Error variant", "The two source reads disagree. The full result is Err(Error::Conflict)."],
+      "stagedCents": [1250, "Inside the transaction", "The first value was written before the second source read exposed the conflict."],
+      "afterCents": [null, "After explicit rollback", "A second read on the same connection finds no destination record. Missing differs from zero."],
+      "automaticRollback": [false, "Did the copy function roll back?", "The transaction is still open when the error is returned. The caller explicitly rolls it back."]
+    },
+    "lesson": "Check the error and both reads separately. This establishes the behavior of the tested SQLite path. A PostgreSQL claim needs its own driver, transaction and independent connection test.",
+    "path": "rust/src/bin/transfer.rs#L33-L58",
+    "commands": ["cd examples/rust", "cargo run --locked --bin transfer"],
+    "needs": "Rust 1.89+, Git and a C toolchain for bundled SQLite",
+    "chapter": 29
+  }
+}

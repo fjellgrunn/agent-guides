@@ -277,7 +277,27 @@ def cli():
     brief_parser.add_argument("path", type=Path)
     brief_parser.add_argument("ids", nargs="+", metavar="ID")
     sub.add_parser("mcp", help="Run the optional read-only standard I/O server")
+    practice = sub.add_parser(
+        "practice", help="Print a review exercise or check one JSON prediction locally"
+    )
+    practice.add_argument("case", choices=("node", "python", "rust"))
+    practice.add_argument(
+        "--check", action="store_true", help="Compare a JSON object on standard input"
+    )
     args = parser.parse_args()
+    if args.command == "practice":
+        from scripts.practice import LIMIT as INPUT_LIMIT
+        from scripts.practice import compare, exercise
+
+        if not args.check:
+            sys.stdout.buffer.write(exercise(args.case).encode("utf-8"))
+            return
+        try:
+            report = compare(args.case, sys.stdin.buffer.read(INPUT_LIMIT + 1))
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(serialize(report))
+        sys.exit(0 if report["matched"] else 1)
     catalog = Catalog()
     if args.command in ("discover", "brief"):
         from scripts.discovery import discover

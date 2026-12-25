@@ -4,9 +4,15 @@ Fjell · Rust · local review · synthetic data
 
 ## Request for the assistant
 
-> Predict the result of `copy_verified`, the state visible through `staged`, and what a read on the same connection should see after an explicit rollback. Show a separate assertion for each claim. Which part of this behavior depends on the caller? Could the same test establish a PostgreSQL guarantee?
+> Predict the result of `copy_verified`, the state visible through `staged` while the transaction is still open and the state on the same connection after the caller explicitly calls `trial.rollback()?`. Which layer owns rollback? Explain what this SQLite trial can establish about PostgreSQL.
 
-Work from these excerpts first. Separate predictions, assumptions and observations. If you need more context, name the precise definition you would inspect. Stop after the proposal. No commands, source changes, service access or customer data are needed.
+Work only from these excerpts first. Begin with one flat JSON object on its own line. Replace each `"unknown"` with your prediction where possible. Keep `"unknown"` if you need another definition.
+
+`{"error":"unknown","stagedCents":"unknown","afterCents":"unknown","automaticRollback":"unknown"}`
+
+For `error` use the Rust error variant name alone, or null on success. Use whole cents for each read and null for a missing record. For `automaticRollback` predict whether `copy_verified` itself undoes its staged write before it returns. Identify the definition you need to verify the variant.
+
+After the object, explain each assumption, give an assertion for each claim and name any missing definition. Separate predictions from observations. Wait for review before running commands or changing anything. Use only the synthetic data below.
 
 ## Inputs
 

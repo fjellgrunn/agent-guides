@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="description" content="Give a coding agent a real Fjell example in Node.js, Python or Rust. Compare its prediction locally and run the corresponding program.">
+<title>Check an agent’s prediction · Fjell Field Library</title>
+<link rel="icon" href="data:,">
+<style>
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {color-scheme:light;--ink:#102f2c;--ocean:#0e5049;--rust:#963614;--rule:#b7c8bb;--paper:#fcf9f0;--mist:#e7eee4}
+body {margin:0;background:var(--paper);color:var(--ink);font:1.045rem/1.55 system-ui, sans-serif;overflow-wrap:anywhere}
+main,footer {width:min(1120px,90%);margin:auto}
+main {padding-top:1.25rem}
+a {color:var(--ocean);text-underline-offset:.21em}
+a:hover,summary:hover {color:var(--rust)}
+:focus-visible {outline:3px solid #0065b8;outline-offset:4px}
+h1,h2,h3,.brand {font-family:Georgia,"Liberation Serif",serif;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(2.2rem,4.7vw,3.75rem);line-height:1.04;max-width:17ch}
+h2 {font-size:clamp(1.85rem,3.25vw,2.6rem);line-height:1.11;margin:.48rem 0 .54rem}
+h3 {font-size:clamp(1.4rem,2vw,1.68rem);line-height:1.2;display:flex;align-items:baseline;gap:.65rem}
+h3 span {flex:none;background:var(--ink);color:var(--paper);border-radius:50%;height:1.7rem;width:1.7rem;display:grid;place-items:center;font:600 1rem/1 system-ui}
+.mark,.mast,.actions,.links,nav {display:flex;align-items:center;flex-wrap:wrap}
+.mast {border-bottom:1px solid var(--rule);padding-bottom:.82rem;justify-content:space-between;gap:.4rem 1rem}
+.mark {gap:.8rem}
+.brand {font-weight:bold;font-size:1.85rem;line-height:1;display:flex;align-items:center;gap:.45rem}
+.brand svg {width:2.05rem;height:2.05rem}
+.mark a,.mast small,footer {font-size:.9rem}
+.mark a {font-weight:600}
+.hero {display:grid;grid-template-columns:1.46fr 1fr;align-items:center;gap:3%;padding:clamp(1.25rem,3vw,2.1rem) 0}
+.hero p {margin-top:.85rem;max-width:46ch}
+.art {position:relative;overflow:hidden;border-radius:4px;height:clamp(155px,17vw,222px)}
+.art img {position:absolute;right:0;top:0;width:250%;height:100%;object-fit:cover;object-position:right}
+nav {border-block:1px solid var(--rule);gap:.2rem .4rem;padding:.52rem 0}
+nav a {display:block;font-weight:700;text-decoration:none;line-height:1.3;padding:.55rem 1.07rem;border-radius:4px}
+nav a:hover {background:var(--mist)}
+nav a[aria-current] {background:var(--ink);color:#fff}
+.kicker {font-size:.78rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--rust)}
+article {padding:.25rem 0 1.8rem;scroll-margin-top:4.6rem}
+.case-title {padding:1.15rem 0 1.4rem}
+.case-title p {max-width:85ch}
+.work {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:3.4%}
+.work section {min-width:0;padding:1.35rem 0;border-top:3px solid var(--ocean)}
+.work section+section {padding:1.35rem 1.55rem;background:var(--mist)}
+p+p,section>p,section>details,.editor {margin-top:.88rem}
+.actions,.links {gap:.55rem 1.18rem;margin:1rem 0 .65rem}
+button,.actions a {font:bold .94rem/1.35 system-ui;cursor:pointer}
+button {border:0;background:var(--ink);color:white;padding:.78rem 1.08rem;border-radius:4px}
+button:hover {background:var(--ocean)}
+.secondary {background:transparent;color:var(--ink);padding:.4rem 0;text-decoration:underline;text-underline-offset:.22em}
+.secondary:hover {background:transparent;color:var(--rust)}
+details {border-top:1px solid #a5b7aa;padding-top:.7rem}
+summary {font-size:.97rem;font-weight:650;color:var(--ocean);cursor:pointer}
+pre,code,textarea {font-family:ui-monospace,Consolas,"Liberation Mono",monospace;font-size:.9rem}
+textarea,pre {display:block;width:100%;background:#fff;color:var(--ink);border:1px solid #788f85;border-radius:3px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere;word-break:break-word;padding:.8rem}
+textarea {resize:vertical;margin:.65rem 0;min-height:7rem}
+textarea::placeholder {color:#526961;opacity:1}
+textarea[aria-invalid=true] {border-color:#942911;outline:1px solid #942911}
+pre {max-height:28rem;overflow:auto}
+.hint,.need,.notice,.outcome,.answer,.links {font-size:.94rem}
+.notice:empty,.outcome:empty {margin:0}
+.notice,.outcome {color:var(--ocean);font-weight:650}
+.outcome:not(:empty) {border-left:.23rem solid currentColor;padding:.36rem .85rem}
+.outcome.flag,[data-status=different] .verdict,[data-status=unresolved] .verdict {color:#8c2c0d}
+.fields {list-style:none;margin:.8rem 0;padding:0}
+.fields li {padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.fields li div {display:flex;align-items:baseline;gap:.22rem .7rem;flex-wrap:wrap}
+.fields li p {font-size:.91rem;margin-top:.2rem}
+.fields code {font-weight:bold}
+.verdict {font-weight:bold;font-size:.84rem;color:var(--ocean);margin-left:auto}
+footer {padding:1.2rem 0 2.6rem;border-top:1px solid var(--rule)}
+footer p {max-width:88ch}
+@media(max-width:850px) {
+  .hero {grid-template-columns:1fr;gap:1rem}
+  .art {height:clamp(120px,33vw,195px)}
+  .hero p,h1 {max-width:none}
+  .work {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .work section+section {padding:1.12rem}
+}
+@media(max-width:480px) {
+  main,footer {width:91%}
+  .mast small {display:none}
+  body {font-size:1rem}
+  .mark {gap:.62rem}
+  .case-title {padding:1rem 0}
+  nav a {padding:.54rem .78rem;font-size:.94rem}
+  .work section {padding:.88rem 0 .22rem}
+  .work section+section {padding:1rem .87rem}
+  .actions {gap:.6rem .95rem}
+  .editor .compare {width:100%}
+  .verdict {margin-left:0}
+}
+@media print {
+  nav,.mast small,.actions,textarea,label,.editor,.read,.hero img {display:none!important}
+  .hero,.work {display:block}
+  details.answer {break-before:auto}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="mast">
+    <div class="mark"><span class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#102f2c"/><circle cx="29" cy="10" r="4" fill="#f6b340"/><path d="M5 27 16 10 26 25 30 19 36 28" fill="none" stroke="#fff7e1" stroke-width="3.5" stroke-linejoin="round"/><path d="M11 32h18" stroke="#9dd5bb" stroke-width="3"/></svg>Fjell</span><a href="https://getfjell.com/books.html#practice">Field Library</a></div>
+    <small>Three exercises · Works offline</small>
+  </div>
+  <header class="hero">
+    <div><h1>Check an agent’s prediction</h1>
+      <p>Give Claude Code or ChatGPT a short example. Compare its answer with the recorded result, then run the program yourself.</p>
+    </div>
+    <div class="art"><img src="data:image/jpeg;base64,{{cover}}" alt="A radio on a desk overlooking a fjord"></div>
+  </header>
+  <nav aria-label="Choose an exercise">
+    <a href="#node">Node.js</a><a href="#python">Python</a><a href="#rust">Rust</a>
+  </nav>
+{{panels}}
+</main>
+<footer>
+  <p>{{scope}}</p>
+  <p>From the <a href="https://github.com/fjellgrunn/books/tree/v0.3.0">Fjell Field Library</a> by Timothy O’Brien, published by Discursive. <a href="https://github.com/fjellgrunn/agent-guides/tree/v0.2.0/examples/reviews">Guide sources</a></p>
+</footer>
+<script>
+"use strict";
+(() => {
+  const tabs = [...document.querySelectorAll("nav a")];
+  const cases = [...document.querySelectorAll("main article")];
+  function select() {
+    const current = cases.find(item => "#" + item.id === location.hash) || cases[0];
+    for (const item of cases) item.hidden = current !== item;
+    for (const tab of tabs) {
+      if (tab.hash === "#" + current.id) tab.setAttribute("aria-current", "location");
+      else tab.removeAttribute("aria-current");
+    }
+  }
+
+  // Mask strings before checking counts. JSON.parse alone drops repeated keys.
+  function prediction(raw, fields) {
+    if (raw.length > 4096 || new TextEncoder().encode(raw).length > 4096) return null;
+    const masked = raw.replace(/"(?:\\.|[^"\\])*"/g, '""');
+    if (/\d[.eE]/.test(masked) || masked.split(":").length !== fields.length + 1) return null;
+    let data;
+    try { data = JSON.parse(raw); } catch { return null; }
+    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+    if (Object.keys(data).length !== fields.length) return null;
+    return fields.every(row => {
+      const key = row.dataset.field;
+      const val = data[key];
+      return Object.prototype.hasOwnProperty.call(data, key)
+        && (val === null || Number.isSafeInteger(val) || ["string", "boolean"].includes(typeof val));
+    }) ? data : null;
+  }
+
+  for (const item of cases) {
+    const get = s => item.querySelector(s);
+    const prompt = get(".read pre");
+    const area = get("textarea");
+    const result = get(".outcome");
+    const key = get(".answer");
+    const fields = [...item.querySelectorAll("[data-field]")];
+    const notice = get(".notice");
+    const download = get(".download");
+    const packet = new Blob([prompt.textContent], {type:"text/markdown;charset=utf-8"});
+    download.href = URL.createObjectURL(packet);
+
+    get(".copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        notice.textContent = "Exercise copied. Send it to your coding agent.";
+      } catch {
+        get(".read").open = true;
+        prompt.focus();
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        const range = document.createRange();
+        range.selectNodeContents(prompt);
+        selection.addRange(range);
+        notice.textContent = "Exercise selected. Copy the text or download the Markdown file.";
+      }
+    });
+
+    function reset() {
+      area.removeAttribute("aria-invalid");
+      result.textContent = "";
+      result.classList.remove("flag");
+      key.open = false;
+      for (const row of fields) {
+        delete row.dataset.status;
+        row.querySelector(".verdict")?.remove();
+      }
+    }
+
+    area.addEventListener("input", reset);
+    get(".clear").addEventListener("click", () => {
+      area.value = "";
+      reset();
+      area.focus();
+    });
+    get(".blank").addEventListener("click", () => {
+      if (area.value.trim()) {
+        result.textContent = "Clear the current reply first to use a blank template.";
+        result.classList.add("flag");
+        area.focus();
+        return;
+      }
+      reset();
+      area.value = JSON.stringify(JSON.parse(area.placeholder), null, 2);
+      area.focus();
+    });
+    get(".compare").addEventListener("click", () => {
+      reset();
+      const data = prediction(area.value, fields);
+      if (!data) {
+        result.classList.add("flag");
+        result.textContent = "Use just the JSON object for this exercise. Include each template field once. Use whole numbers, strings, Booleans or null. Keep integers within the JavaScript safe range and the input within 4096 UTF-8 bytes.";
+        area.setAttribute("aria-invalid", "true");
+        area.focus();
+        return;
+      }
+      let matched = 0, unresolved = 0;
+      for (const row of fields) {
+        const value = data[row.dataset.field];
+        const expected = JSON.parse(row.querySelector("code").textContent);
+        const tag = document.createElement("span");
+        tag.className = "verdict";
+        if (value === "unknown") {
+          row.dataset.status = "unresolved";
+          tag.textContent = "Unresolved";
+          unresolved++;
+        } else if (value === expected) {
+          row.dataset.status = "matched";
+          tag.textContent = "Matches";
+          matched++;
+        } else {
+          row.dataset.status = "different";
+          tag.textContent = "Differs";
+        }
+        row.querySelector("div").append(tag);
+      }
+      const diff = fields.length - matched - unresolved;
+      result.classList.toggle("flag", matched !== fields.length);
+      result.textContent = matched === fields.length
+        ? "All " + matched + " predictions match. Read the reasoning and run the program next."
+        : matched + " of " + fields.length + " match. Differences · " + diff + ". Unresolved · " + unresolved + ". Review the observations below.";
+      key.open = true;
+      if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({block:"center"});
+    });
+    get(".actions").hidden = false;
+    get(".editor").hidden = false;
+  }
+  addEventListener("hashchange", () => {
+    select();
+    const active = cases.find(item => "#" + item.id === location.hash);
+    if (active) active.scrollIntoView({block:"start"});
+  });
+  select();
+})();
+</script>
+</body>
+</html>
