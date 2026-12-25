@@ -1,4 +1,4 @@
-# HTTP contract in TypeScript · @fjell/http-api 5.0.1
+# HTTP contract in TypeScript · @fjell/http-api 5.0.2
 
 The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.
 

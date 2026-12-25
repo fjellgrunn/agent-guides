@@ -1,4 +1,4 @@
-# Using @fjell/lib-gcs 5.0.1 with an agent
+# Using @fjell/lib-gcs 5.0.2 with an agent
 
 Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.
 

@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/docs-template",
     "channel": "npm",
-    "version": "1.0.48",
+    "version": "1.0.50",
     "entry": "AGENTS.md"
   },
   "decision": {

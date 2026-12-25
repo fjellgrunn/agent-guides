@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/client-api",
     "channel": "npm",
-    "version": "5.1.0",
+    "version": "5.1.1",
     "entry": "AGENTS.md"
   },
   "decision": {

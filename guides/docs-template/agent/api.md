@@ -1,4 +1,4 @@
-# Source map · @fjell/docs-template 1.0.48
+# Source map · @fjell/docs-template 1.0.50
 
 Resolve `@fjell/docs-template` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

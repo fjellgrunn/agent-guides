@@ -1,10 +1,10 @@
-# Verify @fjell/lib-sequelize 5.2.0
+# Verify @fjell/lib-sequelize 5.2.1
 
 ## Reproduce from source
 
 [Baseline 5.2.0 at 9bde258dbc81](https://github.com/fjellgrunn/lib-sequelize/tree/9bde258dbc81aaef18c6a15874601fbca62bc97c) · [Evidence file](https://github.com/fjellgrunn/lib-sequelize/blob/9bde258dbc81aaef18c6a15874601fbca62bc97c/tests/ops/create.test.ts)
 
-Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
+Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. The linked baseline predates this documentation package. Repeat the check on the installed version before claiming it passed there. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
 
 Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output. The first check is local. A PostgreSQL claim requires a PostgreSQL run with the actual driver.
 

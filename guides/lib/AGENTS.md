@@ -1,4 +1,4 @@
-# Using @fjell/lib 5.0.3 with an agent
+# Using @fjell/lib 5.0.4 with an agent
 
 A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.
 

@@ -1,4 +1,4 @@
-# Filesystem in TypeScript · @fjell/lib-fs 5.0.1
+# Filesystem in TypeScript · @fjell/lib-fs 5.0.2
 
 A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.
 

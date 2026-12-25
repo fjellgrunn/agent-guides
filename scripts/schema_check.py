@@ -19,6 +19,7 @@ def main():
     ]
     if not paths:
         raise ValueError("No guides found")
+    paths.append(root / "FJELL_AGENT.json")
     for path in sorted(paths):
         check.validate(json.loads(path.read_bytes()))
     print(len(paths), "component contracts validated")

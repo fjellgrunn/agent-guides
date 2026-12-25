@@ -1,10 +1,10 @@
-# Verify @fjell/lib-gcs 5.0.1
+# Verify @fjell/lib-gcs 5.0.2
 
 ## Reproduce from source
 
 [Baseline 5.0.1 at 944dec82cc85](https://github.com/fjellgrunn/lib-gcs/tree/944dec82cc850611e876c815b45b6436fc70b356) · [Evidence file](https://github.com/fjellgrunn/lib-gcs/blob/944dec82cc850611e876c815b45b6436fc70b356/tests/duplicate-contract.test.ts)
 
-Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
+Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. The linked baseline predates this documentation package. Repeat the check on the installed version before claiming it passed there. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
 
 Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output. Use the fake transport first. Any object write requires an emulator or a separately approved isolated bucket.
 

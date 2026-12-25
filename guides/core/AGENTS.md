@@ -1,4 +1,4 @@
-# Using @fjell/core 5.0.2 with an agent
+# Using @fjell/core 5.0.3 with an agent
 
 Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
 

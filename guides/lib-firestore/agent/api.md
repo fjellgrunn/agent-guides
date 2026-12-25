@@ -1,4 +1,4 @@
-# Source map · @fjell/lib-firestore 5.0.0
+# Source map · @fjell/lib-firestore 5.0.1
 
 Resolve `@fjell/lib-firestore` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

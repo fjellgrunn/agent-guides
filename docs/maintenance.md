@@ -10,6 +10,10 @@ A useful guide answers a small number of questions. What can the component do? W
 4. Teach [the builder](../scripts/build.py) which checks to propose. Use the package's existing toolchain and a disposable source checkout. Explain which checks need a database or credentials. Provide an isolated fixture and state which claims it cannot verify.
 5. For a candidate npm release, prepare the new guides in the candidate tree first. Reserve [targets.json](../editorial/targets.json) and [integrity.json](../editorial/integrity.json) for versions whose stable registry archive, integrity and tag have been verified. Retain the prior version's files under `earlier` so older projects can still look up their exact reference.
 
+For a source distribution, compare the implementation with the pinned API reference. After the source job passes, download the public commit archive and verify all six guide files. Record the revision, archive URI, observed SHA-256 and successful CI run in [checkouts.json](../editorial/checkouts.json). A later change to an implementation requires a fresh review. Keep the reference test revision separate from the documentation update. Never change a source release tag in place.
+
+When a packable release is available only as a GitHub asset, independently download the asset and compare it to the reviewed build. Verify the release commit and retained package files. Record that exact version and digest in [github-assets.json](../editorial/github-assets.json) and select its guide in `targets.json`. Never put an unpublished archive in `integrity.json`. If the registry publishes the release, check its bytes again before changing the availability record.
+
 ## Rebuild and inspect
 
 ```sh
@@ -30,3 +34,23 @@ Review every changed decision and API name. Confirm the counterexample distingui
 - **Source projects** — read back the intended commit and guide files. Verify the documented example and any service prerequisites. Avoid treating a repository version as a registry release.
 
 If any check differs, keep the current verified version visible, describe the mismatch precisely, and stop the affected publication. Include the component ID, reference version, observed version, public path and smallest synthetic reproducer in a report. Never include customer data or credentials.
+
+## Check an archive without installing it
+
+Run from a trusted checkout of this repository. Give the reader one package you built or downloaded. Replace the example path with a local filename.
+
+```sh
+python3 guide.py artifact types /tmp/fjell-types-5.0.1.tgz --npm-integrity
+python3 guide.py artifact python-types /tmp/fjell_types-0.1.0a1.tar.gz
+python3 guide.py artifact python-types /tmp/fjell_types-0.1.0a1-py3-none-any.whl
+python3 guide.py artifact rust-types /tmp/fjell-types-0.1.0-alpha.1.crate
+```
+
+The command compares the name and version in the package with the selected catalog entry. It reads all six documents from their expected locations, including the Python module's `guides` folder in a wheel. It never installs a package, extracts an archive to disk, executes package code or contacts a registry. It prints a JSON result including the archive SHA-256 and exits unsuccessfully on a discrepancy. Use `--version` to select an earlier documented version. An old release may predate the six files.
+
+- For a local build, omit `--npm-integrity`. A pass establishes that this package carries the expected guide texts. Review any contributor notes appended to `AGENTS.md` separately.
+- For a published npm package, add `--npm-integrity`. This also compares the complete archive with the catalog's verified SHA-512 value. Do this before using a package as release evidence. A successful guide comparison alone says nothing about the rest of the code.
+- For a Python preview, inspect both build outputs and then check the installed module. A working local build does not establish availability on PyPI.
+- Rust previews use Git revisions. The logging, schema and types projects also support local `.crate` inspection. Projects depending on unpublished Git packages can only supply a packaging list until their dependencies have registry versions. Keep the original pins, inspect `cargo package --list --locked` and run `python3 guide.py check rust-core /path/to/rust-core` with the appropriate project. Compile the real consumer with its chosen features. Do not change dependencies to make a packaging check pass.
+
+The reader is intended for ordinary Fjell packages. Limits include 32 MiB of input, 64 MiB of decompressed tar data, 8,192 entries and 256 KiB per checked file. When a package exceeds these limits, inspect the build outputs separately. An unreadable file is never a successful verification.

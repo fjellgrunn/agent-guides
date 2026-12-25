@@ -1,4 +1,4 @@
-# Source map · @fjell/lib-sequelize 5.2.0
+# Source map · @fjell/lib-sequelize 5.2.1
 
 Resolve `@fjell/lib-sequelize` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

@@ -1,4 +1,4 @@
-# Using @fjell/client-api 5.1.0 with an agent
+# Using @fjell/client-api 5.1.1 with an agent
 
 A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.
 

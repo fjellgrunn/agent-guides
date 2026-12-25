@@ -1,4 +1,4 @@
-# Source map · @fjell/registry 5.0.2
+# Source map · @fjell/registry 5.0.3
 
 Resolve `@fjell/registry` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

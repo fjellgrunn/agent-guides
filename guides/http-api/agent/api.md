@@ -1,4 +1,4 @@
-# Source map · @fjell/http-api 5.0.1
+# Source map · @fjell/http-api 5.0.2
 
 Resolve `@fjell/http-api` in the consuming workspace. Check the exact export map, declarations and ESM entry point before generating an import.
 

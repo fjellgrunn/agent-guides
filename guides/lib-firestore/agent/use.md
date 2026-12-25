@@ -1,4 +1,4 @@
-# Firestore in TypeScript · @fjell/lib-firestore 5.0.0
+# Firestore in TypeScript · @fjell/lib-firestore 5.0.1
 
 A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.
 

@@ -1,4 +1,4 @@
-# Using @fjell/cache 5.1.0 with an agent
+# Using @fjell/cache 5.1.1 with an agent
 
 Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.
 

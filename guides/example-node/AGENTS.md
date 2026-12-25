@@ -1,4 +1,4 @@
-# Using fjell-node-examples 0.1.0 with an agent
+# Using fjell-node-examples 0.2.0 with an agent
 
 A consumer needs to know what an installed package does at a particular version. A runnable isolated example is stronger evidence than a repository import.
 

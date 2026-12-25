@@ -432,6 +432,8 @@ def generate(overrides=None):
     refs, decisions, specifics = editorial()
     evidence = json.loads((EDIT / "api.json").read_text())
     assert set(evidence) == set(refs)
+    checkouts = json.loads((EDIT / "checkouts.json").read_text())
+    assert set(checkouts) <= set(refs)
     target = (
         overrides
         if overrides is not None
@@ -441,6 +443,8 @@ def generate(overrides=None):
     integrity = json.loads((EDIT / "integrity.json").read_text())
     if set(integrity) != {k for k, r in refs.items() if r["channel"] == "npm"}:
         raise ValueError("Missing registry digest files")
+    available = json.loads((EDIT / "github-assets.json").read_text())
+    assert set(available) <= set(integrity)
     index = []
     pages = {}
     summaries = [
@@ -467,6 +471,19 @@ def generate(overrides=None):
         short["origin"] = d["evidence"]["repository"]
         short["when"] = d["decision"]["when"]
         short["contract"] = root + "FJELL_AGENT.json"
+        short["surface"] = d["integration"]["surface"]
+        if name in checkouts:
+            item = checkouts[name]
+            assert short["channel"] != "npm"
+            assert re.fullmatch(r"[0-9a-f]{40}", item["revision"])
+            assert re.fullmatch(r"[0-9a-f]{64}", item["sha256"])
+            assert item["archive"] == (
+                f"https://codeload.github.com/fjellgrunn/{name}/tar.gz/{item['revision']}"
+            )
+            assert re.fullmatch(
+                re.escape(short["origin"]) + r"/actions/runs/[0-9]+", item["check"]
+            )
+            short["checkout"] = item
         short["hashes"] = {
             path: hashlib.sha256(body.encode()).hexdigest()
             for path, body in files.items()
@@ -474,8 +491,10 @@ def generate(overrides=None):
         if name in target:
             old = contract(name, refs, decisions, specifics)
             previous = old["distribution"]["version"]
-            if short["channel"] != "npm" or previous == short["version"]:
-                raise ValueError(f"Expected a new npm version for {name}")
+            if previous == short["version"] or (
+                short["channel"] != "npm" and name not in {"navigator", "example-node"}
+            ):
+                raise ValueError(f"Expected a new component version for {name}")
             if not all(
                 re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", v)
                 for v in (previous, short["version"])
@@ -497,13 +516,33 @@ def generate(overrides=None):
             ]
         if short["channel"] == "npm":
             for info in [short, *short.get("earlier", [])]:
-                sri = integrity[name][info["version"]]
+                version = info["version"]
+                asset = available.get(name)
+                if asset and asset["version"] == version:
+                    if info is not short or version in integrity[name]:
+                        raise ValueError(
+                            "Use the registry digest for a published package"
+                        )
+                    if not re.fullmatch("[a-f0-9]{40}", asset["revision"]):
+                        raise ValueError("Missing GitHub release commit")
+                    if (
+                        asset["url"]
+                        != f"{short['origin']}/releases/download/v{version}/fjell-{name}-{version}.tgz"
+                    ):
+                        raise ValueError("Invalid GitHub package URL")
+                    info["githubAsset"] = asset
+                    sri = asset["integrity"]
+                else:
+                    sri = integrity[name][version]
+                    info["integrity"] = sri
                 if not re.fullmatch("sha512-[A-Za-z0-9/+]{86}==", sri):
                     raise ValueError("Invalid integrity string")
-                info["integrity"] = sri
         index.append(short)
+        notice = ""
+        if release := short.get("githubAsset"):
+            notice = f" [GitHub package {release['version']}]({release['url']}). Verify this archive separately from npm."
         summaries.append(
-            f"- [{name} · {LABEL[d['language']]}]({root}FJELL_AGENT.json) {d['decision']['when']}"
+            f"- [{name} · {LABEL[d['language']]}]({root}FJELL_AGENT.json) {d['decision']['when']}{notice}"
         )
     pages["index.json"] = serialize(
         {"format": "fjell.agent-index/1", "components": index}

@@ -1,0 +1,64 @@
+{
+  "format": "fjell.agent/1",
+  "id": "agent-guides",
+  "title": "Guide reader",
+  "role": "agent-guides",
+  "language": "general",
+  "distribution": {
+    "name": "fjellgrunn/agent-guides",
+    "channel": "source",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Use the reader to choose a component guide by language, exact version or Git revision and prepare a bounded review.",
+    "skip": "When the project's installed guide and public signature already answer the question, use them directly.",
+    "boundary": "A matching dependency record identifies a reference. It cannot prove which copy the caller loads at runtime or authorize access."
+  },
+  "integration": {
+    "surface": [
+      "guide.py",
+      "index.json",
+      "find_fjell",
+      "read_fjell"
+    ],
+    "approach": "Give the CLI one dependency file. For a tool connection use MCP over standard I/O. Resolve duplicate entries before asking for a test.",
+    "discovery": "Start at the root of the reviewed Git checkout or downloaded guide ZIP. Read AGENTS.md and check the index against SHA256SUMS."
+  },
+  "exercise": {
+    "task": "Find a Python and a Rust guide for fjell-core, then retrieve a specific earlier version of @fjell/types.",
+    "accept": "The Python and Rust lookups return distinct projects. The earlier npm guide states exactly the requested version.",
+    "reject": "Request a version absent from the reviewed index. The reader must stop before producing an integration brief.",
+    "report": "Return the matching guide IDs, reference revisions, exact selected versions, a negative check and any evidence the consuming project still needs."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/agent-guides",
+    "revision": "b902186b3be741827c570ed31419692151ee1577",
+    "referenceVersion": null,
+    "path": "tests/test_guides.py",
+    "sha256": "54edc9e7b238de4eae0411a1e1c62c6a930a7ee3f5f24d095db2fd78b6f4e650",
+    "url": "https://github.com/fjellgrunn/agent-guides/blob/b902186b3be741827c570ed31419692151ee1577/tests/test_guides.py",
+    "requirements": "Python 3.11 or later. The CLI and reader tests use the standard library.",
+    "sourceCommands": [
+      "python3 -m unittest tests.test_guides",
+      "python3 guide.py read types --version 5.0.0 --section api"
+    ]
+  },
+  "related": [
+    "books",
+    "navigator",
+    "example-node"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

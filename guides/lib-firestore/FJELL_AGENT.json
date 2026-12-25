@@ -7,7 +7,7 @@
   "distribution": {
     "name": "@fjell/lib-firestore",
     "channel": "npm",
-    "version": "5.0.0",
+    "version": "5.0.1",
     "entry": "AGENTS.md"
   },
   "decision": {

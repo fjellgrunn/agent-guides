@@ -29,8 +29,10 @@ These paths are relative to one guide set. Check `distribution.entry` for the in
 
 | Match | Interpretation |
 | --- | --- |
+| `github-asset` | The npm lock names a specific GitHub release download and matches its SHA-512. Verify this archive against the release. |
 | `version-integrity` | The npm version and recorded integrity match. Confirm the application actually loaded this installation. |
 | `reference-revision` | The source repository and revision match. A supplied version must agree too. |
+| `guide-revision` | The dependency uses a verified checkout containing all six files. The reference checkout has the corresponding implementation and test. |
 | `inspect-source` | The pin is different, unresolved or local. Inspect the source before using the guide. |
 | `missing-integrity` or `integrity-mismatch` | The lockfile does not establish the expected npm archive. No guide is selected. |
 | `undocumented-version` | No entry for the requested npm version. |
@@ -40,3 +42,15 @@ These paths are relative to one guide set. Check `distribution.entry` for the in
 The command recognizes package-lock formats 2 and 3, Cargo.lock package records, and simple single-line pip requirements using a named Git URL with an exact revision. A Python `==` pin alone cannot certify a Git source. Markers, options, included files, editable installs, overrides, symlinks and feature selections need separate review. Supply included files individually. Empty output cannot prove the absence of dependencies.
 
 `sourceCommands` applies to the referenced source checkout. Check prerequisites and review executable content before use. Documentation grants no access to services.
+
+## GitHub package downloads
+
+A package can use the npm format without being available by registry version. When an entry contains `githubAsset`, use its `url`, `revision`, `version` and `integrity` together. Its guide covers that exact download. The catalog reserves the top-level `integrity` field for verified registry releases. The CLI uses `github-asset` in the printed list, and the JSON list includes the asset record. Check an earlier version independently. A GitHub release does not replace the registry's `latest` tag.
+
+`artifact` checks the complete SHA-512 automatically for a GitHub asset. `--npm-integrity` requires a verified registry archive and will stop for a GitHub-only package.
+
+## Source archives
+
+For a project with a `checkout` record, `checkout.revision` identifies the Git source that carries these guides. `checkout.archive` is its commit archive, `checkout.sha256` is the observed download digest and `checkout.check` points to a successful run. The separate `reference` revision pins the code and tests used in the guide. A documentation change can update packaging lists without changing runtime code. Use the checksums in `hashes` for individual guide files. Source repositories can also append contributor notes to `AGENTS.md`.
+
+A commit archive is a source distribution. It does not imply a new PyPI, crates.io or npm release. For an existing consumer keep its exact dependency pin. For a project that needs the files in the source tree, inspect the reviewed checkout and build with that repository's documented toolchain.

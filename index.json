@@ -14,6 +14,10 @@
       "origin": "https://github.com/fjellgrunn/books",
       "when": "Readers and coding agents need the same short path from a question to an executable claim. Pick the chapter that answers the current question.",
       "contract": "guides/books/FJELL_AGENT.json",
+      "surface": [
+        "scripts/lookup.py",
+        "docs/routes.json"
+      ],
       "hashes": {
         "AGENTS.md": "2f29dc6b8231df67f769797083bfefa7d0d4e1afa645ed1a8f8f0ecd0e7f58f2",
         "FJELL_AGENT.json": "303cde54510efbfb64db7d5f03fc42ac692b2f52353dd47629c3f54d4304123c",
@@ -36,6 +40,20 @@
       "origin": "https://github.com/fjellgrunn/bridge",
       "when": "A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.",
       "contract": "guides/bridge/FJELL_AGENT.json",
+      "surface": [
+        "plan",
+        "advance",
+        "rollback",
+        "verify",
+        "pack",
+        "unpack"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/bridge/tar.gz/05c904f223dc4446297394939dc62c221345631c",
+        "check": "https://github.com/fjellgrunn/bridge/actions/runs/51827387059",
+        "revision": "05c904f223dc4446297394939dc62c221345631c",
+        "sha256": "121fce6a55e60a1fe3149fe8e640e721dd5a4971e0ea69b0e984a1dc9fa1ced3"
+      },
       "hashes": {
         "AGENTS.md": "e4cae1e3d9c657b84da70cea881c83b87003577ee6f172139b17413e4dcc64fa",
         "FJELL_AGENT.json": "a49d25b958c6faec77476b57cb8528e1d9c684885fc0396ba15bfaad82ba51b3",
@@ -52,21 +70,39 @@
       "language": "typescript",
       "name": "@fjell/cache",
       "channel": "npm",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "entry": "AGENTS.md",
       "reference": "1e9b2652290a25e017183e8edb5958e5bdf6c78b",
       "origin": "https://github.com/fjellgrunn/cache",
       "when": "Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.",
       "contract": "guides/cache/FJELL_AGENT.json",
+      "surface": [
+        "EnhancedMemoryCacheMap"
+      ],
       "hashes": {
-        "AGENTS.md": "f53e448303607436447895fa47c37a86046742d3d39f4172cf91bff83f0cc102",
-        "FJELL_AGENT.json": "073cde92360e87da46d4f63dd43e193f82db3403f8bf0dc13cfedfcaee6db544",
-        "agent/use.md": "ae2495d77406d47c0deac0f69d88e772714c558f012c2316a71c37816ee4657b",
-        "agent/verify.md": "defce340b713f6f54d3feb91bda807e067f05761826bc214775770b0313e9f49",
-        "agent/SKILL.md": "f34608f66441a82c871464bbe20905d8a6d1372048b43b32a12eb46a09ba3749",
-        "agent/api.md": "5321fd590ab0fe2fd582f7b77612806ed7683df9055a95fded7396303b2978f6"
+        "AGENTS.md": "344450d4dbd8acd059fd2bd5d3d908925099a90f11837fa127be0db4486fe2fd",
+        "FJELL_AGENT.json": "3d2a0459c608fa90cbf2a94a56e5bc72d4cfef6db6778a066ac6e833b141dbcc",
+        "agent/use.md": "64fffde33c8ffd8d4b4a8040f8a04f53f38a40fcf2270304b0df5c53fc7c40b3",
+        "agent/verify.md": "6f3848f4995698aac8ef303b08b39456a34d71c3f8c106e048cb36a7b70224ba",
+        "agent/SKILL.md": "288f3c8b62b6b0140dacac07d92f4b698d39ede5cbe764c01a1a442c27673207",
+        "agent/api.md": "9108b539887520248a1671be3bfe391244aae707f9cf9effb33ff3be86631a57"
       },
-      "integrity": "sha512-bOjfJGDQ23fZyWrs61LgyISxxDoGA8VFGII1eneOLbiDov1o/IpGeDn0Hqd4QiFF+7IFnbKUERP3TQvm+W+Svw=="
+      "earlier": [
+        {
+          "version": "5.1.0",
+          "contract": "earlier/cache/5.1.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "f53e448303607436447895fa47c37a86046742d3d39f4172cf91bff83f0cc102",
+            "FJELL_AGENT.json": "073cde92360e87da46d4f63dd43e193f82db3403f8bf0dc13cfedfcaee6db544",
+            "agent/use.md": "ae2495d77406d47c0deac0f69d88e772714c558f012c2316a71c37816ee4657b",
+            "agent/verify.md": "defce340b713f6f54d3feb91bda807e067f05761826bc214775770b0313e9f49",
+            "agent/SKILL.md": "f34608f66441a82c871464bbe20905d8a6d1372048b43b32a12eb46a09ba3749",
+            "agent/api.md": "5321fd590ab0fe2fd582f7b77612806ed7683df9055a95fded7396303b2978f6"
+          },
+          "integrity": "sha512-bOjfJGDQ23fZyWrs61LgyISxxDoGA8VFGII1eneOLbiDov1o/IpGeDn0Hqd4QiFF+7IFnbKUERP3TQvm+W+Svw=="
+        }
+      ],
+      "integrity": "sha512-0tcYSnT2pvcpA45uWEQDSiF7wapM7uin+nWMvcF+nf7BqG0TD6VdD30H+Ej5XlpWOWmXptZZibKoRyxjO4oRWQ=="
     },
     {
       "id": "client-api",
@@ -75,21 +111,39 @@
       "language": "typescript",
       "name": "@fjell/client-api",
       "channel": "npm",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "entry": "AGENTS.md",
       "reference": "909c7fca8fa71bfd693d19b18484853b4b462881",
       "origin": "https://github.com/fjellgrunn/client-api",
       "when": "A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.",
       "contract": "guides/client-api/FJELL_AGENT.json",
+      "surface": [
+        "createCItemApi"
+      ],
       "hashes": {
-        "AGENTS.md": "1bc82bc0bb59c14f874772b442a77d044b4697ec6084e836f86af7cd6e4d5e64",
-        "FJELL_AGENT.json": "2bd940a05064bb1bced6a5a2378dc25f66693d1e2ecec522ec59558933b2b73b",
-        "agent/use.md": "fd1580bee5ea58b9ee72465c03f077a41ac1fe57cd71f80cd8f73bd27406c860",
-        "agent/verify.md": "37838c86a722231ada117bc7d2ff2d7ba32f3669ce08941a3828bb7cf968ccf6",
-        "agent/SKILL.md": "dc2a839163d2f11d48fbcd926ea30895e99bc7264b4ff260d6bceff2f00dfbfc",
-        "agent/api.md": "d7ae070df461ae2685e43f83d83f08d6a7c1d3a25fb9dad5904442016be967c1"
+        "AGENTS.md": "840bed703b72dd1b247a26074456ffb112b2a6c1e89611fa8bd45ae828921069",
+        "FJELL_AGENT.json": "35a6960fe709f2278132eefd35c977dc388322ca8202fb1edf7cc1009417b632",
+        "agent/use.md": "48363d8f59297ed6110148013920fd8a4b2cc2841ceb4bbf2741caec892da5be",
+        "agent/verify.md": "20ef8676080d3667fac01f10c18db3425b3ace74a4baeba638ab8b2a192acf76",
+        "agent/SKILL.md": "a212df1645a414256ccdcf41cdef3e0cc516e6fb185b03d7c6aafda51805af29",
+        "agent/api.md": "1cdb819126ebedcbe706e989cf9273611521b0f57cc1516ec9b62f2853e5166f"
       },
-      "integrity": "sha512-i+XIWTYSObqeaYvVrj1htlviaSjiobjeBoh98qdunOxTR/+vTOfdzSC9PrnxOjhXaxWSkBEnjdDCWveDpERTSg=="
+      "earlier": [
+        {
+          "version": "5.1.0",
+          "contract": "earlier/client-api/5.1.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "1bc82bc0bb59c14f874772b442a77d044b4697ec6084e836f86af7cd6e4d5e64",
+            "FJELL_AGENT.json": "2bd940a05064bb1bced6a5a2378dc25f66693d1e2ecec522ec59558933b2b73b",
+            "agent/use.md": "fd1580bee5ea58b9ee72465c03f077a41ac1fe57cd71f80cd8f73bd27406c860",
+            "agent/verify.md": "37838c86a722231ada117bc7d2ff2d7ba32f3669ce08941a3828bb7cf968ccf6",
+            "agent/SKILL.md": "dc2a839163d2f11d48fbcd926ea30895e99bc7264b4ff260d6bceff2f00dfbfc",
+            "agent/api.md": "d7ae070df461ae2685e43f83d83f08d6a7c1d3a25fb9dad5904442016be967c1"
+          },
+          "integrity": "sha512-i+XIWTYSObqeaYvVrj1htlviaSjiobjeBoh98qdunOxTR/+vTOfdzSC9PrnxOjhXaxWSkBEnjdDCWveDpERTSg=="
+        }
+      ],
+      "integrity": "sha512-jZLk/Az0UPcB3vpaka/wwnzQo5b18KUGMQPP8pK5Z5oJ6bO/+NAQxxld7Hcmdp00tr8OMnFkm8RaMPUd/a4zLg=="
     },
     {
       "id": "common-config",
@@ -104,6 +158,9 @@
       "origin": "https://github.com/fjellgrunn/common-config",
       "when": "Different build entry points can silently ship different exports. Decide whether a shared build convention belongs in the development toolchain.",
       "contract": "guides/common-config/FJELL_AGENT.json",
+      "surface": [
+        "createCliConfig"
+      ],
       "hashes": {
         "AGENTS.md": "94480179f5bbb7b6aa7550955a8bc9b77b3fbf99bb427a3ed491d896021fde35",
         "FJELL_AGENT.json": "b9df4cc1b15d55926d45045fe1868a102dc0952f5c783e89668e4e9dbe36fef7",
@@ -142,6 +199,17 @@
       "origin": "https://github.com/fjellgrunn/conformance",
       "when": "Independent implementations can agree on happy-path output while disagreeing on a stale change or a typed key. Compare their full answers.",
       "contract": "guides/conformance/FJELL_AGENT.json",
+      "surface": [
+        "check.py",
+        "relay.py",
+        "revisions.json"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/conformance/tar.gz/3d34fb12fd595c3da442d8b7c0967550ba2ed3c5",
+        "check": "https://github.com/fjellgrunn/conformance/actions/runs/51827413263",
+        "revision": "3d34fb12fd595c3da442d8b7c0967550ba2ed3c5",
+        "sha256": "4b62a58f6b25840c97456bfe9b5e20377ed72acdba903f877132a82777a0aaff"
+      },
       "hashes": {
         "AGENTS.md": "5fd9b18b1a66b55d9f725aacb4ed04a4493322be88e5ed22d2a5a1a30317e7f1",
         "FJELL_AGENT.json": "c2f924e916807b7a3918682190ff3e3fb93bdcd09f9ebf7fef6d6d0d4143cad8",
@@ -164,6 +232,18 @@
       "origin": "https://github.com/fjellgrunn/contracts",
       "when": "Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.",
       "contract": "guides/contracts/FJELL_AGENT.json",
+      "surface": [
+        "facts",
+        "verify",
+        "audit",
+        "compare"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/contracts/tar.gz/60344fb17b433039d87f0e20235827de548b95d2",
+        "check": "https://github.com/fjellgrunn/contracts/actions/runs/51827395933",
+        "revision": "60344fb17b433039d87f0e20235827de548b95d2",
+        "sha256": "cdb01cab5d2628db3a31f14bc7c39c570b0c88c04afb28c11217f57004a465c7"
+      },
       "hashes": {
         "AGENTS.md": "d934e8a05f9cbe78107721633f91da7b4ecc95fbb43fef28f90e991e2f61a0ec",
         "FJELL_AGENT.json": "2ccacd602f7eb4bad0988409edf146b4806794dade5a4173ad11bd06d7425692",
@@ -180,21 +260,42 @@
       "language": "typescript",
       "name": "@fjell/core",
       "channel": "npm",
-      "version": "5.0.2",
+      "version": "5.0.3",
       "entry": "AGENTS.md",
       "reference": "67edb37604714f4361a25a2c462486b11b4b060d",
       "origin": "https://github.com/fjellgrunn/core",
       "when": "Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.",
       "contract": "guides/core/FJELL_AGENT.json",
+      "surface": [
+        "isPriKeyEqual",
+        "isPriKeyEqualNormalized",
+        "isComKeyEqual",
+        "extractKeyTypeArray"
+      ],
       "hashes": {
-        "AGENTS.md": "d80338b3f6f741113411339a6d4aadd4c06b8d18238f147095d66ace4b365c5c",
-        "FJELL_AGENT.json": "fc0fb3235931112e1d3b80e9f3b040a0cd08c05dd5e789e9a6919ef91a953b87",
-        "agent/use.md": "cd5d0e86f9ad0c3974c1aab51b067d2f6d173215be153cc55b236c0e07cbf464",
-        "agent/verify.md": "5597450fe81f355749f84ba183b980b2fb017c00cb0b67f43f65735b551fd387",
-        "agent/SKILL.md": "077ce2ed6834dcac61e54eec1c53d808be7e8f399f39ab46d5aa15014486eb56",
-        "agent/api.md": "786a46c87edd3ed4dbdc7cd24165d0fb9dd0f1fb34a91d958657ad35eac012bf"
+        "AGENTS.md": "456d049be03e9f6afcba71eb19eec2b9de817e331833bf238ce5ab25212e2712",
+        "FJELL_AGENT.json": "a810ae69f1aaba8f59e947a95a1c7af77643defe1124870fa5a799e3634bf25e",
+        "agent/use.md": "ef950ea15813e2a0a99fc3b501e755c6ae1694d20777d8858f57f1e965fe16e8",
+        "agent/verify.md": "c38b179518e4d2d48257e13ff44a9f7a63983f5df43fe0fc5f40626447ba1403",
+        "agent/SKILL.md": "f58edb81e91831077825b43924a13e3c051ab8cd3b1e0343e1e79ce94a9ccbbf",
+        "agent/api.md": "dff7c691387feed0e8bc139a971d530fba7153dd1b8abe3178a144c1c4216313"
       },
-      "integrity": "sha512-QqtmWhnNa+wwNPbwx2Zy26h/An7YCqhFqqCKAJcWDPb8O9ebmgEs7CxIoDUhuCf86vQxGoq2P5SF4kVuG2hmPw=="
+      "earlier": [
+        {
+          "version": "5.0.2",
+          "contract": "earlier/core/5.0.2/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "d80338b3f6f741113411339a6d4aadd4c06b8d18238f147095d66ace4b365c5c",
+            "FJELL_AGENT.json": "fc0fb3235931112e1d3b80e9f3b040a0cd08c05dd5e789e9a6919ef91a953b87",
+            "agent/use.md": "cd5d0e86f9ad0c3974c1aab51b067d2f6d173215be153cc55b236c0e07cbf464",
+            "agent/verify.md": "5597450fe81f355749f84ba183b980b2fb017c00cb0b67f43f65735b551fd387",
+            "agent/SKILL.md": "077ce2ed6834dcac61e54eec1c53d808be7e8f399f39ab46d5aa15014486eb56",
+            "agent/api.md": "786a46c87edd3ed4dbdc7cd24165d0fb9dd0f1fb34a91d958657ad35eac012bf"
+          },
+          "integrity": "sha512-QqtmWhnNa+wwNPbwx2Zy26h/An7YCqhFqqCKAJcWDPb8O9ebmgEs7CxIoDUhuCf86vQxGoq2P5SF4kVuG2hmPw=="
+        }
+      ],
+      "integrity": "sha512-i0fEcpgAwpKymo0BRJm0SG11KpRC+Jj3FdxBVOVl0WodDEyqnValHpDXds8FDLv2Q6E3tSkfV9NFwL/kPrG2cA=="
     },
     {
       "id": "docs-template",
@@ -203,21 +304,45 @@
       "language": "typescript",
       "name": "@fjell/docs-template",
       "channel": "npm",
-      "version": "1.0.48",
+      "version": "1.0.50",
       "entry": "AGENTS.md",
       "reference": "e71f4639b694d12608ee5d645938cd41331168cd",
       "origin": "https://github.com/fjellgrunn/docs-template",
       "when": "A package author needs a repeatable way to prepare documentation pages with shared styling and configuration.",
       "contract": "guides/docs-template/FJELL_AGENT.json",
+      "surface": [
+        "DocsApp",
+        "renderDocsApp"
+      ],
       "hashes": {
-        "AGENTS.md": "15b0934383a3e136b254c1b52b3f6e6ec77c2e360a4af632172b43860a77747c",
-        "FJELL_AGENT.json": "75ef968cda1f8a9fbadb7c97e091ebbf6d1f4f9873b369c31fbd693d0b346538",
-        "agent/use.md": "1c2a9a0736561e8d73f4cdf2778023f1df2d7975190f03306714f629f1c10e98",
-        "agent/verify.md": "523780a99c6dbac2bb0daafea419bfe328447f39c916c9bf7964d8d3a9c2f6b9",
-        "agent/SKILL.md": "98cf495bd323312fce54f60fee4158bc7c54a15ed1a2e92434bfd4449e82fe23",
-        "agent/api.md": "ba3148c5f7852676cdb634398028f7df723e09d9bcaa9b977a40b9d503bf9dbb"
+        "AGENTS.md": "7a013596a5fda52ec8a880d91bbcb96aecddbc0f268eb9c5febc70739b174736",
+        "FJELL_AGENT.json": "13b619a251b8b723abab96f505a5d6e28058926b95218c94531ca84691c3515a",
+        "agent/use.md": "501837027dbf73a278c8c1806fc45f76a37b4b570e51222092a26f53335b2ff1",
+        "agent/verify.md": "c9624b210e064394ec2cc8de78515f129e7dd156256d22429e5853a1554397d5",
+        "agent/SKILL.md": "b8b93d1915f8e0776345ed17768f781f43f5c4d6bfbf4040169f22672531598a",
+        "agent/api.md": "d7fe013c293abf475ede7133637cd330d65d24dd71f0861d66948404a1be03a8"
       },
-      "integrity": "sha512-CLkzUwW1JylmwvTOzK67WKVSkFaY8WwGf6DUQBK2/tYrKEJNlCcfQW3J//I1gV0m6l6E8GLswPxmayGv5dfZow=="
+      "earlier": [
+        {
+          "version": "1.0.48",
+          "contract": "earlier/docs-template/1.0.48/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "15b0934383a3e136b254c1b52b3f6e6ec77c2e360a4af632172b43860a77747c",
+            "FJELL_AGENT.json": "75ef968cda1f8a9fbadb7c97e091ebbf6d1f4f9873b369c31fbd693d0b346538",
+            "agent/use.md": "1c2a9a0736561e8d73f4cdf2778023f1df2d7975190f03306714f629f1c10e98",
+            "agent/verify.md": "523780a99c6dbac2bb0daafea419bfe328447f39c916c9bf7964d8d3a9c2f6b9",
+            "agent/SKILL.md": "98cf495bd323312fce54f60fee4158bc7c54a15ed1a2e92434bfd4449e82fe23",
+            "agent/api.md": "ba3148c5f7852676cdb634398028f7df723e09d9bcaa9b977a40b9d503bf9dbb"
+          },
+          "integrity": "sha512-CLkzUwW1JylmwvTOzK67WKVSkFaY8WwGf6DUQBK2/tYrKEJNlCcfQW3J//I1gV0m6l6E8GLswPxmayGv5dfZow=="
+        }
+      ],
+      "githubAsset": {
+        "integrity": "sha512-3TGJIpoN3bvOuxSpT7BzGJV6RHPjlCOQ81bNkL/BdogLZ0PzCPAXGk2ndMjPb8rxZctZMbOh3Apa1wp3O2ce+A==",
+        "revision": "2f89c6644e6195dc4660650897b58655e6e25ddc",
+        "url": "https://github.com/fjellgrunn/docs-template/releases/download/v1.0.50/fjell-docs-template-1.0.50.tgz",
+        "version": "1.0.50"
+      }
     },
     {
       "id": "doctor",
@@ -232,6 +357,17 @@
       "origin": "https://github.com/fjellgrunn/doctor",
       "when": "A local project or dependency graph can violate the assumptions behind generated code. Map a symptom to a diagnostic before editing.",
       "contract": "guides/doctor/FJELL_AGENT.json",
+      "surface": [
+        "inspect",
+        "inspectLock",
+        "render"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/doctor/tar.gz/04c3d89ce51480e18703ed6832389377cef0a642",
+        "check": "https://github.com/fjellgrunn/doctor/actions/runs/51827386701",
+        "revision": "04c3d89ce51480e18703ed6832389377cef0a642",
+        "sha256": "98e3cbb5d7b65435c78ab776d4b8f1416e3f8ef060700e0bf7e27dca77423e2e"
+      },
       "hashes": {
         "AGENTS.md": "b6e37a7fbc60aa7b46cdd7c91004774ea693d8e84d8095d2db1ac22f39e9a415",
         "FJELL_AGENT.json": "f2e119195047886125170406739b06c4c48b139d59950e13b71df2983233d3c6",
@@ -254,6 +390,17 @@
       "origin": "https://github.com/fjellgrunn/example-crossing",
       "when": "Moving between SQL and document representations can keep every row and still change the meaning of a join. Test both storage and answers.",
       "contract": "guides/example-crossing/FJELL_AGENT.json",
+      "surface": [
+        "crossing.py",
+        "report.sql",
+        "short-join.sql"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/example-crossing/tar.gz/275811cecfbd366e3f19c77ab34353314108938c",
+        "check": "https://github.com/fjellgrunn/example-crossing/actions/runs/51827404172",
+        "revision": "275811cecfbd366e3f19c77ab34353314108938c",
+        "sha256": "14617b94f21fcb447ab2823fcd88ef5ef313d595863a7abee5372842e7a9c287"
+      },
       "hashes": {
         "AGENTS.md": "344e4d913d69255992590c254ea264ced8b3990d052a3199fd2bf2b3b4d68fcf",
         "FJELL_AGENT.json": "32f31f06db222bf9d8f257bb3c46cdcb71dad1bfe4d2940bc7a97c3667dc69a7",
@@ -276,6 +423,16 @@
       "origin": "https://github.com/fjellgrunn/example-matchday",
       "when": "An event can have an original credit and a later correction. Compare published editions without rewriting a previously closed report.",
       "contract": "guides/example-matchday/FJELL_AGENT.json",
+      "surface": [
+        "matchday.py",
+        "web/package.json"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/example-matchday/tar.gz/e7e30809b105078d855d271d6fd11b55411bbbe6",
+        "check": "https://github.com/fjellgrunn/example-matchday/actions/runs/51827421555",
+        "revision": "e7e30809b105078d855d271d6fd11b55411bbbe6",
+        "sha256": "d3032cade4f794defc6c585aaa8b973910879c9e6457bb7720770ea557a4a98f"
+      },
       "hashes": {
         "AGENTS.md": "5ba894b8700b06c6fa57a6cd4925d5fb0598b8d528e36e25502f0966962303d0",
         "FJELL_AGENT.json": "7caa222d96df92b21ba7877cfd686b2b80e92baf0262247131352b7183f28ecb",
@@ -292,20 +449,38 @@
       "language": "typescript",
       "name": "fjell-node-examples",
       "channel": "example",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "entry": "AGENTS.md",
       "reference": "d71c1bad37d379ef32249147e934a664a9f5f891",
       "origin": "https://github.com/fjellgrunn/example-node",
       "when": "A consumer needs to know what an installed package does at a particular version. A runnable isolated example is stronger evidence than a repository import.",
       "contract": "guides/example-node/FJELL_AGENT.json",
+      "surface": [
+        "scripts/run.mjs",
+        "recipes.json"
+      ],
       "hashes": {
-        "AGENTS.md": "0abcffbdbfefbc4ea30216841407ffbca622ad116f5fb6f1cf74e4f6e7a63e2d",
-        "FJELL_AGENT.json": "d66cb66325c601bdc631a6989294fb044ab7be89fa54a1c310595efb8d2d3f07",
-        "agent/use.md": "ff661e918bd25698951735f90461b6ec869ef41b4df9f2762bf42f2a5e9433ed",
-        "agent/verify.md": "3bfdc2ffb95896deb2729817da8a1d2b7ade62c64464c7057d1e831302247a06",
-        "agent/SKILL.md": "64d97c4eeea335e7f651a91ae0e47fb62931dd0fa2af97ec0aafadcf3d57414c",
-        "agent/api.md": "dd67ca386bfc1fe1c5434cd02e1faf7ef9b6c2d545d74a54bfb4c6c1e1f9deb4"
-      }
+        "AGENTS.md": "836a91739b542742a194d041d8b1f0735a89ad1e6d624adbb96f57ba14efaff8",
+        "FJELL_AGENT.json": "1006d7c5226913a98ceb4166950c07e46c1f2b66f5b050a55c1bd2d9ef8b2d7a",
+        "agent/use.md": "6a9321ad295758060ef460ac55cb930a724a6b9f1603dc9727a9221fd1a3011a",
+        "agent/verify.md": "4ae0b205b553df47b09b654cbb7541160861ae5e4da10789aa75965a8a7a246c",
+        "agent/SKILL.md": "d807b6f4aebc9924e42afa78acd65344ad89584f3d2060e02eed9df428514436",
+        "agent/api.md": "65a9ca35098f3328b7a54097408f704b09160e74a93aab621b4333070067f068"
+      },
+      "earlier": [
+        {
+          "version": "0.1.0",
+          "contract": "earlier/example-node/0.1.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "0abcffbdbfefbc4ea30216841407ffbca622ad116f5fb6f1cf74e4f6e7a63e2d",
+            "FJELL_AGENT.json": "d66cb66325c601bdc631a6989294fb044ab7be89fa54a1c310595efb8d2d3f07",
+            "agent/use.md": "ff661e918bd25698951735f90461b6ec869ef41b4df9f2762bf42f2a5e9433ed",
+            "agent/verify.md": "3bfdc2ffb95896deb2729817da8a1d2b7ade62c64464c7057d1e831302247a06",
+            "agent/SKILL.md": "64d97c4eeea335e7f651a91ae0e47fb62931dd0fa2af97ec0aafadcf3d57414c",
+            "agent/api.md": "dd67ca386bfc1fe1c5434cd02e1faf7ef9b6c2d545d74a54bfb4c6c1e1f9deb4"
+          }
+        }
+      ]
     },
     {
       "id": "example-rust-react",
@@ -320,6 +495,16 @@
       "origin": "https://github.com/fjellgrunn/example-rust-react",
       "when": "A browser may receive the same business view through REST and GraphQL. A real end-to-end test must exercise the shared server-side decision.",
       "contract": "guides/example-rust-react/FJELL_AGENT.json",
+      "surface": [
+        "src/api.rs",
+        "web/src/api.ts"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/example-rust-react/tar.gz/5e5a8bec99dce672192531cb0815ccfa781b565b",
+        "check": "https://github.com/fjellgrunn/example-rust-react/actions/runs/51828096221",
+        "revision": "5e5a8bec99dce672192531cb0815ccfa781b565b",
+        "sha256": "7a3222d7563c71a89ed9406206d3c2396722ca2f2fa0e59ab1c5db31b118e9bb"
+      },
       "hashes": {
         "AGENTS.md": "0fa70b1434c6f684a821903a66d6f98f5b48b430bc142ec4fefe80ed42afd72d",
         "FJELL_AGENT.json": "271bdfc2d0d16a0ce5fdf366554d8d9e702ffd923e71150569240e7e963b85cf",
@@ -342,6 +527,17 @@
       "origin": "https://github.com/fjellgrunn/example-team",
       "when": "A player, a season registration and a past appearance have different identities. A transfer changes membership without changing historical credit.",
       "contract": "guides/example-team/FJELL_AGENT.json",
+      "surface": [
+        "tests/team.test.mjs",
+        "tests/team.rs",
+        "tests/test_team.py"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/example-team/tar.gz/f8ff885040cf84568cf68388f678f5cc5ba9c5c2",
+        "check": "https://github.com/fjellgrunn/example-team/actions/runs/51828105770",
+        "revision": "f8ff885040cf84568cf68388f678f5cc5ba9c5c2",
+        "sha256": "df9b75b44571785f9c76fe5b913ae69eb3ab477ffb30c0f590e7cc532d739876"
+      },
       "hashes": {
         "AGENTS.md": "37ef38be121bc679de96292aa1ca97b68b35b3004c0cf6827ccb4f08189649e7",
         "FJELL_AGENT.json": "1f865118b20689375d90f19ff95073d4e5c952fdf293a649ae011d7a19ce2946",
@@ -358,21 +554,39 @@
       "language": "typescript",
       "name": "@fjell/express-router",
       "channel": "npm",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "entry": "AGENTS.md",
       "reference": "caba3c3fc2914266295ca199439c6c131a16ccda",
       "origin": "https://github.com/fjellgrunn/express-router",
       "when": "A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.",
       "contract": "guides/express-router/FJELL_AGENT.json",
+      "surface": [
+        "createFjellApp"
+      ],
       "hashes": {
-        "AGENTS.md": "3b99a388db890e0bf7825fbcaed8c953380d5e4def61b5204e0a30086610d9c3",
-        "FJELL_AGENT.json": "7d54ffac498163c901e47ee25c4bec31aa9ee4e1ae53876c09af4ee273fc2d84",
-        "agent/use.md": "b90d64b4b311fe16041b2f0724dd3a9cb691ed8500b643296fb15702e41887a3",
-        "agent/verify.md": "c302404b6daae7c1ff554b79fe544ee62dd15e85d5364a93fd15e6a71577c3ed",
-        "agent/SKILL.md": "671a2be98ade8df27cb45c0c3b2463f38faaf02bd7a369ed41947173c00d00d7",
-        "agent/api.md": "69ec6637fccd76af75b2d7d9d654f9aab57cb430e912e51a26a4b1036df51179"
+        "AGENTS.md": "d2445159c069f7112139e7552b0e7d37ad1a7f584bb15db6425107ef4aabc9d4",
+        "FJELL_AGENT.json": "6c1ab455bc9b02e795aa45a1617f449c898bd56aa09f15c43325e6b8f7e7050e",
+        "agent/use.md": "558806813f2bb27f831273fb202974d4a669acbd6ff5c0cee5691887d02fb96e",
+        "agent/verify.md": "c45c8858a5985115d867b424fe8341b8c9e07adbe1ca8210e47f1d0f059f44a6",
+        "agent/SKILL.md": "bbf77ee2407638a5971e2870643d48db6c3aac0845acbb645acca6ff622fd585",
+        "agent/api.md": "da9b3cac809359d246f2fd36d43dfbbbc71f3b514251120e1a3f3b034dfff350"
       },
-      "integrity": "sha512-PVxdxKW6K39qkTnvPXAwG4n+Ys1BJYJjIuMdx689MHEjN4TtLVK4hWSlnkaaRSGQYIauNjKieRmxz1z+ygQgjQ=="
+      "earlier": [
+        {
+          "version": "5.0.1",
+          "contract": "earlier/express-router/5.0.1/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "3b99a388db890e0bf7825fbcaed8c953380d5e4def61b5204e0a30086610d9c3",
+            "FJELL_AGENT.json": "7d54ffac498163c901e47ee25c4bec31aa9ee4e1ae53876c09af4ee273fc2d84",
+            "agent/use.md": "b90d64b4b311fe16041b2f0724dd3a9cb691ed8500b643296fb15702e41887a3",
+            "agent/verify.md": "c302404b6daae7c1ff554b79fe544ee62dd15e85d5364a93fd15e6a71577c3ed",
+            "agent/SKILL.md": "671a2be98ade8df27cb45c0c3b2463f38faaf02bd7a369ed41947173c00d00d7",
+            "agent/api.md": "69ec6637fccd76af75b2d7d9d654f9aab57cb430e912e51a26a4b1036df51179"
+          },
+          "integrity": "sha512-PVxdxKW6K39qkTnvPXAwG4n+Ys1BJYJjIuMdx689MHEjN4TtLVK4hWSlnkaaRSGQYIauNjKieRmxz1z+ygQgjQ=="
+        }
+      ],
+      "integrity": "sha512-Bgjse02QviacHo7H3dKSZjedD3Ie9FlTc3fk5hTrtpUhs7DzOnJndnByvcVeYvTaSqJ40wqS3xexTCTvTwJmRQ=="
     },
     {
       "id": "graph-api",
@@ -387,6 +601,17 @@
       "origin": "https://github.com/fjellgrunn/graph-api",
       "when": "One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.",
       "contract": "guides/graph-api/FJELL_AGENT.json",
+      "surface": [
+        "createGraph",
+        "childLocations",
+        "identity"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/graph-api/tar.gz/82383d120dae47c2edf5c5d713193a66fdb64c9c",
+        "check": "https://github.com/fjellgrunn/graph-api/actions/runs/51827430296",
+        "revision": "82383d120dae47c2edf5c5d713193a66fdb64c9c",
+        "sha256": "36d448718b071f23987c02d675fff6ecbdaa05fd608931b15f4f34cdaff96781"
+      },
       "hashes": {
         "AGENTS.md": "385d78b53af7c8c07b2f397195a58def84a230a864faaef3c08cff48f615ebb9",
         "FJELL_AGENT.json": "10c83407cfd73bd5aaec9ec74658520d9045e1c4bff38580df29f1e02038ff81",
@@ -409,6 +634,17 @@
       "origin": "https://github.com/fjellgrunn/graph-planner",
       "when": "A short query can require many reads. Put an upper bound on work before any remote reader sees a key.",
       "contract": "guides/graph-planner/FJELL_AGENT.json",
+      "surface": [
+        "explain",
+        "execute",
+        "memory"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/graph-planner/tar.gz/1fcb6a706d2064ad0a376de96472be0d6f4fb4d1",
+        "check": "https://github.com/fjellgrunn/graph-planner/actions/runs/51827439694",
+        "revision": "1fcb6a706d2064ad0a376de96472be0d6f4fb4d1",
+        "sha256": "792c0708b454e290a31eaccb45ce34afc850e9a4d2faa31ae59e4b7a91342fde"
+      },
       "hashes": {
         "AGENTS.md": "1beb2e8ad5b69d25982dce6f232037f9f43e71295a73b9352bf0780d90225c20",
         "FJELL_AGENT.json": "57e8b8d1da3f0b822eb8641eed937568e6fc07b0b14e0d0b66b327958e91a4ef",
@@ -425,21 +661,40 @@
       "language": "typescript",
       "name": "@fjell/http-api",
       "channel": "npm",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "entry": "AGENTS.md",
       "reference": "8be0b465f8f8cb71c60ebcb65d3d6b7e85aa89d8",
       "origin": "https://github.com/fjellgrunn/http-api",
       "when": "The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.",
       "contract": "guides/http-api/FJELL_AGENT.json",
+      "surface": [
+        "get",
+        "NotFoundError"
+      ],
       "hashes": {
-        "AGENTS.md": "86cbfdf6d34d6bc5434c46f03c7cf29e8821758e2eb05495e1bfa8f859bae67e",
-        "FJELL_AGENT.json": "8b7e951b942f9ca6254f965b9da797d1e0b765983059ad4356548f4a3e9ccf65",
-        "agent/use.md": "f22b72c16965646f61143d803347bd36ecb354bf7675a11282c876b7dbdf3493",
-        "agent/verify.md": "4c88340c177bd4e15da9e1c986c158b6b9727fb972b5003f4a447217fc113ffa",
-        "agent/SKILL.md": "a7432237573e508eece29c994ec35145b2f3dc780cfb3d7a03a114d09d383333",
-        "agent/api.md": "cbef63f88bbe09f07752c6b01e206bdc23dd68e884488cfd869fdf79ec6238e8"
+        "AGENTS.md": "4f1bb4dfb6b37603cda6f1a9aa37e55504faef5f6357146d4080d58bce1df22f",
+        "FJELL_AGENT.json": "c6283113d309c023f6ba24812eaad402961cf2b60ea5bf7b3501e387480df864",
+        "agent/use.md": "67a5f859348d2f0ebb91ee2b733b15a89a6dfc70f5147f1982e294665f1e9fb3",
+        "agent/verify.md": "ce6faf8599d7551aeab090e641bc2e70880d503568cfa6ecb20c0a4605dae9fe",
+        "agent/SKILL.md": "0e9719b0698afacecc3e40b236f721e1884195414096478090627b87436a2286",
+        "agent/api.md": "920fda00f5940c00686fb755194b0f2ba21981c9a36758a6b84cc23248583529"
       },
-      "integrity": "sha512-P0a6yqStwRnwqam9y1ya5ujZjrz0veERWJ4/Z50Inm5Atpz3Qdno/Hb/HD3+folmya8EXoj4+JvXUpSrpNPK4w=="
+      "earlier": [
+        {
+          "version": "5.0.1",
+          "contract": "earlier/http-api/5.0.1/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "86cbfdf6d34d6bc5434c46f03c7cf29e8821758e2eb05495e1bfa8f859bae67e",
+            "FJELL_AGENT.json": "8b7e951b942f9ca6254f965b9da797d1e0b765983059ad4356548f4a3e9ccf65",
+            "agent/use.md": "f22b72c16965646f61143d803347bd36ecb354bf7675a11282c876b7dbdf3493",
+            "agent/verify.md": "4c88340c177bd4e15da9e1c986c158b6b9727fb972b5003f4a447217fc113ffa",
+            "agent/SKILL.md": "a7432237573e508eece29c994ec35145b2f3dc780cfb3d7a03a114d09d383333",
+            "agent/api.md": "cbef63f88bbe09f07752c6b01e206bdc23dd68e884488cfd869fdf79ec6238e8"
+          },
+          "integrity": "sha512-P0a6yqStwRnwqam9y1ya5ujZjrz0veERWJ4/Z50Inm5Atpz3Qdno/Hb/HD3+folmya8EXoj4+JvXUpSrpNPK4w=="
+        }
+      ],
+      "integrity": "sha512-O/0+8vuQZoteUqcfq/8WHopOn7QSAQLWveQ/XMnvW6IKlursUwaubl11P8FmPGUNRxTtmOHRCEPXqYt1G6iX0A=="
     },
     {
       "id": "lib",
@@ -448,21 +703,40 @@
       "language": "typescript",
       "name": "@fjell/lib",
       "channel": "npm",
-      "version": "5.0.3",
+      "version": "5.0.4",
       "entry": "AGENTS.md",
       "reference": "cb6a7859b0146862c32c0b1639798c24035e8fd5",
       "origin": "https://github.com/fjellgrunn/lib",
       "when": "A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.",
       "contract": "guides/lib/FJELL_AGENT.json",
+      "surface": [
+        "createOperationContext",
+        "contextManager"
+      ],
       "hashes": {
-        "AGENTS.md": "2c6e457f811d67db34b9ed441a060b7c641fb0be7b5001c1609cf74c02e99797",
-        "FJELL_AGENT.json": "c143b5df16e6029a14e4e126861b4bc7c81c7c8417531b8d90cfa6b2e56a8720",
-        "agent/use.md": "a28beb8421c030dd12e444c6a158dadc905e28ba4a3324d4ed3850d8c3ab780f",
-        "agent/verify.md": "336077dace946b9a45e4709311c7faf3207f51996ac685774852b585993aa205",
-        "agent/SKILL.md": "517944f3a616d8fa5be7591f986552ead458c8ef8fb6ab6ddcd33baafa33b1e0",
-        "agent/api.md": "58f1f9d082cffeb50e3447e5e843289343189861d53db72fbdc43b45958ae553"
+        "AGENTS.md": "48f16ff93a7c1bdbb3d2378340233ebbb83c69ee532c713707d6a2a96af5ed17",
+        "FJELL_AGENT.json": "818455d34314cbf04ff1907ecc71587e4935e3e7c21c9aad2f120aa8e5943d4d",
+        "agent/use.md": "8d1da04b8d54b162e715d5ed40342dd81e817b2081fdcc2d8330a07beb640a0f",
+        "agent/verify.md": "f4a109dae9bdae0e6a93bf75c27743f2b2b2a3ef74ec221170bf71401f42bdf1",
+        "agent/SKILL.md": "c9b2638347792e505d2f4a846dab435e9a8f5c479156833ebaec48ba3fc7b1e5",
+        "agent/api.md": "a28186bb4b4548cfa264557ecdd2e43ab39982d8c5dfdbe0b11fc98de602decf"
       },
-      "integrity": "sha512-EEVnuPZB297siTbqmMNmhzUo7ivH841Uum05hf683GyPMkyAPAaDcZpAnOIszOV6dcud6hFdwvaKhjpGM9MI9w=="
+      "earlier": [
+        {
+          "version": "5.0.3",
+          "contract": "earlier/lib/5.0.3/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "2c6e457f811d67db34b9ed441a060b7c641fb0be7b5001c1609cf74c02e99797",
+            "FJELL_AGENT.json": "c143b5df16e6029a14e4e126861b4bc7c81c7c8417531b8d90cfa6b2e56a8720",
+            "agent/use.md": "a28beb8421c030dd12e444c6a158dadc905e28ba4a3324d4ed3850d8c3ab780f",
+            "agent/verify.md": "336077dace946b9a45e4709311c7faf3207f51996ac685774852b585993aa205",
+            "agent/SKILL.md": "517944f3a616d8fa5be7591f986552ead458c8ef8fb6ab6ddcd33baafa33b1e0",
+            "agent/api.md": "58f1f9d082cffeb50e3447e5e843289343189861d53db72fbdc43b45958ae553"
+          },
+          "integrity": "sha512-EEVnuPZB297siTbqmMNmhzUo7ivH841Uum05hf683GyPMkyAPAaDcZpAnOIszOV6dcud6hFdwvaKhjpGM9MI9w=="
+        }
+      ],
+      "integrity": "sha512-UYNWpRRS9mGbOOd6hmB3IznqXZ7y5glAhVcl3vORJ+duMV1vFa9vQOSMdR1viKAzdTddPN5yu+TDZVH1IF6Q2w=="
     },
     {
       "id": "lib-duckdb",
@@ -477,6 +751,17 @@
       "origin": "https://github.com/fjellgrunn/lib-duckdb",
       "when": "A closed reporting edition answers a fixed question without reading a mutable live system during the query.",
       "contract": "guides/lib-duckdb/FJELL_AGENT.json",
+      "surface": [
+        "DuckArchive",
+        "Edition",
+        "MissingEdition"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/lib-duckdb/tar.gz/1b1ae25e1eb2de16ae995c0c5ca020d2360609a1",
+        "check": "https://github.com/fjellgrunn/lib-duckdb/actions/runs/51827447904",
+        "revision": "1b1ae25e1eb2de16ae995c0c5ca020d2360609a1",
+        "sha256": "cf08c319441b1217920b59e9f8afe5d70bd4c5f0f615accf84112fe5e8125487"
+      },
       "hashes": {
         "AGENTS.md": "2378795dd01a91dfc5060d308f72f2d0c8cf6d5f0091a6c20ec25a5805cd06d8",
         "FJELL_AGENT.json": "84b346aa72e684bfd66b9a35547a543ed26ffcc5cca3a68ce8516d6fd430b6b2",
@@ -493,21 +778,40 @@
       "language": "typescript",
       "name": "@fjell/lib-firestore",
       "channel": "npm",
-      "version": "5.0.0",
+      "version": "5.0.1",
       "entry": "AGENTS.md",
       "reference": "77f279f8e574a36af02852fab3192cb6e4354905",
       "origin": "https://github.com/fjellgrunn/lib-firestore",
       "when": "A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.",
       "contract": "guides/lib-firestore/FJELL_AGENT.json",
+      "surface": [
+        "createCoordinate",
+        "stripReferenceItems"
+      ],
       "hashes": {
-        "AGENTS.md": "05feec00409cf2058af39ae0a5068832f563c273fd18fab32cf3feaca18ae07c",
-        "FJELL_AGENT.json": "c9b83491b310289029934e3ce47ac7fe1f7a221b45fec8a4a18d2525942f5644",
-        "agent/use.md": "2f3176c7fb41e78ee48f97fbf259a83caf9332a585e9f45bf41356e44339b5a3",
-        "agent/verify.md": "ed475f393af876f0846f455c92872cf9dbe9d88bed4fc6716448c5b1476aea0d",
-        "agent/SKILL.md": "4207e5e028d4b7b90ac3de69013517c9d68521e46d5b0ef764f996e05189cf4c",
-        "agent/api.md": "99d301cb38ccccbd2aba022f9dcdd641f02b133a9766f61e80d1ef22b73f4994"
+        "AGENTS.md": "fe3d71142ac4211978fd187b740a4183fb7d6fb59107228a3e417438ad9e8bcd",
+        "FJELL_AGENT.json": "5f5c8cc1e702919f56ddb0043b52bc9d8cbc98d4d22e7705c70c370e56a1d886",
+        "agent/use.md": "d8a10e70e35c8ff706c8463ae86480658c25900ce6d5a7c83380494ef832067a",
+        "agent/verify.md": "ad79ec647b27004d193d590b98646035c71ad0f578702401a92b3d7c562a5a56",
+        "agent/SKILL.md": "c22ad71b1cd9ea87ae89e0b4eee089f4db300d8156fd85bf387af8eb9c4f0697",
+        "agent/api.md": "f689d1f6d5d29e015267859363c3a4b9caca37352d8d67e8e65f7ba0d8e69659"
       },
-      "integrity": "sha512-4aMm95AQcbzh2AisojYDYbyvOWC7LdVVaa0/TeITUuMTPxcEL3POczjqPkLHHhD5at15Ap6D9u5ExYBfQxRdvg=="
+      "earlier": [
+        {
+          "version": "5.0.0",
+          "contract": "earlier/lib-firestore/5.0.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "05feec00409cf2058af39ae0a5068832f563c273fd18fab32cf3feaca18ae07c",
+            "FJELL_AGENT.json": "c9b83491b310289029934e3ce47ac7fe1f7a221b45fec8a4a18d2525942f5644",
+            "agent/use.md": "2f3176c7fb41e78ee48f97fbf259a83caf9332a585e9f45bf41356e44339b5a3",
+            "agent/verify.md": "ed475f393af876f0846f455c92872cf9dbe9d88bed4fc6716448c5b1476aea0d",
+            "agent/SKILL.md": "4207e5e028d4b7b90ac3de69013517c9d68521e46d5b0ef764f996e05189cf4c",
+            "agent/api.md": "99d301cb38ccccbd2aba022f9dcdd641f02b133a9766f61e80d1ef22b73f4994"
+          },
+          "integrity": "sha512-4aMm95AQcbzh2AisojYDYbyvOWC7LdVVaa0/TeITUuMTPxcEL3POczjqPkLHHhD5at15Ap6D9u5ExYBfQxRdvg=="
+        }
+      ],
+      "integrity": "sha512-t8nrnHDOohrM8cSF06hmZGnnmfwyA+Ea2GyfiV3Mz5kIfEO7qTTzJE8JeqYuG+Pa03SjzG8iQZj5lsi0AsVZYQ=="
     },
     {
       "id": "lib-fs",
@@ -516,21 +820,39 @@
       "language": "typescript",
       "name": "@fjell/lib-fs",
       "channel": "npm",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "entry": "AGENTS.md",
       "reference": "0a0c2c0aad95726b12854fa537a1c7c0599caab7",
       "origin": "https://github.com/fjellgrunn/lib-fs",
       "when": "A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.",
       "contract": "guides/lib-fs/FJELL_AGENT.json",
+      "surface": [
+        "createContainedFilesystemLibrary2"
+      ],
       "hashes": {
-        "AGENTS.md": "a6ae80a4d8485569a4f17480ab7d7bee7fbda74b0e6e7a65250954f43212f781",
-        "FJELL_AGENT.json": "cd00c59f1a6a4f6a4c8bd97a60d542dd0533765c4a3d1b4a367e98d2c197113a",
-        "agent/use.md": "3feaa5e396087b2357e96ec34d89ce835e6daf5ea017733e63f123f012d820e9",
-        "agent/verify.md": "8fe585e653a0b3e33071830750a1f06da84c30f0605d4c4d1b011718af6a0383",
-        "agent/SKILL.md": "350e8651b86c59f7d0ce144de0ac88a41bb781bdf6a792b485e06a507f2eec82",
-        "agent/api.md": "73b114e4a7aa9524ecc139e963fba972ac24f9157bd9efa03645832643965676"
+        "AGENTS.md": "c2d9fb45ba0950013c384ee954287c995fa2557c0a919146446ab3bbff1f8822",
+        "FJELL_AGENT.json": "2e186ee934b8630fcb9f0634f53489b510a349190e43f238a108f9cc84f7d68d",
+        "agent/use.md": "741a31c5c0d3253d60c849c1b18725714126b488934908cd22e4af0415c020f7",
+        "agent/verify.md": "964702fe848998deac9ceb6facb2ad5d8d8adf28955f6b819f3ccf0006520aea",
+        "agent/SKILL.md": "040956eee6fb6316dbc66fa3cadebf4f5ac818618314c840a74c155ba0fe62a1",
+        "agent/api.md": "d012686837417f14283b1eba8bf11177a4a94663d461bafda9a0bcd5ea5ee858"
       },
-      "integrity": "sha512-Itny3iERuC8209VOdVXfrhlyIbfsMXFFg2dw4kCmw1TR/tRoQ3fMT0TQP1QS5CE1qqCy0anEa3cFUFhR0xia5w=="
+      "earlier": [
+        {
+          "version": "5.0.1",
+          "contract": "earlier/lib-fs/5.0.1/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "a6ae80a4d8485569a4f17480ab7d7bee7fbda74b0e6e7a65250954f43212f781",
+            "FJELL_AGENT.json": "cd00c59f1a6a4f6a4c8bd97a60d542dd0533765c4a3d1b4a367e98d2c197113a",
+            "agent/use.md": "3feaa5e396087b2357e96ec34d89ce835e6daf5ea017733e63f123f012d820e9",
+            "agent/verify.md": "8fe585e653a0b3e33071830750a1f06da84c30f0605d4c4d1b011718af6a0383",
+            "agent/SKILL.md": "350e8651b86c59f7d0ce144de0ac88a41bb781bdf6a792b485e06a507f2eec82",
+            "agent/api.md": "73b114e4a7aa9524ecc139e963fba972ac24f9157bd9efa03645832643965676"
+          },
+          "integrity": "sha512-Itny3iERuC8209VOdVXfrhlyIbfsMXFFg2dw4kCmw1TR/tRoQ3fMT0TQP1QS5CE1qqCy0anEa3cFUFhR0xia5w=="
+        }
+      ],
+      "integrity": "sha512-GE0cbRuqJB9CiGv7zwUh7dkhXaDUBpEGxUQL7rexrQub0QHt8J+lMSF4sHpufY1uqfkCrVpRonEBEeA7bV2TeA=="
     },
     {
       "id": "lib-gcs",
@@ -539,21 +861,39 @@
       "language": "typescript",
       "name": "@fjell/lib-gcs",
       "channel": "npm",
-      "version": "5.0.1",
+      "version": "5.0.2",
       "entry": "AGENTS.md",
       "reference": "944dec82cc850611e876c815b45b6436fc70b356",
       "origin": "https://github.com/fjellgrunn/lib-gcs",
       "when": "Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.",
       "contract": "guides/lib-gcs/FJELL_AGENT.json",
+      "surface": [
+        "PathBuilder"
+      ],
       "hashes": {
-        "AGENTS.md": "d9263030659e94041f5f484f437c91c00fba3ab559727022f7e656e00a4379a0",
-        "FJELL_AGENT.json": "225a12ed8d03cc0d551b45697079c3260952c051882e21d10cd52d0f22a7617f",
-        "agent/use.md": "cb026ca5ef630a9d5f584c01d405ace7bcd633f3e87db5784e1fdf9e664c5b52",
-        "agent/verify.md": "71e411a5b6731b3e7b4a1c4b6a98e206a6664c3018b32799b8c6beae5de91973",
-        "agent/SKILL.md": "1c88d874bb7149166492c53c60aea1fc5149f2e36f2d7ec939423897a042a217",
-        "agent/api.md": "5a3c2d3f34aa03546ec581dad0c537455f9d0e369537727162570f46dccf5b0e"
+        "AGENTS.md": "283f93f79e6c8d1a3f2c52ab984563dce7e3a0d01a885145f7908162f0ffb4bd",
+        "FJELL_AGENT.json": "fe093e70abdd77e69598a98f8ff2b5522d1c262c3b0a8cacc9006b9230433116",
+        "agent/use.md": "e989f944b25df6e81eb148084aee23f47fd61d4d8615af0fbc39a3192494f9ce",
+        "agent/verify.md": "5cb966e838f9da99bc9e4ecb387c4dd55fc46d98c8907fcfc58634040c9c2a80",
+        "agent/SKILL.md": "10495901c4a0e74a50f571266e08e2ad00e1a5209eaa89b4f52347fa0b8046d8",
+        "agent/api.md": "35d0ca8c5bdd36a7166720601634bbf60b917bc449345ed6ca9834c1ddb79e9b"
       },
-      "integrity": "sha512-bWQas+63QUlE63GVbJX+NBSr8I8RHQYs7cX4jSQjf+1VAb6F3fH5LRTAZLlYhyu4OsWZXWqZsvpTAPyC5W7HFw=="
+      "earlier": [
+        {
+          "version": "5.0.1",
+          "contract": "earlier/lib-gcs/5.0.1/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "d9263030659e94041f5f484f437c91c00fba3ab559727022f7e656e00a4379a0",
+            "FJELL_AGENT.json": "225a12ed8d03cc0d551b45697079c3260952c051882e21d10cd52d0f22a7617f",
+            "agent/use.md": "cb026ca5ef630a9d5f584c01d405ace7bcd633f3e87db5784e1fdf9e664c5b52",
+            "agent/verify.md": "71e411a5b6731b3e7b4a1c4b6a98e206a6664c3018b32799b8c6beae5de91973",
+            "agent/SKILL.md": "1c88d874bb7149166492c53c60aea1fc5149f2e36f2d7ec939423897a042a217",
+            "agent/api.md": "5a3c2d3f34aa03546ec581dad0c537455f9d0e369537727162570f46dccf5b0e"
+          },
+          "integrity": "sha512-bWQas+63QUlE63GVbJX+NBSr8I8RHQYs7cX4jSQjf+1VAb6F3fH5LRTAZLlYhyu4OsWZXWqZsvpTAPyC5W7HFw=="
+        }
+      ],
+      "integrity": "sha512-98AiFz/Vmzsirt0/vJttq/6hQd5DXisty3qdB4z5A3dzbFLqbej7OdGYMK0ELPIs8MNceoTXrYAD2EsinxXKzQ=="
     },
     {
       "id": "lib-mongodb",
@@ -568,6 +908,15 @@
       "origin": "https://github.com/fjellgrunn/lib-mongodb",
       "when": "A document-level conditional write can protect an Item while multiple clients race to edit it.",
       "contract": "guides/lib-mongodb/FJELL_AGENT.json",
+      "surface": [
+        "MongoStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/lib-mongodb/tar.gz/6749dfe320f1b9187e009828b942618adabdd711",
+        "check": "https://github.com/fjellgrunn/lib-mongodb/actions/runs/51827456984",
+        "revision": "6749dfe320f1b9187e009828b942618adabdd711",
+        "sha256": "c30e2a0d059569aa74d790e80390a8db24bd2d268c1f456045ad9f87be04f1af"
+      },
       "hashes": {
         "AGENTS.md": "18df6c26407c128b2558b45033d919d93116be5cbe0ce8cdf3e27e29bc4eb0c5",
         "FJELL_AGENT.json": "fd1faf868aa5802feb25a8684e8183fb581b98d001eb17b66240d835c89d5cde",
@@ -590,6 +939,15 @@
       "origin": "https://github.com/fjellgrunn/lib-redis",
       "when": "A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.",
       "contract": "guides/lib-redis/FJELL_AGENT.json",
+      "surface": [
+        "RedisStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/lib-redis/tar.gz/f4ac03910769408f3b6bbfd5d812d07fa9303aac",
+        "check": "https://github.com/fjellgrunn/lib-redis/actions/runs/51827465168",
+        "revision": "f4ac03910769408f3b6bbfd5d812d07fa9303aac",
+        "sha256": "5cecb7694f2940b4f82f687cc8fc90160e564516a6c46921bf1464e9d4c103a7"
+      },
       "hashes": {
         "AGENTS.md": "9fe3c08e0e371859451733b035a7ef998366d1a2a6282cf71491f5dcb122ea90",
         "FJELL_AGENT.json": "8f7504d86757ba037712dc0d4bfa39d4e6d252dafbe2cf57a3a47af6a0769df3",
@@ -606,21 +964,39 @@
       "language": "typescript",
       "name": "@fjell/lib-sequelize",
       "channel": "npm",
-      "version": "5.2.0",
+      "version": "5.2.1",
       "entry": "AGENTS.md",
       "reference": "9bde258dbc81aaef18c6a15874601fbca62bc97c",
       "origin": "https://github.com/fjellgrunn/lib-sequelize",
       "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.",
       "contract": "guides/lib-sequelize/FJELL_AGENT.json",
+      "surface": [
+        "wrapSequelizeInstance"
+      ],
       "hashes": {
-        "AGENTS.md": "91f5c164d9b886edfd7dfef88d1753c2af0dbed7b1914e25c24f0acab9165e66",
-        "FJELL_AGENT.json": "db6651663fef89a63adeae4ee6e7171a7cc516e5c4a0046b064179c9be79c810",
-        "agent/use.md": "9bcf8e471c15e274db2483ca33b8702360dcefdb2ae1bc46fe5686b05e49f6ca",
-        "agent/verify.md": "02c95880b38b97b3c1997f4fa9dd8bf451ef5540b493b061f19b81c36c075e1f",
-        "agent/SKILL.md": "49756a8c3d0a4334738d0e3c2734acbf885f0168bcbf8c74173519a6c018398d",
-        "agent/api.md": "6c6c82901065d8560445b9577c8d39f3b37f28185413c7eee736ea5b3ae43f35"
+        "AGENTS.md": "97e3487cacae66a6dfb969aa325d84c4c5d2b0711f73fcb1d948290f8c612593",
+        "FJELL_AGENT.json": "b9a8bf0fe18f01e6b3473122e04dd0780932b7f158ec43a90986fe6b513782f9",
+        "agent/use.md": "efa30ce697e949453529d5c5e3a6d7652e1ce3e6d738e2d679cf81cb433beb90",
+        "agent/verify.md": "96db2543f04fb9050216423fab281f5badb7127c6304bde0e84ec4b49eb10154",
+        "agent/SKILL.md": "776ab3ced814716c7973b7f1a7a6001514968154fa401c3825e63e442b2d087b",
+        "agent/api.md": "0b26a5c252dd4f36012186e3727ebd32473341f4ab077b07040e1e6c25a3ec95"
       },
-      "integrity": "sha512-TUkTlms35x9a55fwPSgG7Y5tIMmXYQOxo4WX+O+0af2IIa6h7ftLjECIo2Goi9q/NRMGl+nfdY4b/L3OqpEBqA=="
+      "earlier": [
+        {
+          "version": "5.2.0",
+          "contract": "earlier/lib-sequelize/5.2.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "91f5c164d9b886edfd7dfef88d1753c2af0dbed7b1914e25c24f0acab9165e66",
+            "FJELL_AGENT.json": "db6651663fef89a63adeae4ee6e7171a7cc516e5c4a0046b064179c9be79c810",
+            "agent/use.md": "9bcf8e471c15e274db2483ca33b8702360dcefdb2ae1bc46fe5686b05e49f6ca",
+            "agent/verify.md": "02c95880b38b97b3c1997f4fa9dd8bf451ef5540b493b061f19b81c36c075e1f",
+            "agent/SKILL.md": "49756a8c3d0a4334738d0e3c2734acbf885f0168bcbf8c74173519a6c018398d",
+            "agent/api.md": "6c6c82901065d8560445b9577c8d39f3b37f28185413c7eee736ea5b3ae43f35"
+          },
+          "integrity": "sha512-TUkTlms35x9a55fwPSgG7Y5tIMmXYQOxo4WX+O+0af2IIa6h7ftLjECIo2Goi9q/NRMGl+nfdY4b/L3OqpEBqA=="
+        }
+      ],
+      "integrity": "sha512-6oo2WJ9bc3P50whKNPGtmTaFjATNqDvRd5ud/8+VSF8ZUev502hU+2f38TolRMRtSP9ypbQY/eTGuvRQ8H0fOA=="
     },
     {
       "id": "logging",
@@ -635,6 +1011,10 @@
       "origin": "https://github.com/fjellgrunn/logging",
       "when": "A useful operational record describes what happened at a boundary without carrying the Item itself.",
       "contract": "guides/logging/FJELL_AGENT.json",
+      "surface": [
+        "maskLogEntry",
+        "defaultMaskingConfig"
+      ],
       "hashes": {
         "AGENTS.md": "447ae92cbc541dbb822c6bedbd55c8a028ee600be800526c9c43875786f8e38d",
         "FJELL_AGENT.json": "d8fc65024d7d194f137e038b0e861cceddda1bdfb05bc3745059952a15882f3d",
@@ -673,6 +1053,16 @@
       "origin": "https://github.com/fjellgrunn/mcp",
       "when": "An agent inspecting a local diagnosis may need a count and a rule description while the source file must stay inside the user's workspace.",
       "contract": "guides/mcp/FJELL_AGENT.json",
+      "surface": [
+        "service",
+        "MAX_FRAME"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/mcp/tar.gz/9a8aae1c2fa13f0c295ee86996191e01184ed8cb",
+        "check": "https://github.com/fjellgrunn/mcp/actions/runs/51827473509",
+        "revision": "9a8aae1c2fa13f0c295ee86996191e01184ed8cb",
+        "sha256": "94071624c3d2073419bef4fc053e86b5805857327dab408a239f25a7432a03e7"
+      },
       "hashes": {
         "AGENTS.md": "2d09b30deffc29cb9c5447229e7fca6d17d84dadac734973daa4bec2452833c2",
         "FJELL_AGENT.json": "bad7137f47583c8e7b1972871b46444a00bce45742f00ea06b5a0259beaceeb0",
@@ -689,20 +1079,40 @@
       "language": "typescript",
       "name": "@fjell/navigator",
       "channel": "source",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "entry": "AGENTS.md",
       "reference": "e656f317a5b2cacbd9a4743195857c8ecbb1d544",
       "origin": "https://github.com/fjellgrunn/navigator",
       "when": "A feature request can span several libraries. Compare a small set of goals against the implementations and release channels actually available.",
       "contract": "guides/navigator/FJELL_AGENT.json",
+      "surface": [
+        "plan",
+        "explain",
+        "recipe",
+        "reading"
+      ],
       "hashes": {
-        "AGENTS.md": "1c8123fb390fbe66e2eadff18f9aca965a5addba4a287017a25cb9f4542f22cf",
-        "FJELL_AGENT.json": "ef951d8b1e53c6adea0033404fea6ebc0739e0d11bcc5d38c948741c93d6adb2",
-        "agent/use.md": "bb1ae1804f2c282f71ad2fd5756847ccbe3e6e6261d4e978062157203215c6e7",
-        "agent/verify.md": "d3e087d84b5ceaa106205eb24a0a3dc4b7d8d76d3bf5455dea32a761b716db86",
-        "agent/SKILL.md": "4c55121bd05f928653162526bb70c43ca797614a9c14c070744e33472fa02d2d",
-        "agent/api.md": "30e50428ea50d78d95b914425dea9a392f9754ad3b69dccf726c50da1400ed74"
-      }
+        "AGENTS.md": "4417716fc32502cac82df7f1dbcca217bd560d16d6e332ad687d3825fd438fc5",
+        "FJELL_AGENT.json": "a6475d7b476ffc2f842b44c7ecd29a7bca2590b2ee3ffd12703461e547a6fcfb",
+        "agent/use.md": "068f8963c5bc8dad1846de80840f138e166a211db648c922f95fa1d53379b3cf",
+        "agent/verify.md": "9bd30960532afedc15624412d0110f6a031219539b4e8e51d9ee53fc6e74937d",
+        "agent/SKILL.md": "55543bbd63ba846b1dd4b84695e571c4d767b3cc9a091d748adc2fbbaeb2791c",
+        "agent/api.md": "36d9b3b02a52568fd1e164b05e93d62b8e6b0013db44d9302d8f3800ac120050"
+      },
+      "earlier": [
+        {
+          "version": "0.3.1",
+          "contract": "earlier/navigator/0.3.1/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "1c8123fb390fbe66e2eadff18f9aca965a5addba4a287017a25cb9f4542f22cf",
+            "FJELL_AGENT.json": "ef951d8b1e53c6adea0033404fea6ebc0739e0d11bcc5d38c948741c93d6adb2",
+            "agent/use.md": "bb1ae1804f2c282f71ad2fd5756847ccbe3e6e6261d4e978062157203215c6e7",
+            "agent/verify.md": "d3e087d84b5ceaa106205eb24a0a3dc4b7d8d76d3bf5455dea32a761b716db86",
+            "agent/SKILL.md": "4c55121bd05f928653162526bb70c43ca797614a9c14c070744e33472fa02d2d",
+            "agent/api.md": "30e50428ea50d78d95b914425dea9a392f9754ad3b69dccf726c50da1400ed74"
+          }
+        }
+      ]
     },
     {
       "id": "organization",
@@ -717,6 +1127,9 @@
       "origin": "https://github.com/fjellgrunn/.github",
       "when": "The organization landing page helps readers find the implementation and its published artifact. Verify the destination before suggesting an install.",
       "contract": "guides/organization/FJELL_AGENT.json",
+      "surface": [
+        "profile/README.md"
+      ],
       "hashes": {
         "AGENTS.md": "dc5ca5888508ab3b7686d40936bf309427b8def8fa334a459247113a339de42d",
         "FJELL_AGENT.json": "ffca01f300e45b8953da3bfdf8a2e4db9e2be1eb4f7d151ee7127f07e30c2fdf",
@@ -733,21 +1146,39 @@
       "language": "typescript",
       "name": "@fjell/providers",
       "channel": "npm",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "entry": "AGENTS.md",
       "reference": "4364524e49dcb3ac184cce6eec482bdc995c62c1",
       "origin": "https://github.com/fjellgrunn/providers",
       "when": "A React subtree needs an owner for in-flight and cached state. A view can become stale while a request is still running.",
       "contract": "guides/providers/FJELL_AGENT.json",
+      "surface": [
+        "AItem"
+      ],
       "hashes": {
-        "AGENTS.md": "51f10dc89660727560db5d822859298f8d202bf8c190ccd8745de03976d0638b",
-        "FJELL_AGENT.json": "1ce17ebe0ef9b2001e98b9ac4a221d8d75c004316643d36a4598e649f8f817cf",
-        "agent/use.md": "48d0d648495693acb963e8d7e8767f15ac2d35cf4a153c2fb0a62c73e8529e27",
-        "agent/verify.md": "f6617eafb86743e25645be9e518a6b288ff7155264dd00c4b2650f8c97f465c1",
-        "agent/SKILL.md": "4d13d6867696685733bb39294f6c942f11deacb81b51275f0d3a13b54c975988",
-        "agent/api.md": "29d81e617dfd4618780c66a4f22d8450cbcc322260c82300cc3adde234b8776e"
+        "AGENTS.md": "5e779ad10a6ec9e3b9ca6af35bb2bfa7a5fe6011022ac3419acd9adb81f4e726",
+        "FJELL_AGENT.json": "185f6ad20b737f2742f6b4f5583b7c7e193015c0f5e17ba1965405077a354ab8",
+        "agent/use.md": "4b3795008db5d8ac5b8b289a0bb7acdb7d7071c061d98a5001de0409781eb61e",
+        "agent/verify.md": "993927be527a58e7b45c44678187f8a2edfa8250a3e6e8378e3b1697b173c15b",
+        "agent/SKILL.md": "30039ad13d54c7767958f1c352934adea4d8c1550fa3e17462a91c4032fb5f56",
+        "agent/api.md": "b5cb75fb3c6ec057b2cc2c9d1631342c3ab4b3ded30b820c6b09b5bbbf7bc672"
       },
-      "integrity": "sha512-xNd+Jl0vsjaakahOj9N5zRgR+h78whdfkXEomfjQlwjKKXlLylHCCpWDDPfFfW2siPlL14SrwY5euMdmtT35Ug=="
+      "earlier": [
+        {
+          "version": "5.1.0",
+          "contract": "earlier/providers/5.1.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "51f10dc89660727560db5d822859298f8d202bf8c190ccd8745de03976d0638b",
+            "FJELL_AGENT.json": "1ce17ebe0ef9b2001e98b9ac4a221d8d75c004316643d36a4598e649f8f817cf",
+            "agent/use.md": "48d0d648495693acb963e8d7e8767f15ac2d35cf4a153c2fb0a62c73e8529e27",
+            "agent/verify.md": "f6617eafb86743e25645be9e518a6b288ff7155264dd00c4b2650f8c97f465c1",
+            "agent/SKILL.md": "4d13d6867696685733bb39294f6c942f11deacb81b51275f0d3a13b54c975988",
+            "agent/api.md": "29d81e617dfd4618780c66a4f22d8450cbcc322260c82300cc3adde234b8776e"
+          },
+          "integrity": "sha512-xNd+Jl0vsjaakahOj9N5zRgR+h78whdfkXEomfjQlwjKKXlLylHCCpWDDPfFfW2siPlL14SrwY5euMdmtT35Ug=="
+        }
+      ],
+      "integrity": "sha512-ZW5KV8N1YETj0pbyYsu699dBSmNNbnGtzAqZ/GaWF2M8qkHpXVuHC7goqkewaxyrf7LWOnWzo7ijkHOC6Ax/fw=="
     },
     {
       "id": "python",
@@ -762,6 +1193,16 @@
       "origin": "https://github.com/fjellgrunn/python",
       "when": "The integrated Python checkout pins several component repositories that share the same key representation. Use it to check interaction between them.",
       "contract": "guides/python/FJELL_AGENT.json",
+      "surface": [
+        "pyproject.toml",
+        "tests/test_bridges.py"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python/tar.gz/5f948c38504d4308933837af9afe9dd9a3ae7eee",
+        "check": "https://github.com/fjellgrunn/python/actions/runs/51827482067",
+        "revision": "5f948c38504d4308933837af9afe9dd9a3ae7eee",
+        "sha256": "30f980149d58d741307371250731584d1b04d4117a2fe09d373b67bc452f591e"
+      },
       "hashes": {
         "AGENTS.md": "216602d5ba70f5b76ec21b10b2b60e984b8ef74820692a3cdd29486d8f615d3e",
         "FJELL_AGENT.json": "70220fbab303836348f77bc4b82fe8e4d52070cf4a8e7a517aa2a5a99c999f41",
@@ -784,6 +1225,20 @@
       "origin": "https://github.com/fjellgrunn/python-bridge",
       "when": "A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.",
       "contract": "guides/python-bridge/FJELL_AGENT.json",
+      "surface": [
+        "plan",
+        "advance",
+        "verify",
+        "rollback",
+        "pack",
+        "unpack"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-bridge/tar.gz/ec9272387be23540a4e090c8db1f3dc6fa9167ff",
+        "check": "https://github.com/fjellgrunn/python-bridge/actions/runs/51827490094",
+        "revision": "ec9272387be23540a4e090c8db1f3dc6fa9167ff",
+        "sha256": "03ae134b724e9bceac8221fb4faf478423376ddd8e2dab295b1921945cba42d4"
+      },
       "hashes": {
         "AGENTS.md": "4d85aa361e2cd07092c329d8b2fd5a2b94ff67e0155e536215cb455b8bcc5bb1",
         "FJELL_AGENT.json": "10a79b3ee96720cdca4a6e6a10b87867304978774d6aaf292087e8af4ada72e6",
@@ -806,6 +1261,16 @@
       "origin": "https://github.com/fjellgrunn/python-cache",
       "when": "Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.",
       "contract": "guides/python-cache/FJELL_AGENT.json",
+      "surface": [
+        "Cache",
+        "CachedStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-cache/tar.gz/57fb1047dba9f86e04aafc7bc604e248aba19dee",
+        "check": "https://github.com/fjellgrunn/python-cache/actions/runs/51827497882",
+        "revision": "57fb1047dba9f86e04aafc7bc604e248aba19dee",
+        "sha256": "de0bd8d22f1a4c52f8eae9d179e8a55bb42531ae42c56143717dd3df11166e19"
+      },
       "hashes": {
         "AGENTS.md": "e2e5392908cd4fdfa413a9d52e3d6b0b5845b21d38f5520e20b3d9ff9c45f09f",
         "FJELL_AGENT.json": "17074e30d24265bf04440ea2f67b6366be587643358184a6c013d1ec98c27f1e",
@@ -828,6 +1293,15 @@
       "origin": "https://github.com/fjellgrunn/python-client-api",
       "when": "A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.",
       "contract": "guides/python-client-api/FJELL_AGENT.json",
+      "surface": [
+        "Client"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-client-api/tar.gz/c62b30a730a47c44c4aa6a9c475aa23907274f30",
+        "check": "https://github.com/fjellgrunn/python-client-api/actions/runs/51827508259",
+        "revision": "c62b30a730a47c44c4aa6a9c475aa23907274f30",
+        "sha256": "ac9c4155e0758a1a6a64e4273842bbed2c426d627119a42ac16c2bc0d4fe52a3"
+      },
       "hashes": {
         "AGENTS.md": "83ef3d56c0904b3056bbb1263e58a48b9415b62a0c6068696657f9cf637188c3",
         "FJELL_AGENT.json": "a06083aadbde6d0a771856f420cde2e4828912730dc0e2be6c10667e12858f5a",
@@ -850,6 +1324,18 @@
       "origin": "https://github.com/fjellgrunn/python-contracts",
       "when": "Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.",
       "contract": "guides/python-contracts/FJELL_AGENT.json",
+      "surface": [
+        "facts",
+        "verify",
+        "audit",
+        "compare"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-contracts/tar.gz/7bfc1275098c08a93e8c7d8eade9ec13e9b2dfd8",
+        "check": "https://github.com/fjellgrunn/python-contracts/actions/runs/51827519073",
+        "revision": "7bfc1275098c08a93e8c7d8eade9ec13e9b2dfd8",
+        "sha256": "69071cb7169a6ced04a5826865c828a1a64e4b120ab9ae50eab41f40d123b03e"
+      },
       "hashes": {
         "AGENTS.md": "c34752c92fab9156751dda3259407b72742880f5ba7f59bbcf8dd42781178799",
         "FJELL_AGENT.json": "03e61712c20b16b811fb6b9d3e7eab168152e682769776d869e71c070dbc3ffd",
@@ -872,6 +1358,19 @@
       "origin": "https://github.com/fjellgrunn/python-core",
       "when": "Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.",
       "contract": "guides/python-core/FJELL_AGENT.json",
+      "surface": [
+        "Reader",
+        "Store",
+        "Collection",
+        "copy_verified",
+        "Conflict"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-core/tar.gz/9944acbde3975882e630c8e3a522b02a9dff8d81",
+        "check": "https://github.com/fjellgrunn/python-core/actions/runs/51827530316",
+        "revision": "9944acbde3975882e630c8e3a522b02a9dff8d81",
+        "sha256": "7913e7c9db9d574badb9a0274dd7532c957f989b085f15dadc535e66d1fff7c9"
+      },
       "hashes": {
         "AGENTS.md": "25c845fac7254e9ea8adb28bfa0517f2fd36e9cb7b518d8eee2f7cc15e578aeb",
         "FJELL_AGENT.json": "4c1bff4a9b503764095d28f2d52c8fc26fcf41cd80b26567f16607b81a7a960a",
@@ -894,6 +1393,15 @@
       "origin": "https://github.com/fjellgrunn/python-graph-api",
       "when": "One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.",
       "contract": "guides/python-graph-api/FJELL_AGENT.json",
+      "surface": [
+        "Graph"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-graph-api/tar.gz/74c4683aa568c4feba6889e914aa219ba8565b58",
+        "check": "https://github.com/fjellgrunn/python-graph-api/actions/runs/51827542180",
+        "revision": "74c4683aa568c4feba6889e914aa219ba8565b58",
+        "sha256": "ae91611e3dec374def347b90a833d6929e62a1e64ed45320ddca50535daac72e"
+      },
       "hashes": {
         "AGENTS.md": "4b968688c70559ca88c20c4f8df13771fc8575f33ddf3cc5471e3df8fc3bb76b",
         "FJELL_AGENT.json": "dca480fbd6ed6a167c0cb389adbfd0be74f32d3748cc420e859b7a6d080c7bd5",
@@ -916,6 +1424,18 @@
       "origin": "https://github.com/fjellgrunn/python-graph-planner",
       "when": "A short query can require many reads. Put an upper bound on work before any remote reader sees a key.",
       "contract": "guides/python-graph-planner/FJELL_AGENT.json",
+      "surface": [
+        "explain",
+        "execute",
+        "memory",
+        "Reader"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-graph-planner/tar.gz/c58e4e78b96388ccb92f14f2a0ce7ebcc707b0cd",
+        "check": "https://github.com/fjellgrunn/python-graph-planner/actions/runs/51827553155",
+        "revision": "c58e4e78b96388ccb92f14f2a0ce7ebcc707b0cd",
+        "sha256": "c1dcda0d6ac967951a97b7d657fb8743d9a80020d05798c581c06c0a1f1d6330"
+      },
       "hashes": {
         "AGENTS.md": "eb09bda9d503aaa868e8dd500655aba1bd2f462d78ebcb30aa6561ca40bffa41",
         "FJELL_AGENT.json": "30cf76909970c1db3d8b14303839cb68addc7d656f5b20769b129b1f6db6cfc0",
@@ -938,6 +1458,17 @@
       "origin": "https://github.com/fjellgrunn/python-http-api",
       "when": "The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.",
       "contract": "guides/python-http-api/FJELL_AGENT.json",
+      "surface": [
+        "Segment",
+        "Route",
+        "Response"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-http-api/tar.gz/faa37272d3ec7d64ee9982e7b9ef374b5143ff78",
+        "check": "https://github.com/fjellgrunn/python-http-api/actions/runs/51827565078",
+        "revision": "faa37272d3ec7d64ee9982e7b9ef374b5143ff78",
+        "sha256": "b066407ba0980fd1f497a81b6f2dc3a21c564ae1aba0e4860b1ab1659b770c50"
+      },
       "hashes": {
         "AGENTS.md": "32d76a734dda81c5012dec18ec36d5bbde6cd4efbd156fbf33fe59cbc3427be8",
         "FJELL_AGENT.json": "1a90a72f28c97c4f7d8868a064282ead69e5bb1598eff800ebd9845ae3e38e57",
@@ -960,6 +1491,16 @@
       "origin": "https://github.com/fjellgrunn/python-lib",
       "when": "A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.",
       "contract": "guides/python-lib/FJELL_AGENT.json",
+      "surface": [
+        "MemoryStore",
+        "Library"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib/tar.gz/c50332346e1de69de17b56b783eaaf8997717e9f",
+        "check": "https://github.com/fjellgrunn/python-lib/actions/runs/51827575778",
+        "revision": "c50332346e1de69de17b56b783eaaf8997717e9f",
+        "sha256": "30e9f99dedef25b0a0df7d4bf4977c44cd9d77ef918dae7b4641c67979b3a1a5"
+      },
       "hashes": {
         "AGENTS.md": "4498cea5957bba1ec9b8e71e37d08bc450d9105f319500dedd7fe3310eb9d622",
         "FJELL_AGENT.json": "7a04e314b871ddec2585c70c3acee2dd18067855b0ed4ff5b007f267d3fe0b93",
@@ -982,6 +1523,17 @@
       "origin": "https://github.com/fjellgrunn/python-lib-duckdb",
       "when": "A closed reporting edition answers a fixed question without reading a mutable live system during the query.",
       "contract": "guides/python-lib-duckdb/FJELL_AGENT.json",
+      "surface": [
+        "DuckArchive",
+        "Edition",
+        "MissingEdition"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib-duckdb/tar.gz/aca730771e1903d8ecce45b74a88ab97daff1ccd",
+        "check": "https://github.com/fjellgrunn/python-lib-duckdb/actions/runs/51827586737",
+        "revision": "aca730771e1903d8ecce45b74a88ab97daff1ccd",
+        "sha256": "fe6f297185132074f0398df70e481497354d84e3191083d039e9877041dca5a8"
+      },
       "hashes": {
         "AGENTS.md": "d27fda0ba2449f5ad11eeff6a037d0d57b39d60f0b8e744b3880eaf9dcede963",
         "FJELL_AGENT.json": "c5ad5b73d86046851135cedec1a38738d54200d996664890f2c96b9395368131",
@@ -1004,6 +1556,15 @@
       "origin": "https://github.com/fjellgrunn/python-lib-firestore",
       "when": "A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.",
       "contract": "guides/python-lib-firestore/FJELL_AGENT.json",
+      "surface": [
+        "Firestore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib-firestore/tar.gz/f16a86d1fd9276a323fed10b7308771f42b230ba",
+        "check": "https://github.com/fjellgrunn/python-lib-firestore/actions/runs/51827596775",
+        "revision": "f16a86d1fd9276a323fed10b7308771f42b230ba",
+        "sha256": "ecf5e9afb9a63c1c6b4c8b77925fdfa143b28495b5f55d02ce50699d38b8b1d5"
+      },
       "hashes": {
         "AGENTS.md": "ab655533b37ce35e6b8a6585e0112ea91a2b19c38119360e1b04ebbc0b67296b",
         "FJELL_AGENT.json": "d84ce2100331bf885d11cdfac3d7577dac10c69f331dac0dde9391807b7d06f9",
@@ -1026,6 +1587,16 @@
       "origin": "https://github.com/fjellgrunn/python-lib-fs",
       "when": "A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.",
       "contract": "guides/python-lib-fs/FJELL_AGENT.json",
+      "surface": [
+        "FileStore",
+        "save_snapshot"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib-fs/tar.gz/bebeae8e693c0d523713d0f34434b6aa94625a32",
+        "check": "https://github.com/fjellgrunn/python-lib-fs/actions/runs/51827605328",
+        "revision": "bebeae8e693c0d523713d0f34434b6aa94625a32",
+        "sha256": "fb66d56d3fbc61121f76e4d46b15a292479d828ac1b800b6af762c0de74b967b"
+      },
       "hashes": {
         "AGENTS.md": "1592dce7ace83bf7e5128348d10f4f359ad95aa534ecf1185cfec44b89de8afd",
         "FJELL_AGENT.json": "5c4cfd3fff1ab338ad2ecf43a2bcc0b0bc43cd9f6bf9eeb814f58be1f9b2a8b3",
@@ -1048,6 +1619,15 @@
       "origin": "https://github.com/fjellgrunn/python-lib-gcs",
       "when": "Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.",
       "contract": "guides/python-lib-gcs/FJELL_AGENT.json",
+      "surface": [
+        "Gcs"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib-gcs/tar.gz/49b86024c3d68aeb8bca338e1a0c810cf86cefe4",
+        "check": "https://github.com/fjellgrunn/python-lib-gcs/actions/runs/51827616694",
+        "revision": "49b86024c3d68aeb8bca338e1a0c810cf86cefe4",
+        "sha256": "97e2109163df181ade22b263f0abdf834b20e43578e8887c5603f3053d73d24b"
+      },
       "hashes": {
         "AGENTS.md": "ea6b517e8c92311ad36f3a26f11d927c55d000af0297d446ec2533a8beb38dbb",
         "FJELL_AGENT.json": "9b8df05471fd8318f995bcd6f6c8f63849cf4b1f7643b3cac2ebbee519e043fb",
@@ -1070,6 +1650,15 @@
       "origin": "https://github.com/fjellgrunn/python-lib-mongodb",
       "when": "A document-level conditional write can protect an Item while multiple clients race to edit it.",
       "contract": "guides/python-lib-mongodb/FJELL_AGENT.json",
+      "surface": [
+        "MongoStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib-mongodb/tar.gz/6c61d3814f8ade29a6893f05a0bbb151f3d699ef",
+        "check": "https://github.com/fjellgrunn/python-lib-mongodb/actions/runs/51827628431",
+        "revision": "6c61d3814f8ade29a6893f05a0bbb151f3d699ef",
+        "sha256": "7cfa4b3a73d1cc690d9e46dc153666d2cabfb33f63decd6a0aeed88b81fa6c5b"
+      },
       "hashes": {
         "AGENTS.md": "e25b63f77d78ba6156344080d3ece765188bf49a0263481027b8331df52c1c10",
         "FJELL_AGENT.json": "294687a865903e144f6b133884d795212e95aa91d31857684495f78e877e2638",
@@ -1092,6 +1681,15 @@
       "origin": "https://github.com/fjellgrunn/python-lib-redis",
       "when": "A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.",
       "contract": "guides/python-lib-redis/FJELL_AGENT.json",
+      "surface": [
+        "RedisStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib-redis/tar.gz/43b4f5aafd141fffa7f3cbc1af6edd019bbe3493",
+        "check": "https://github.com/fjellgrunn/python-lib-redis/actions/runs/51827641804",
+        "revision": "43b4f5aafd141fffa7f3cbc1af6edd019bbe3493",
+        "sha256": "fe59deee6e44868bc2d02151698706825637eb88a440d2fb2de34f1d822536ba"
+      },
       "hashes": {
         "AGENTS.md": "41249c31e1a2c51300852dd46de778f9d331f0894d3197fbd0bf6fe8e132cb35",
         "FJELL_AGENT.json": "c0dfdbb79c86c59b541b36dbcb0546054720b45a26c854d81f5a35623c29f7ec",
@@ -1114,6 +1712,15 @@
       "origin": "https://github.com/fjellgrunn/python-lib-sql",
       "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.",
       "contract": "guides/python-lib-sql/FJELL_AGENT.json",
+      "surface": [
+        "SqlStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-lib-sql/tar.gz/b1ca48f47adc66d6e0da458306064bcc360b82b7",
+        "check": "https://github.com/fjellgrunn/python-lib-sql/actions/runs/51827655511",
+        "revision": "b1ca48f47adc66d6e0da458306064bcc360b82b7",
+        "sha256": "5812de5f62c24bd2dc74d58ece10053a7ebffe39bbdf0304b570540abc68f60c"
+      },
       "hashes": {
         "AGENTS.md": "8a192d9ce83944ea5870961e00ab6b0135e33980be5443574bb010bd684be7c7",
         "FJELL_AGENT.json": "9028609c1f9a5c63723de115856f0a4b5e3c4ff0d0446a754d94fba37161a0f2",
@@ -1136,6 +1743,17 @@
       "origin": "https://github.com/fjellgrunn/python-logging",
       "when": "A useful operational record describes what happened at a boundary without carrying the Item itself.",
       "contract": "guides/python-logging/FJELL_AGENT.json",
+      "surface": [
+        "Operation",
+        "Outcome",
+        "emit"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-logging/tar.gz/7949126467b48414d4c5fcef883ea3030585cae5",
+        "check": "https://github.com/fjellgrunn/python-logging/actions/runs/51827669140",
+        "revision": "7949126467b48414d4c5fcef883ea3030585cae5",
+        "sha256": "74707506cab98328fda3fab3126cf70ffb417b321acaceb2188bf51ede7c2c88"
+      },
       "hashes": {
         "AGENTS.md": "857bd7577060fbe783584aec72778f34d685b54dccdb3ef6644267f878575edc",
         "FJELL_AGENT.json": "f373b14806053c26fb552dbeff438d5d1188545a19064e4491c658660416afd2",
@@ -1158,6 +1776,15 @@
       "origin": "https://github.com/fjellgrunn/python-registry",
       "when": "When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.",
       "contract": "guides/python-registry/FJELL_AGENT.json",
+      "surface": [
+        "Registry"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-registry/tar.gz/040658c0086e60a155de55776217a916e7119afd",
+        "check": "https://github.com/fjellgrunn/python-registry/actions/runs/51827682860",
+        "revision": "040658c0086e60a155de55776217a916e7119afd",
+        "sha256": "805449984e626955a92cd7b48ada6f8bc246ef153803c4abd3339f64e7a87502"
+      },
       "hashes": {
         "AGENTS.md": "a20f95a0881008e94796556f10c3a80f7c1a35ad0ef6fac97011d8cf984dedd3",
         "FJELL_AGENT.json": "e796e9c6a7d4cecb9d007137c93a548c23b82f9354f42babeabc23b7ee8b7aa1",
@@ -1180,6 +1807,15 @@
       "origin": "https://github.com/fjellgrunn/python-router",
       "when": "A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.",
       "contract": "guides/python-router/FJELL_AGENT.json",
+      "surface": [
+        "Endpoint"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-router/tar.gz/55d29d0fa3975067aadfcd890c730fde2b6df9a1",
+        "check": "https://github.com/fjellgrunn/python-router/actions/runs/51827697650",
+        "revision": "55d29d0fa3975067aadfcd890c730fde2b6df9a1",
+        "sha256": "d80b61400e08e0f95363ce45a1153e20209564f5231676f659f3f62ab47da853"
+      },
       "hashes": {
         "AGENTS.md": "55f8cd6a39f94f97549a4c7b79f368522a9acc267399d19ccf8bd2be297dec5f",
         "FJELL_AGENT.json": "6d03a85f77c5e51a02d1d8367ce38917adb42d3d282b7613c2e3d98fd0667ae6",
@@ -1202,6 +1838,20 @@
       "origin": "https://github.com/fjellgrunn/python-schema",
       "when": "Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.",
       "contract": "guides/python-schema/FJELL_AGENT.json",
+      "surface": [
+        "domain",
+        "key",
+        "item",
+        "snapshot",
+        "project",
+        "patch"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-schema/tar.gz/842843754f5b418b692ffaa86a622de8e695e231",
+        "check": "https://github.com/fjellgrunn/python-schema/actions/runs/51827711119",
+        "revision": "842843754f5b418b692ffaa86a622de8e695e231",
+        "sha256": "1b4e1ce545e7de0c42e99049fb062db22438a85db079006ed9a80304bad9a649"
+      },
       "hashes": {
         "AGENTS.md": "0f3854712e5c9d94f52cbe25d862b4bd952828df4297c98e3ec0a0bb555a5f0f",
         "FJELL_AGENT.json": "75c41d59ea1d48d3dd876c1620200c8df29572f12e3ff0fe7307628fc4cbc02d",
@@ -1224,6 +1874,17 @@
       "origin": "https://github.com/fjellgrunn/python-store-codec",
       "when": "A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.",
       "contract": "guides/python-store-codec/FJELL_AGENT.json",
+      "surface": [
+        "StoreCodec",
+        "Packet",
+        "label"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-store-codec/tar.gz/b7875fab117aa6eeb37ff963a9b1c34397b80b96",
+        "check": "https://github.com/fjellgrunn/python-store-codec/actions/runs/51827723164",
+        "revision": "b7875fab117aa6eeb37ff963a9b1c34397b80b96",
+        "sha256": "918da2cd516ddc52d602eb3596b65728742024e867a3824cd1e58c05e639009d"
+      },
       "hashes": {
         "AGENTS.md": "ce22a493fb27f86d145b726ef961e2c4e501d0e1c8883d7aa0c7ac71c96e3bb8",
         "FJELL_AGENT.json": "2bb6d5ed0529289aadbaf2583a0c91255919d7157cec247e7e15e2ea51f71e97",
@@ -1246,6 +1907,17 @@
       "origin": "https://github.com/fjellgrunn/python-streamlit",
       "when": "A Python UI reruns after interaction. A displayed view, an unsaved edit and a committed operation need separate state.",
       "contract": "guides/python-streamlit/FJELL_AGENT.json",
+      "surface": [
+        "ItemPanel",
+        "Access",
+        "Status"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-streamlit/tar.gz/887643c0c36ac622ea0c0d17f065f0d77feb207a",
+        "check": "https://github.com/fjellgrunn/python-streamlit/actions/runs/51827735299",
+        "revision": "887643c0c36ac622ea0c0d17f065f0d77feb207a",
+        "sha256": "bb64fa5927de0448f0c8448e508a59893b227bf00255c7e1bffc6af99c5ed6ab"
+      },
       "hashes": {
         "AGENTS.md": "587da06ac5b0dbd87067051fe4d380ff0c4b3b3c4f67dde5cb83fe3f45b92731",
         "FJELL_AGENT.json": "1cff9a0ec191c74311acdbd4026f6c6080ba7fd9bd8514f9656eb1072b0fce08",
@@ -1268,6 +1940,18 @@
       "origin": "https://github.com/fjellgrunn/python-sync",
       "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
       "contract": "guides/python-sync/FJELL_AGENT.json",
+      "surface": [
+        "start",
+        "checkout",
+        "edit",
+        "reconcile"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-sync/tar.gz/f2a926cdf07ec3a53b64fc40aafa5ac0b537d275",
+        "check": "https://github.com/fjellgrunn/python-sync/actions/runs/51827748180",
+        "revision": "f2a926cdf07ec3a53b64fc40aafa5ac0b537d275",
+        "sha256": "6dd11b69f1cf7357fb541a8ade73b27765e61192d79b18faadb0b6462f951774"
+      },
       "hashes": {
         "AGENTS.md": "26515ef969cef199ed50f85da7ac19cd98aa7e37324d4b463426db542b4b08fe",
         "FJELL_AGENT.json": "daaacefd609f85ed5e0709a3c17169f4a89fabfaeddfb6e619ff35c3216481b8",
@@ -1290,6 +1974,19 @@
       "origin": "https://github.com/fjellgrunn/python-time",
       "when": "A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.",
       "contract": "guides/python-time/FJELL_AGENT.json",
+      "surface": [
+        "history",
+        "append",
+        "as_of",
+        "snapshot_at",
+        "timeline"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-time/tar.gz/26cee7c430a2b1cd9ffd346049ace604ffb89895",
+        "check": "https://github.com/fjellgrunn/python-time/actions/runs/51827760508",
+        "revision": "26cee7c430a2b1cd9ffd346049ace604ffb89895",
+        "sha256": "d27949fd91ac1f408bb10100ea637d5a589eb9cae6b729fce7162d22b2d20e4a"
+      },
       "hashes": {
         "AGENTS.md": "9bc4a90a441bd9f2a543d64a279771c3ba33668603deb89b1e531cd6d1be2e17",
         "FJELL_AGENT.json": "b402f8bf44bfe7706b07f4478f28ba9052420ca74d03061d146b7a8f8f454f66",
@@ -1312,6 +2009,19 @@
       "origin": "https://github.com/fjellgrunn/python-types",
       "when": "A local number can identify several records. Make the full address part of the type before a record crosses an interface.",
       "contract": "guides/python-types/FJELL_AGENT.json",
+      "surface": [
+        "Key",
+        "Location",
+        "Item",
+        "loads",
+        "dumps"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-types/tar.gz/db188650d35f7712aa8068970b480f2480487128",
+        "check": "https://github.com/fjellgrunn/python-types/actions/runs/51826284407",
+        "revision": "db188650d35f7712aa8068970b480f2480487128",
+        "sha256": "5dc0110eb83b0c0715072235381dbb7223f30ca39c1b9ee17aaeccf5f558473d"
+      },
       "hashes": {
         "AGENTS.md": "a71794222fa64c44a28e759518528e98e301212160813c0cb7d4df6ef4c78cca",
         "FJELL_AGENT.json": "960f4e7f3e6b8c64745e48fca16452bd6215fc0940ead6d64fa9485119b9b424",
@@ -1334,6 +2044,18 @@
       "origin": "https://github.com/fjellgrunn/python-validation",
       "when": "A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.",
       "contract": "guides/python-validation/FJELL_AGENT.json",
+      "surface": [
+        "validate_coordinate",
+        "validate_result",
+        "same_identity",
+        "validate_snapshot"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/python-validation/tar.gz/1714053973364867a3a9533a3315975ebcd13f02",
+        "check": "https://github.com/fjellgrunn/python-validation/actions/runs/51827772447",
+        "revision": "1714053973364867a3a9533a3315975ebcd13f02",
+        "sha256": "35f9d6d68bba7162c8fed57bc575cbad0dc14644ebb64eb76b1fa68719ad41a6"
+      },
       "hashes": {
         "AGENTS.md": "1dbc730af17502e070af7a43b04fc499b6f3b587d2d9880e3bee3dff62440def",
         "FJELL_AGENT.json": "464fdf26a11e532521460dc0af77b98b2689e1788c0cdf421fc03715a235f16e",
@@ -1350,21 +2072,41 @@
       "language": "typescript",
       "name": "@fjell/registry",
       "channel": "npm",
-      "version": "5.0.2",
+      "version": "5.0.3",
       "entry": "AGENTS.md",
       "reference": "fac09df7c3d6397c2e3c8b497de1e243bb613523",
       "origin": "https://github.com/fjellgrunn/registry",
       "when": "When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.",
       "contract": "guides/registry/FJELL_AGENT.json",
+      "surface": [
+        "createRegistryHub",
+        "createRegistry",
+        "DuplicateRegistryTypeError"
+      ],
       "hashes": {
-        "AGENTS.md": "01b206bb7fa464e9bf48b7d0753029ddf4700181a875e2255d9e6fee7c147652",
-        "FJELL_AGENT.json": "d5d135c525bbb501db3284a18ad87aa8ab737051011ea1617f21652ac7328a5f",
-        "agent/use.md": "68e425ca9aedb2cff0865a096840f496df54819baefa50e91122bb33776e8901",
-        "agent/verify.md": "2b1b3fb164e632db272b8f3434e6efd043c30bfab5b604cdb7ca2e58ad569112",
-        "agent/SKILL.md": "d05f44ce3929de39ae6e5d6b283f1a8ae88ccdab0ab922883e53300b2ef49d00",
-        "agent/api.md": "da36007a8aab0469ff014a2fed13c8dba764edd80fff77216ac0c8754ef5770d"
+        "AGENTS.md": "c637d5b577251289e06233d1d08eceae27ccb923f665976065d92599f4eb2779",
+        "FJELL_AGENT.json": "87afbc6124402d5b2513b25eea4df648087dbdc75cb1202d8fd9639305a41829",
+        "agent/use.md": "25443bc6f674de8a54ef2c67b02816a51667decd1c0840e8647eba6b36a0fb4f",
+        "agent/verify.md": "28b0c01f0d85531e682434d3daa94a8c4b9ca35d8a15231aabed35bb4298b226",
+        "agent/SKILL.md": "1306dd92b286421fe714d6d77570935f7b6883cda1f9d81851629590adae998c",
+        "agent/api.md": "84d22e08426e4008337d226ca2021a157aaf5f3737af1b2bc6d7117d563e19eb"
       },
-      "integrity": "sha512-6JLDl6C18WEWKeyp/7Ae0vsXhKC5ECkZXIUBwLOWZV+xMcxUVwGHJhD47QoZnK820FKWdfeu16N5lWXlNvc04Q=="
+      "earlier": [
+        {
+          "version": "5.0.2",
+          "contract": "earlier/registry/5.0.2/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "01b206bb7fa464e9bf48b7d0753029ddf4700181a875e2255d9e6fee7c147652",
+            "FJELL_AGENT.json": "d5d135c525bbb501db3284a18ad87aa8ab737051011ea1617f21652ac7328a5f",
+            "agent/use.md": "68e425ca9aedb2cff0865a096840f496df54819baefa50e91122bb33776e8901",
+            "agent/verify.md": "2b1b3fb164e632db272b8f3434e6efd043c30bfab5b604cdb7ca2e58ad569112",
+            "agent/SKILL.md": "d05f44ce3929de39ae6e5d6b283f1a8ae88ccdab0ab922883e53300b2ef49d00",
+            "agent/api.md": "da36007a8aab0469ff014a2fed13c8dba764edd80fff77216ac0c8754ef5770d"
+          },
+          "integrity": "sha512-6JLDl6C18WEWKeyp/7Ae0vsXhKC5ECkZXIUBwLOWZV+xMcxUVwGHJhD47QoZnK820FKWdfeu16N5lWXlNvc04Q=="
+        }
+      ],
+      "integrity": "sha512-rrxR5bxLRwdm83XaP1NpGzlNnG6f0lM1JGGKAGsYVZu2tv9wLWcuLqpJ+1ZcGH3IReYETy5UAkxDHYRKkOiCpw=="
     },
     {
       "id": "rust",
@@ -1379,6 +2121,16 @@
       "origin": "https://github.com/fjellgrunn/rust",
       "when": "Use the Rust integration crate to test how a single key type crosses several optional backends in one dependency graph.",
       "contract": "guides/rust/FJELL_AGENT.json",
+      "surface": [
+        "Cargo.toml",
+        "src/lib.rs"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust/tar.gz/e4f220cf4ffc4a7ec08771b03b3f7b7a38c2ae39",
+        "check": "https://github.com/fjellgrunn/rust/actions/runs/51827783086",
+        "revision": "e4f220cf4ffc4a7ec08771b03b3f7b7a38c2ae39",
+        "sha256": "5a25c8d43db786266fcaff5c10a05f67582fc2331e86fe953e8902e552d6c3bc"
+      },
       "hashes": {
         "AGENTS.md": "67a62dd04bb58b5591eb624483a214de2eef467a4b44cba9926490fbbb10c3b6",
         "FJELL_AGENT.json": "9737dec27f9fe2f8d8060356758bab9edec5907fa8f0e0b6d0bb8c4b1ee1c384",
@@ -1401,6 +2153,20 @@
       "origin": "https://github.com/fjellgrunn/rust-bridge",
       "when": "A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.",
       "contract": "guides/rust-bridge/FJELL_AGENT.json",
+      "surface": [
+        "plan",
+        "advance",
+        "verify",
+        "rollback",
+        "pack",
+        "unpack"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-bridge/tar.gz/4dcace6894e477f8f72026b5c19838e5fd7504f3",
+        "check": "https://github.com/fjellgrunn/rust-bridge/actions/runs/51827793205",
+        "revision": "4dcace6894e477f8f72026b5c19838e5fd7504f3",
+        "sha256": "09f6801afbfd7e3355c2d1bc604a0f6fb4c30770a3d72512a093e26ac6e53c56"
+      },
       "hashes": {
         "AGENTS.md": "427a00d585fe7ce2c6d2bf3058675b774f6dca0309ce8fa29f09d1dee93cb4fe",
         "FJELL_AGENT.json": "177e2a7a2c1b245120a0d5fa5201488355a4efc38ee1e94f5f160713ddb260a1",
@@ -1423,6 +2189,15 @@
       "origin": "https://github.com/fjellgrunn/rust-cache",
       "when": "Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.",
       "contract": "guides/rust-cache/FJELL_AGENT.json",
+      "surface": [
+        "Cache"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-cache/tar.gz/c9c57e9aecd002986eaa72b61b22cdcc5becf6c5",
+        "check": "https://github.com/fjellgrunn/rust-cache/actions/runs/51827803614",
+        "revision": "c9c57e9aecd002986eaa72b61b22cdcc5becf6c5",
+        "sha256": "18a1265905bded1333ef20c0641aa1171b6b5638be47cdfd1234073e1d895470"
+      },
       "hashes": {
         "AGENTS.md": "5ad66722b7a07d20955bb382099614dbb31f391fbd204a76eececa37329f850e",
         "FJELL_AGENT.json": "970902a61f1e972f14d9003169f0ff873ecadd8185b6a4f9f2921b3f373ff552",
@@ -1445,6 +2220,15 @@
       "origin": "https://github.com/fjellgrunn/rust-client-api",
       "when": "A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.",
       "contract": "guides/rust-client-api/FJELL_AGENT.json",
+      "surface": [
+        "Client"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-client-api/tar.gz/a6eb123fa10973afe36bde536b29b122f975fe78",
+        "check": "https://github.com/fjellgrunn/rust-client-api/actions/runs/51827812965",
+        "revision": "a6eb123fa10973afe36bde536b29b122f975fe78",
+        "sha256": "d61e4b1f121672ae7d74e91e49db5e23147e55a310e28a68ee72e769380a501a"
+      },
       "hashes": {
         "AGENTS.md": "bdb8fbe27e55e51124b0944191db1a1f48d515e5f6b82b776a6e2bcae4d03fe8",
         "FJELL_AGENT.json": "4de99ae0d09e548e1c4c57f547120d6684a6289964b998f367843a085c88f261",
@@ -1467,6 +2251,18 @@
       "origin": "https://github.com/fjellgrunn/rust-contracts",
       "when": "Two representations can agree on counts while associating a record with a different owner. Compare the answers the product actually depends on.",
       "contract": "guides/rust-contracts/FJELL_AGENT.json",
+      "surface": [
+        "facts",
+        "verify",
+        "audit",
+        "compare"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-contracts/tar.gz/7db85079de7b0357c6352782a3c34156219984ec",
+        "check": "https://github.com/fjellgrunn/rust-contracts/actions/runs/51827823838",
+        "revision": "7db85079de7b0357c6352782a3c34156219984ec",
+        "sha256": "c314dade9cd2acdc89a35fa2b675ef506af885d528aa05ebb2afc9a8290cd607"
+      },
       "hashes": {
         "AGENTS.md": "04beec34e6dca70da969ae27ef7bfed8d7e71a0a9e6161bff41766a87056b64a",
         "FJELL_AGENT.json": "ec76dec6a7fabec79aed5c3251534c15fa9a48d071ac47abe80e4c1344cfa188",
@@ -1489,6 +2285,18 @@
       "origin": "https://github.com/fjellgrunn/rust-core",
       "when": "Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.",
       "contract": "guides/rust-core/FJELL_AGENT.json",
+      "surface": [
+        "Reader",
+        "Collection",
+        "Store",
+        "copy_verified"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-core/tar.gz/2c72b76172f49ca6b9f0df37978b6306514ef6b1",
+        "check": "https://github.com/fjellgrunn/rust-core/actions/runs/51827832291",
+        "revision": "2c72b76172f49ca6b9f0df37978b6306514ef6b1",
+        "sha256": "eea063e0a31531209861358210abad86fc30d2b0642f33094d456bfbd8f123d3"
+      },
       "hashes": {
         "AGENTS.md": "f3fd22056f0bac92b98b02e9edfe43ac4d1d37cdb657e287afc521bd3d33f513",
         "FJELL_AGENT.json": "93f0fcbdf39044fefd010663b5625974534fd79c680699f5ef3eb13a5c91d3bc",
@@ -1511,6 +2319,15 @@
       "origin": "https://github.com/fjellgrunn/rust-graph-api",
       "when": "One screen may need owned children and separately permissioned references. A graph selection specifies the shape of that read.",
       "contract": "guides/rust-graph-api/FJELL_AGENT.json",
+      "surface": [
+        "Graph"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-graph-api/tar.gz/2067b834b54e4e699982979f01934c989ac6a0fb",
+        "check": "https://github.com/fjellgrunn/rust-graph-api/actions/runs/51827841978",
+        "revision": "2067b834b54e4e699982979f01934c989ac6a0fb",
+        "sha256": "22d764938f353f0686518b74b91d90bf79a9ff18b3cb27ffa28afb73b933114b"
+      },
       "hashes": {
         "AGENTS.md": "c20ae8e84e9b9c20bb3226171de86d87400f8938618d467ae55f7b696a3cf725",
         "FJELL_AGENT.json": "fd9b85345fbd5dbd3f18433c80fe2283aba262d7a05abd94c1c7a4248634de02",
@@ -1533,6 +2350,18 @@
       "origin": "https://github.com/fjellgrunn/rust-graph-planner",
       "when": "A short query can require many reads. Put an upper bound on work before any remote reader sees a key.",
       "contract": "guides/rust-graph-planner/FJELL_AGENT.json",
+      "surface": [
+        "explain",
+        "execute",
+        "memory",
+        "Reader"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-graph-planner/tar.gz/8cccd3ee7d86f9534b700e5608daebffb3d925a3",
+        "check": "https://github.com/fjellgrunn/rust-graph-planner/actions/runs/51827852013",
+        "revision": "8cccd3ee7d86f9534b700e5608daebffb3d925a3",
+        "sha256": "041f3b2e56809a2d9ddbce2a8b70bc85f8d2efca19c0724837e420312d285880"
+      },
       "hashes": {
         "AGENTS.md": "853ffcab9bdaf4f273ccfd24ad27280031dbf72373141f000049e5e1a7e5e9ad",
         "FJELL_AGENT.json": "3207f4f18856cb8fbb92593a48a48bf5c6c2236a1a35247dc474c7d51a392809",
@@ -1555,6 +2384,18 @@
       "origin": "https://github.com/fjellgrunn/rust-http-api",
       "when": "The wire format has to recover a typed address and distinguish absence from a failed request. Define both before generating a client.",
       "contract": "guides/rust-http-api/FJELL_AGENT.json",
+      "surface": [
+        "IdType",
+        "Segment",
+        "Route",
+        "Response"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-http-api/tar.gz/0e605ba0b55ed4263f0e94c8410561e9ff620d63",
+        "check": "https://github.com/fjellgrunn/rust-http-api/actions/runs/51827862744",
+        "revision": "0e605ba0b55ed4263f0e94c8410561e9ff620d63",
+        "sha256": "be3fa3a0f028c3ecac6ef62ffad0ba643090f341a09a29a482197fb086491d4a"
+      },
       "hashes": {
         "AGENTS.md": "0b0746245576b999508fa8a008b99e6890538115dabf848fd25c0ef8b9578a07",
         "FJELL_AGENT.json": "c9d39466384273323c6ccfdf0a8ec7c62759ca4ecefbccf21936f6df65a37c7c",
@@ -1577,6 +2418,16 @@
       "origin": "https://github.com/fjellgrunn/rust-lib",
       "when": "A business rule shared by several adapters belongs at the operation boundary. Make its ordering and failure behavior observable.",
       "contract": "guides/rust-lib/FJELL_AGENT.json",
+      "surface": [
+        "MemoryStore",
+        "Library"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib/tar.gz/b3bd0c35cb3ed6e6eb181bea06ed6b91bd60cf88",
+        "check": "https://github.com/fjellgrunn/rust-lib/actions/runs/51827875455",
+        "revision": "b3bd0c35cb3ed6e6eb181bea06ed6b91bd60cf88",
+        "sha256": "68093bfbd446d856313c00bd55cec87d8afff772542f6e491d29138fce1a13fa"
+      },
       "hashes": {
         "AGENTS.md": "c39dd54e6a809092684756cc08835a83bd471fa06f12527043692c68fa2704cc",
         "FJELL_AGENT.json": "b9c10a592f207975a10080651eec2fcb885ce8db3382c8013f17759200554b42",
@@ -1599,6 +2450,16 @@
       "origin": "https://github.com/fjellgrunn/rust-lib-duckdb",
       "when": "A closed reporting edition answers a fixed question without reading a mutable live system during the query.",
       "contract": "guides/rust-lib-duckdb/FJELL_AGENT.json",
+      "surface": [
+        "DuckArchive",
+        "Edition"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib-duckdb/tar.gz/168b252c9f31583e4edf4932f155bc37124aa298",
+        "check": "https://github.com/fjellgrunn/rust-lib-duckdb/actions/runs/51827886820",
+        "revision": "168b252c9f31583e4edf4932f155bc37124aa298",
+        "sha256": "bf35a3a02ec607ac40ae2b421db529a2568fac1c1fef9fd4123459e83d0ce326"
+      },
       "hashes": {
         "AGENTS.md": "5365cde9881b392fac6b4db0a2ab7c93bea78fbb5614a1c68b4fdae468a60ab5",
         "FJELL_AGENT.json": "1e557742895c40a2af1c030456301691d1171736595d340bc1e7ac18d95a89f3",
@@ -1621,6 +2482,15 @@
       "origin": "https://github.com/fjellgrunn/rust-lib-firestore",
       "when": "A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.",
       "contract": "guides/rust-lib-firestore/FJELL_AGENT.json",
+      "surface": [
+        "Firestore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib-firestore/tar.gz/c9d807fed7573ea6dd5208373b518741e18f18f9",
+        "check": "https://github.com/fjellgrunn/rust-lib-firestore/actions/runs/51827897820",
+        "revision": "c9d807fed7573ea6dd5208373b518741e18f18f9",
+        "sha256": "88ab451961852ec3ea5823206e7ebb050eccee1427b7c8632c111371cfbe5754"
+      },
       "hashes": {
         "AGENTS.md": "71c25e84e28eae72ebeded6575fecd694e9baeccc43409a1f5fdb980592cebb2",
         "FJELL_AGENT.json": "e19be75bad19ac2fdbe064bc88bc90cf1476876d4b5a59bf8b0a5d5832ac37a1",
@@ -1643,6 +2513,16 @@
       "origin": "https://github.com/fjellgrunn/rust-lib-fs",
       "when": "A file name is a physical representation of an address. The first writer's content and full parent path must survive both restart and retry.",
       "contract": "guides/rust-lib-fs/FJELL_AGENT.json",
+      "surface": [
+        "FileStore",
+        "save_snapshot"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib-fs/tar.gz/ce1a5ab69f1a97fade69e763e5357813d87d4184",
+        "check": "https://github.com/fjellgrunn/rust-lib-fs/actions/runs/51827908189",
+        "revision": "ce1a5ab69f1a97fade69e763e5357813d87d4184",
+        "sha256": "74a7e96f184ed4c411957edc5eb83d40ef510b64fc539ef14304e6e2159aa377"
+      },
       "hashes": {
         "AGENTS.md": "dcd1156d4aa7fb789594c299a807adf442ea68363af61b370a14c70ba4dd594a",
         "FJELL_AGENT.json": "e45ded0135c21fe6285e1ef18cad6d67811051cf7d15956a28985cc9475e3784",
@@ -1665,6 +2545,15 @@
       "origin": "https://github.com/fjellgrunn/rust-lib-gcs",
       "when": "Object stores address bytes by name. Track both the mapping from Item keys to object names and the generation observed by a writer.",
       "contract": "guides/rust-lib-gcs/FJELL_AGENT.json",
+      "surface": [
+        "Gcs"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib-gcs/tar.gz/5c99671835d31121a03b6b2067e73de65efd98a6",
+        "check": "https://github.com/fjellgrunn/rust-lib-gcs/actions/runs/51827918732",
+        "revision": "5c99671835d31121a03b6b2067e73de65efd98a6",
+        "sha256": "43e132f8112bbe5c867891fbc7151dd872678fdfc5ef0014f90d9cba719d15ad"
+      },
       "hashes": {
         "AGENTS.md": "93aa07f908591d471c0b02bc61b297cd7f661cdcafb88109841565e7abeff66b",
         "FJELL_AGENT.json": "9419cd873e6ff397379e1e66b90334c2057fd3299337289576c0e266771e3b21",
@@ -1687,6 +2576,15 @@
       "origin": "https://github.com/fjellgrunn/rust-lib-mongodb",
       "when": "A document-level conditional write can protect an Item while multiple clients race to edit it.",
       "contract": "guides/rust-lib-mongodb/FJELL_AGENT.json",
+      "surface": [
+        "MongoStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib-mongodb/tar.gz/1b8387bb78c93e24ba66015e18d32021896a2717",
+        "check": "https://github.com/fjellgrunn/rust-lib-mongodb/actions/runs/51827927351",
+        "revision": "1b8387bb78c93e24ba66015e18d32021896a2717",
+        "sha256": "72d1fe385534b90efdc6107041aadce5e4bca7f1647d23919e4f6c46575724e2"
+      },
       "hashes": {
         "AGENTS.md": "34df14bf4e4ec88c988513d6870d427b5ae420874c9d786a2de77a814584cdbb",
         "FJELL_AGENT.json": "aa3008de4a6ca0ed084a89f8d97b13281c50246c561fa6ac9ce30d4a47d769be",
@@ -1709,6 +2607,15 @@
       "origin": "https://github.com/fjellgrunn/rust-lib-redis",
       "when": "A shared, expiring copy needs atomic changes at one key and a clear rule for what happens to its lifetime.",
       "contract": "guides/rust-lib-redis/FJELL_AGENT.json",
+      "surface": [
+        "RedisStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib-redis/tar.gz/ea7927272aab1f28e9f732f98cf77028882f3779",
+        "check": "https://github.com/fjellgrunn/rust-lib-redis/actions/runs/51827935535",
+        "revision": "ea7927272aab1f28e9f732f98cf77028882f3779",
+        "sha256": "0f17d47260e3b3f9d5f3426a84b9f2db0c8ae6628ee3bfb8766ce473f2f0cb03"
+      },
       "hashes": {
         "AGENTS.md": "13cf8d6473237816e1720ac9d7d73fedb6909d4a9a144850147c711d2c4121fa",
         "FJELL_AGENT.json": "53f6d7fcd4c1c6314558080bcb55eeb86779be38a8da0c66ac39bef841bcf5b2",
@@ -1731,6 +2638,16 @@
       "origin": "https://github.com/fjellgrunn/rust-lib-sql",
       "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.",
       "contract": "guides/rust-lib-sql/FJELL_AGENT.json",
+      "surface": [
+        "SqliteStore",
+        "PostgresStore"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-lib-sql/tar.gz/d93020bdf5c2917dc31f73c2aa32daffb51ada18",
+        "check": "https://github.com/fjellgrunn/rust-lib-sql/actions/runs/51827944345",
+        "revision": "d93020bdf5c2917dc31f73c2aa32daffb51ada18",
+        "sha256": "9a606b141c509c9b09a4a40724300ab5bc35a325dbb3d54c3900d950d8c26643"
+      },
       "hashes": {
         "AGENTS.md": "23a46487a9c1c1f717e7810949724d72b6dacddad8acb73dbf539555b5433d9c",
         "FJELL_AGENT.json": "280d922bde2d5cad18aa4e569a0331b4c4a21556e4883410ac66658fdc579c70",
@@ -1753,6 +2670,17 @@
       "origin": "https://github.com/fjellgrunn/rust-logging",
       "when": "A useful operational record describes what happened at a boundary without carrying the Item itself.",
       "contract": "guides/rust-logging/FJELL_AGENT.json",
+      "surface": [
+        "Operation",
+        "Outcome",
+        "emit"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-logging/tar.gz/362b7fba7ea77257404e2ef258de78a679a5c6f7",
+        "check": "https://github.com/fjellgrunn/rust-logging/actions/runs/51827952878",
+        "revision": "362b7fba7ea77257404e2ef258de78a679a5c6f7",
+        "sha256": "ace85306b2b51cac8a772fe3bbf9d040011ccd062c50a3b36d25e584d21f7db8"
+      },
       "hashes": {
         "AGENTS.md": "634b315b57f4c2ba95c3aa4e6f1e148cb472814b6e9591b954e2c434e7e58c9b",
         "FJELL_AGENT.json": "7e901fe0778f6c6fb974655944e579d27ab3d25b04a19a90d0d25efc802d3ad1",
@@ -1775,6 +2703,15 @@
       "origin": "https://github.com/fjellgrunn/rust-registry",
       "when": "When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.",
       "contract": "guides/rust-registry/FJELL_AGENT.json",
+      "surface": [
+        "Registry"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-registry/tar.gz/f3609bcfa57e47fcc3f7bebb70cf3d43ac990ca2",
+        "check": "https://github.com/fjellgrunn/rust-registry/actions/runs/51827961741",
+        "revision": "f3609bcfa57e47fcc3f7bebb70cf3d43ac990ca2",
+        "sha256": "6ab5501b3cdfbc4ae5ed1650fc557aa4904c73e5397cf8f4b418fcbdec44f3b2"
+      },
       "hashes": {
         "AGENTS.md": "6f4fcc4b3f5f234d5ab15e9875d7a33f422c8c66e6cac3c36451b0fa34237509",
         "FJELL_AGENT.json": "e16cc23e1f264d14bd830109d86be72827defa61710bcaa2d8974cc65cf4d835",
@@ -1797,6 +2734,15 @@
       "origin": "https://github.com/fjellgrunn/rust-router",
       "when": "A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.",
       "contract": "guides/rust-router/FJELL_AGENT.json",
+      "surface": [
+        "Endpoint"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-router/tar.gz/ba2613be915763b3e7fb4f9a3a1a0b2e3438a05b",
+        "check": "https://github.com/fjellgrunn/rust-router/actions/runs/51827969761",
+        "revision": "ba2613be915763b3e7fb4f9a3a1a0b2e3438a05b",
+        "sha256": "6f2570d0c3267685dfb3ccbf7828e3d032f5eb053db181b3ca88ed779dc03ac0"
+      },
       "hashes": {
         "AGENTS.md": "1e2eab6ffab4fd69e79536de5917f1d961c82422208c1a433d3769c7fc7c0721",
         "FJELL_AGENT.json": "a659421445733ba8df32e2e333e0bfaa2b2b66b1d12d6115d138dbd20653f0d2",
@@ -1819,6 +2765,20 @@
       "origin": "https://github.com/fjellgrunn/rust-schema",
       "when": "Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.",
       "contract": "guides/rust-schema/FJELL_AGENT.json",
+      "surface": [
+        "Domain",
+        "domain",
+        "key",
+        "item",
+        "project",
+        "patch"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-schema/tar.gz/63ee4ce0b4936a0808b0828c8e4e9da482711a75",
+        "check": "https://github.com/fjellgrunn/rust-schema/actions/runs/51827977607",
+        "revision": "63ee4ce0b4936a0808b0828c8e4e9da482711a75",
+        "sha256": "0912b4d8d93d0393cd695a633d9ebdb169271e6a6a0aec7f53097aaf5628b65c"
+      },
       "hashes": {
         "AGENTS.md": "c94ebffa88d0f92ddebb1f6786dfe7642dc91d4d97312bf5de9aebb27abd1f0a",
         "FJELL_AGENT.json": "6d14fd4ecdf1a79615b76e68e7c94fa449fcaebc3ab13c3930d252491e18ceef",
@@ -1841,6 +2801,17 @@
       "origin": "https://github.com/fjellgrunn/rust-store-codec",
       "when": "A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.",
       "contract": "guides/rust-store-codec/FJELL_AGENT.json",
+      "surface": [
+        "StoreCodec",
+        "Packet",
+        "label"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-store-codec/tar.gz/745a02f90b31567cee0181bc2cd1bc04f24c3c2c",
+        "check": "https://github.com/fjellgrunn/rust-store-codec/actions/runs/51827984765",
+        "revision": "745a02f90b31567cee0181bc2cd1bc04f24c3c2c",
+        "sha256": "ab675cd74fa1d2a6498611b9260e0bde7b684f521fb2e763e7d326a360b21618"
+      },
       "hashes": {
         "AGENTS.md": "30c61b6df78c08a676d1a40ec1d4ab35d6d4b4176268b0b27bf3ba25cd8e41a0",
         "FJELL_AGENT.json": "5208cd9dd1ab990b71357458f653646a412d388bf34a85994ebed77777983b7d",
@@ -1863,6 +2834,18 @@
       "origin": "https://github.com/fjellgrunn/rust-sync",
       "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
       "contract": "guides/rust-sync/FJELL_AGENT.json",
+      "surface": [
+        "start",
+        "checkout",
+        "edit",
+        "reconcile"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-sync/tar.gz/6dcf1b6ea38cdb0672c7f703284dd0d610f9b93f",
+        "check": "https://github.com/fjellgrunn/rust-sync/actions/runs/51827992366",
+        "revision": "6dcf1b6ea38cdb0672c7f703284dd0d610f9b93f",
+        "sha256": "66668ad2c6844f253d0b87a7c58a394b5bfc3a1e0ba9dab55dfe9d2e259a4fab"
+      },
       "hashes": {
         "AGENTS.md": "d8f078f8470c5f01d3552169f4ff75ccc1208d57ea712362d408f543ece82506",
         "FJELL_AGENT.json": "6548dcb5f7b63352e68b08542506e13579247008fa20f52bd4d1727019874b7c",
@@ -1885,6 +2868,19 @@
       "origin": "https://github.com/fjellgrunn/rust-time",
       "when": "A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.",
       "contract": "guides/rust-time/FJELL_AGENT.json",
+      "surface": [
+        "history",
+        "append",
+        "as_of",
+        "snapshot_at",
+        "timeline"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-time/tar.gz/6c3863eedaa7157628a447d5d04ee6389d455209",
+        "check": "https://github.com/fjellgrunn/rust-time/actions/runs/51828002356",
+        "revision": "6c3863eedaa7157628a447d5d04ee6389d455209",
+        "sha256": "cf2e224d1ed6a993cc88fdb578007a8dfe8fa118c00ff706d30d59ea87cbbac8"
+      },
       "hashes": {
         "AGENTS.md": "0c2e362503f586f6b6ddce09024f694d526145a54e86d014035eb5706be9e149",
         "FJELL_AGENT.json": "7055644ddfc5b8587d0b39558a1a6985a3eb7c0653c459f976b209bf89824eea",
@@ -1907,6 +2903,20 @@
       "origin": "https://github.com/fjellgrunn/rust-types",
       "when": "A local number can identify several records. Make the full address part of the type before a record crosses an interface.",
       "contract": "guides/rust-types/FJELL_AGENT.json",
+      "surface": [
+        "Key",
+        "Id",
+        "Location",
+        "Item",
+        "loads",
+        "dumps"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-types/tar.gz/7aee690ad9d25440a16f4d352d0cc06df334fd58",
+        "check": "https://github.com/fjellgrunn/rust-types/actions/runs/51826291388",
+        "revision": "7aee690ad9d25440a16f4d352d0cc06df334fd58",
+        "sha256": "7371364c5ffae42c3873c4305beb43d7219bab3cd37b7e5ae98a1b9d81fa579f"
+      },
       "hashes": {
         "AGENTS.md": "007721eb33c6571cbc49366540efc84d3c758c2bd2c75869676ace4dd7fb9356",
         "FJELL_AGENT.json": "3b04736d334cd5d8376b2a2cac1956ff39bcaad55dcefa31b22860b6b0808786",
@@ -1929,6 +2939,18 @@
       "origin": "https://github.com/fjellgrunn/rust-validation",
       "when": "A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.",
       "contract": "guides/rust-validation/FJELL_AGENT.json",
+      "surface": [
+        "validate_coordinate",
+        "validate_result",
+        "validate_snapshot",
+        "same_identity"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/rust-validation/tar.gz/3ef0e7ec0cb799cb62033b1776356e529685d4ae",
+        "check": "https://github.com/fjellgrunn/rust-validation/actions/runs/51828010100",
+        "revision": "3ef0e7ec0cb799cb62033b1776356e529685d4ae",
+        "sha256": "f88d708f8d9b4f91bc7861ecdcb803ac952969021ab0765c992c57a602d803ed"
+      },
       "hashes": {
         "AGENTS.md": "a0d9f0d23157a68ce4fd251a735c017496179b1c9d06a73b2585b92e2c035f5d",
         "FJELL_AGENT.json": "c3fa1c53e2b1016a0ccf996058591883cbe133041dd05bdde267ea7d6056044c",
@@ -1951,6 +2973,16 @@
       "origin": "https://github.com/fjellgrunn/sample-app",
       "when": "A legacy application can explain an old pattern without being a current installation recipe. Check its dependency versions before lifting code.",
       "contract": "guides/sample-app/FJELL_AGENT.json",
+      "surface": [
+        "src",
+        "tests"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/sample-app/tar.gz/cdaa516d67177bcf3f4736a473c0ca6668031c76",
+        "check": "https://github.com/fjellgrunn/sample-app/actions/runs/51827239026",
+        "revision": "cdaa516d67177bcf3f4736a473c0ca6668031c76",
+        "sha256": "9b9d6726bf3a91f1e2fea0f0e3d0799e2ee14cf5f1c967b75b69d7d232175f9a"
+      },
       "hashes": {
         "AGENTS.md": "4954a00f5e72f82a7e11bd6a580e57fe35cf86fef91fc9aa97ccf8275fa5d01c",
         "FJELL_AGENT.json": "d3da5bc6885b5c429c9c26c59b361fce83deee972901aa0225b1705d79f9ba20",
@@ -1973,6 +3005,20 @@
       "origin": "https://github.com/fjellgrunn/schema",
       "when": "Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.",
       "contract": "guides/schema/FJELL_AGENT.json",
+      "surface": [
+        "domain",
+        "key",
+        "item",
+        "snapshot",
+        "project",
+        "patch"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/schema/tar.gz/1977b62f5bb5bb5a4b82c34514a30c95ddc151b8",
+        "check": "https://github.com/fjellgrunn/schema/actions/runs/51828018592",
+        "revision": "1977b62f5bb5bb5a4b82c34514a30c95ddc151b8",
+        "sha256": "3d6ea48e33ece7c6fa29c4dfcf49bc8d0364e8539b86ec3d07f36d352cfb4c2f"
+      },
       "hashes": {
         "AGENTS.md": "2b19f3af846b41e280f9016153f57b74860f1d910c9bd2bf3c13c2dbde054424",
         "FJELL_AGENT.json": "5d2aa45b72f94cf2b3e86835e2db49195aebde8a757501c4ffc558c71f6a6f04",
@@ -1995,6 +3041,16 @@
       "origin": "https://github.com/fjellgrunn/specification",
       "when": "Use a written, executable profile to settle disagreements about a key, an Item or a named view across language implementations.",
       "contract": "guides/specification/FJELL_AGENT.json",
+      "surface": [
+        "domain.schema.json",
+        "check.py"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/specification/tar.gz/ec5eb540ce83d12a0bff1e47f92f4e90f0d4099d",
+        "check": "https://github.com/fjellgrunn/specification/actions/runs/51828027697",
+        "revision": "ec5eb540ce83d12a0bff1e47f92f4e90f0d4099d",
+        "sha256": "b8b8b628f551a36057dc2e53b629d4af42a539fe5d2d4070724c388224562953"
+      },
       "hashes": {
         "AGENTS.md": "9ae274a4651177c3e9a33eca970da9de345234d72077f51c3822f06c840eadbc",
         "FJELL_AGENT.json": "29d807da48994fd6379e5a665994e0019f25b25e575e9e81e9d5158d6c3b4517",
@@ -2017,6 +3073,17 @@
       "origin": "https://github.com/fjellgrunn/store-codec",
       "when": "A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.",
       "contract": "guides/store-codec/FJELL_AGENT.json",
+      "surface": [
+        "StoreCodec",
+        "Packet",
+        "label"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/store-codec/tar.gz/858551a7573f922bf3655949b09a5143a7c49ddc",
+        "check": "https://github.com/fjellgrunn/store-codec/actions/runs/51826299577",
+        "revision": "858551a7573f922bf3655949b09a5143a7c49ddc",
+        "sha256": "f1e0970b8175fec34769c66a89a511a99f60cc19d31a516f4a52efee7f0b481f"
+      },
       "hashes": {
         "AGENTS.md": "526bf56fcb154f9c13d1e7d2e46b8fc4e4c2e65d7713a0836c8403742fe29648",
         "FJELL_AGENT.json": "74090635a6714d38ae408b01e8d55bf6aac910c334f592f3ff6b8235986e233b",
@@ -2039,6 +3106,16 @@
       "origin": "https://github.com/fjellgrunn/studio",
       "when": "An interactive comparison can expose where a change in representation alters an answer. Use it to choose a regression test.",
       "contract": "guides/studio/FJELL_AGENT.json",
+      "surface": [
+        "src/engine.ts",
+        "src/catalog.ts"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/studio/tar.gz/7daad8ae55f52d5da1140765285222e0ee71a8dd",
+        "check": "https://github.com/fjellgrunn/studio/actions/runs/51828034444",
+        "revision": "7daad8ae55f52d5da1140765285222e0ee71a8dd",
+        "sha256": "31fc4e2769f545fdd13c5220399f367455fb933bd5babd1e19288b06bce72757"
+      },
       "hashes": {
         "AGENTS.md": "34a4c63a6a33883bc60e14113d0d444879d7afa2dd8f89f99013c249353ca8d9",
         "FJELL_AGENT.json": "ae56c0d733057062b532106488d9605f13dfca7589abf2e48ae248532d2bdb35",
@@ -2061,6 +3138,18 @@
       "origin": "https://github.com/fjellgrunn/sync",
       "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
       "contract": "guides/sync/FJELL_AGENT.json",
+      "surface": [
+        "start",
+        "checkout",
+        "edit",
+        "reconcile"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/sync/tar.gz/af44a36ecc4ac41a944a8dc1c7e91b01b2cae175",
+        "check": "https://github.com/fjellgrunn/sync/actions/runs/51828042203",
+        "revision": "af44a36ecc4ac41a944a8dc1c7e91b01b2cae175",
+        "sha256": "eb49441d9cbe5d16032e9d76e5ab50f6e44cab9c877d67ba64363a964d451ea4"
+      },
       "hashes": {
         "AGENTS.md": "b412540044d5a192c0299cfa1be63db8950f82a032eb2875020df3b087ef9ba3",
         "FJELL_AGENT.json": "153c800b4a86b3871fa58633a8095a7c137d2b7fefe27fb3a70b855b33bed276",
@@ -2083,6 +3172,19 @@
       "origin": "https://github.com/fjellgrunn/time",
       "when": "A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.",
       "contract": "guides/time/FJELL_AGENT.json",
+      "surface": [
+        "history",
+        "append",
+        "asOf",
+        "snapshotAt",
+        "timeline"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/time/tar.gz/dcdedc81619ec9c20c23989a6aec66ff2f2d19dd",
+        "check": "https://github.com/fjellgrunn/time/actions/runs/51828050401",
+        "revision": "dcdedc81619ec9c20c23989a6aec66ff2f2d19dd",
+        "sha256": "e99f5f11236482909b9fc780f4f4d7e3b4aba52f82e7e7fefa4a36648e9216cf"
+      },
       "hashes": {
         "AGENTS.md": "c592f8ba39a9c26a6ac13bbdf01a6fbe9164611ca2c0c745a1f0e5ce8b92e65e",
         "FJELL_AGENT.json": "a7522f17df04470d25ef388b389f69c108f45237837cec6dcfb800ff84e84871",
@@ -2105,6 +3207,13 @@
       "origin": "https://github.com/fjellgrunn/types",
       "when": "A local number can identify several records. Make the full address part of the type before a record crosses an interface.",
       "contract": "guides/types/FJELL_AGENT.json",
+      "surface": [
+        "PriKey",
+        "ComKey",
+        "Item",
+        "isPriKey",
+        "isComKey"
+      ],
       "hashes": {
         "AGENTS.md": "f410d1bdd1ec8caa04e973279ec26179db80d974cb61e4b30823e4fda30dc98c",
         "FJELL_AGENT.json": "1270749fa9bb20e26c3fba45a99c07eda5a96d8ddb51cb8a4059bf666314295d",
@@ -2143,6 +3252,9 @@
       "origin": "https://github.com/fjellgrunn/validation",
       "when": "A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.",
       "contract": "guides/validation/FJELL_AGENT.json",
+      "surface": [
+        "validateComKey"
+      ],
       "hashes": {
         "AGENTS.md": "c1db082a1dd71d2d2d2957e998318507a21576efa70ac6546a3f1abc110d325d",
         "FJELL_AGENT.json": "4f51248f925431ff6d07846877a580589e0e922cdb4201ac6964b28e6c2afabe",
@@ -2181,6 +3293,16 @@
       "origin": "https://github.com/fjellgrunn/vue",
       "when": "A reactive selection can change while the previous request is still in flight. Bind the visible projection to its exact loading context.",
       "contract": "guides/vue/FJELL_AGENT.json",
+      "surface": [
+        "useFjellView",
+        "useFjellPage"
+      ],
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/vue/tar.gz/1e6bd34a78a97c50102271c04b09e520c04cb852",
+        "check": "https://github.com/fjellgrunn/vue/actions/runs/51828060193",
+        "revision": "1e6bd34a78a97c50102271c04b09e520c04cb852",
+        "sha256": "82acc7e7affa97a519d9f1667daedf9e35fa14659981dc36325749d175ec3b7b"
+      },
       "hashes": {
         "AGENTS.md": "56bcf477cfbd32336e323fd61d128d251d01acb6b9213cc56796ca530aa6d447",
         "FJELL_AGENT.json": "3976a508b3d676e6b6863e59925422acc4253710ffb1a5786909b43c7ffb55a1",

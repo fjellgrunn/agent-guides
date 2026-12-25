@@ -1,4 +1,4 @@
-# Relational storage in TypeScript · @fjell/lib-sequelize 5.2.0
+# Relational storage in TypeScript · @fjell/lib-sequelize 5.2.1
 
 Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.
 

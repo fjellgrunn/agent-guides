@@ -1,10 +1,10 @@
-# Verify @fjell/lib-firestore 5.0.0
+# Verify @fjell/lib-firestore 5.0.1
 
 ## Reproduce from source
 
 [Baseline 5.0.0 at 77f279f8e574](https://github.com/fjellgrunn/lib-firestore/tree/77f279f8e574a36af02852fab3192cb6e4354905) · [Evidence file](https://github.com/fjellgrunn/lib-firestore/blob/77f279f8e574a36af02852fab3192cb6e4354905/tests/ops/create.test.ts)
 
-Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
+Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. The linked baseline predates this documentation package. Repeat the check on the installed version before claiming it passed there. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
 
 Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output. Keep cloud credentials out of the test. Use a disposable emulator and test namespace for any actual write.
 

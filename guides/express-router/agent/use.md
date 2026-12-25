@@ -1,4 +1,4 @@
-# HTTP endpoint in TypeScript · @fjell/express-router 5.0.1
+# HTTP endpoint in TypeScript · @fjell/express-router 5.0.2
 
 A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
 

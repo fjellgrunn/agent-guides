@@ -1,4 +1,4 @@
-# React providers in TypeScript · @fjell/providers 5.1.0
+# React providers in TypeScript · @fjell/providers 5.1.1
 
 A React subtree needs an owner for in-flight and cached state. A view can become stale while a request is still running.
 

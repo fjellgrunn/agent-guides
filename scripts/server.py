@@ -37,7 +37,7 @@ class Service:
         self.tools = [
             tool(
                 "find_fjell",
-                "Find Fjell components in the bundled index. Search words match the package, title, role or use case. Page through up to eight results per request.",
+                "Find Fjell components in the bundled index. Search words match the package, title, role, public API name or use case. Page through up to eight results per request.",
                 {
                     "language": {"type": "string", "enum": languages},
                     "query": {"type": "string", "maxLength": 120},

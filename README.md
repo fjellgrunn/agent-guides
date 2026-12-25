@@ -1,10 +1,20 @@
+[![Fjell agent guides. A radio on a desk above the fjord.](docs/cover.jpg)](https://getfjell.com/agents.html#component-guides)
+
 # Fjell guides for coding agents
 
 **Ask about an operation. Find the component in the language you use. Check one failure before accepting the change.**
 
 This repository is a local reference for 96 Fjell libraries, applications and projects. Each component has a decision guide, a machine-readable contract, a source map, a playbook and a verification procedure. The reader needs Python 3.11 or later and its standard library. It works offline after checkout.
 
-[Component index](llms.txt) · [Structured catalog](index.json) · [File format](docs/format.md) · [Client setup](docs/clients.md) · [Books](https://github.com/fjellgrunn/books) · [Archive notes](ARCHIVE.md)
+[Reader guide](AGENTS.md) · [Component index](llms.txt) · [Structured catalog](index.json) · [File format](docs/format.md) · [Client setup](docs/clients.md) · [Books](https://github.com/fjellgrunn/books) · [Archive notes](ARCHIVE.md)
+
+## Try one review without sharing your project
+
+Give Claude Code or ChatGPT **one** small file. Each contains a request and code from the third edition books. Compare the prediction with [the answers and runnable checks](examples/reviews/README.md).
+
+- [Node.js](examples/reviews/node.md) · Will a retried create change either account?
+- [Python](examples/reviews/python.md) · Which edits will reach storage?
+- [Rust](examples/reviews/rust.md) · What survives a conflict inside SQLite?
 
 ## Start with a question
 
@@ -14,6 +24,7 @@ A registration numbered zero exists under two teams. A coding assistant proposes
 git clone https://github.com/fjellgrunn/agent-guides
 cd agent-guides
 python3 guide.py list --query cache --language typescript
+python3 guide.py list --query PostgresStore --language rust
 python3 guide.py read cache --section api
 python3 guide.py prompt cache
 python3 guide.py packet cache > cache-brief.md
@@ -39,6 +50,38 @@ python3 guide.py check types /path/to/node_modules/@fjell/types
 ```
 
 The first command selects earlier guidance. The second compares the six guide files with this catalog's default entry and checks manifest identity when available. Pass `--version` to require a particular documented version. An older package can lack the files. Use the matching guide here as a separate reference and check the actual public exports.
+
+### Give a chat only the relevant context
+
+Choose one to four IDs from discovery. These examples use the [third edition book examples](https://github.com/fjellgrunn/books/tree/v0.3.0/examples) in a sibling `books` folder. Pick the stack you want to try.
+
+```sh
+python3 guide.py brief npm ../books/examples/node/package-lock.json types lib-fs
+python3 guide.py brief pip ../books/examples/python/requirements.txt python-schema python-store-codec
+python3 guide.py brief cargo ../books/examples/rust/Cargo.lock rust-types rust-lib-sql
+```
+
+The result is a short, read-only review request with each matched guide's public names, boundaries and tests. Add your intended behavior and paste the result into ChatGPT or Claude Code. Keep the dependency file local. [See how a second copy can change the answer](docs/clients.md#review-two-components-together).
+
+### Check an archive
+
+Inspect a local package without installing or running it.
+
+```sh
+python3 guide.py artifact types /path/to/fjell-types-5.0.1.tgz --npm-integrity
+```
+
+For local builds and Python or Rust packages, [use the appropriate archive check](docs/maintenance.md#check-an-archive-without-installing-it). Report the artifact, version and whether the result includes registry integrity. Keep the consumer's own tests in the review.
+
+The [documentation template 1.0.50](https://github.com/fjellgrunn/docs-template/releases/tag/v1.0.50) is a special case. Its package is available as a GitHub release asset. Check its [SHA-512](https://github.com/fjellgrunn/docs-template/releases/download/v1.0.50/fjell-docs-template-1.0.50.tgz.sha512) before installation. The reader checks this download with `python3 guide.py artifact docs-template /path/to/fjell-docs-template-1.0.50.tgz`. An existing project using npm 1.0.48 can request `python3 guide.py read docs-template --version 1.0.48`. Avoid running the 1.0.48 CLI in a working project that has a handwritten `docs.config.js`. The [fix and regression tests](https://github.com/fjellgrunn/docs-template/pull/51) protect that file.
+
+### Export one skill
+
+```sh
+python3 guide.py export-skill rust-lib-sql ./fjell-rust-lib-sql.zip
+```
+
+This creates one portable folder with a task, supporting references and the exact component contract. [Review and use it in your project](docs/clients.md#take-one-skill-into-a-project). The command leaves client settings alone.
 
 ## Choose your workflow
 

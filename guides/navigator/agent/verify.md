@@ -1,10 +1,10 @@
-# Verify @fjell/navigator 0.3.1
+# Verify @fjell/navigator 0.4.0
 
 ## Reproduce from source
 
 [Baseline 0.3.1 at e656f317a5b2](https://github.com/fjellgrunn/navigator/tree/e656f317a5b2cacbd9a4743195857c8ecbb1d544) · [Evidence file](https://github.com/fjellgrunn/navigator/blob/e656f317a5b2cacbd9a4743195857c8ecbb1d544/tests/choose.test.mjs)
 
-Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
+Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. The linked baseline predates this documentation package. Repeat the check on the installed version before claiming it passed there. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
 
 Inspect a plan before recommending any dependencies. A source project may be unsuitable for a registry-only consumer.
 

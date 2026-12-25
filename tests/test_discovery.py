@@ -27,6 +27,38 @@ class Project(unittest.TestCase):
             "npm", json.dumps({"lockfileVersion": 3, "packages": entries})
         )["results"]
 
+    def test_github_asset_requires_the_documented_release_and_integrity(self):
+        row = self.catalog.rows["types"]
+        url = "https://github.com/fjellgrunn/types/releases/download/v5.0.1/fjell-types-5.0.1.tgz"
+        digest = row.pop("integrity")
+        row["githubAsset"] = {
+            "url": url,
+            "version": row["version"],
+            "integrity": digest,
+            "revision": "a" * 40,
+        }
+        record = {"version": row["version"], "resolved": url, "integrity": digest}
+
+        def match(data):
+            return self.npm({"node_modules/@fjell/types": data})[0]
+
+        self.assertEqual(match(record)["match"], "github-asset")
+        self.assertEqual(
+            match({**record, "resolved": "file:other.tgz"})["match"], "inspect-source"
+        )
+        self.assertEqual(
+            match({**record, "integrity": "wrong"})["match"], "integrity-mismatch"
+        )
+        self.assertIn("GitHub release asset", self.catalog.packet("types"))
+        self.assertNotIn("GitHub release asset", self.catalog.packet("types", "5.0.0"))
+        prior = row["earlier"][0]
+        self.assertEqual(
+            match({"version": prior["version"], "integrity": prior["integrity"]})[
+                "match"
+            ],
+            "version-integrity",
+        )
+
     def test_two_versions_and_an_alias(self):
         row = self.catalog.rows["types"]
         old = row["earlier"][0]
@@ -134,6 +166,56 @@ fjell-core>=0.0.1
                 f'[[package]]\nname="fjell-core"\nversion="{version}"\nsource="{source}"',
             )
             self.assertEqual(bool(result["results"][0]["guide"]), matched)
+
+    def test_source_distributions_with_bundled_guides(self):
+        checked = 0
+        for row in self.catalog.rows.values():
+            if "checkout" not in row:
+                continue
+            ref = row["checkout"]
+            with self.subTest(component=row["id"]):
+                self.assertIn(ref["revision"], self.catalog.packet(row["id"]))
+                self.assertNotEqual(row["reference"], ref["revision"])
+                if row["language"] == "general" or row["channel"] == "example":
+                    continue
+                name = row["name"]
+                pin = ref["revision"]
+                if row["language"] == "python":
+                    result = self.scan("pip", f"{name} @ git+{row['origin']}@{pin}")[
+                        "results"
+                    ]
+                elif row["language"] == "rust":
+                    result = self.scan(
+                        "cargo",
+                        f'[[package]]\nname="{name}"\nversion="{row["version"]}"\n'
+                        f'source="git+{row["origin"]}?rev={pin}#{pin}"',
+                    )["results"]
+                else:
+                    result = self.npm(
+                        {
+                            "node_modules/" + name: {
+                                "version": row["version"],
+                                "resolved": ref["archive"],
+                            }
+                        }
+                    )
+                self.assertEqual(result[0]["match"], "guide-revision")
+                self.assertEqual(result[0]["guide"], row["contract"])
+                checked += 1
+        self.assertGreaterEqual(checked, 63)
+
+    def test_an_invalid_lock_version_is_not_a_source_match(self):
+        record = self.catalog.rows["schema"]
+        for bad in [False, "not-a-version", None, "0.0.99"]:
+            entry = {"version": bad, "resolved": record["checkout"]["archive"]}
+            result = self.npm({"node_modules/@fjell/schema": entry})[0]
+            self.assertEqual(result["match"], "inspect-source")
+            self.assertIsNone(result["guide"])
+
+    def test_api_name_search(self):
+        matches = list(self.catalog.list("rust", "PostgresStore"))
+        self.assertIn("rust-lib-sql", {row["id"] for row in matches})
+        self.assertFalse(list(self.catalog.list("python", "isPriKeyEqualNormalized")))
 
     def test_bad_inputs_fail_without_echoing_the_file(self):
         self.file.write_text("not-json-fixture")

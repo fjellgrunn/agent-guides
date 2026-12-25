@@ -42,7 +42,7 @@ def source_revision(url, repository):
     return None
 
 
-def npm_packages(text):
+def npm_packages(text, documented):
     data = json.loads(text)
     if (
         not isinstance(data, dict)
@@ -58,7 +58,7 @@ def npm_packages(text):
         name = row.get("name", path.rsplit("node_modules/", 1)[-1])
         if not isinstance(name, str):
             raise TypeError("Invalid npm package name")
-        if re.fullmatch("@fjell/" + NAME, name):
+        if name in documented or re.fullmatch("@fjell/" + NAME, name):
             yield name, row.get("version"), row.get("resolved"), row.get("integrity")
 
 
@@ -113,7 +113,10 @@ def discover(catalog, kind, path):
     warnings = []
     if kind == "npm":
         language = "typescript"
-        rows = npm_packages(text)
+        rows = npm_packages(
+            text,
+            {r["name"] for r in catalog.rows.values() if r["language"] == language},
+        )
     elif kind == "cargo":
         language = "rust"
         rows = cargo_packages(text)
@@ -125,7 +128,11 @@ def discover(catalog, kind, path):
     known = {r["name"]: r for r in catalog.rows.values() if r["language"] == language}
     results = []
     for name, version, url, integrity in rows:
-        if not isinstance(version, str) or not VERSION.fullmatch(version):
+        valid_version = isinstance(version, str) and bool(VERSION.fullmatch(version))
+        # A pip VCS requirement can supply a commit alone. An invalid lockfile
+        # version must never be promoted to a verified source match.
+        source_eligible = valid_version or (kind == "pip" and version is None)
+        if not valid_version:
             version = None
         data = {"package": name, "version": version, "match": "unknown", "guide": None}
         results.append(data)
@@ -143,8 +150,18 @@ def discover(catalog, kind, path):
             except ValueError:
                 data["match"] = "undocumented-version"
                 continue
+            asset = chosen.get("githubAsset")
             if integrity is None:
                 data["match"] = "missing-integrity"
+            elif asset:
+                if url != asset["url"]:
+                    data["match"] = "inspect-source"
+                elif integrity != asset["integrity"]:
+                    data["match"] = "integrity-mismatch"
+                else:
+                    data.update(
+                        match="github-asset", guide=folder + "/FJELL_AGENT.json"
+                    )
             elif integrity != chosen.get("integrity"):
                 data["match"] = "integrity-mismatch"
             else:
@@ -155,10 +172,14 @@ def discover(catalog, kind, path):
             pin = source_revision(url, row["origin"])
             if pin:
                 data["revision"] = pin
-                if pin == row["reference"] and (
-                    version is None or version == row["version"]
+                if not source_eligible or (
+                    version is not None and version != row["version"]
                 ):
+                    continue
+                if pin == row["reference"]:
                     data.update(match="reference-revision", guide=row["contract"])
+                elif pin == row.get("checkout", {}).get("revision"):
+                    data.update(match="guide-revision", guide=row["contract"])
     counts = Counter(item["package"] for item in results)
     for item in results:
         item["occurrences"] = counts[item["package"]]
