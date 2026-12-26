@@ -1,4 +1,4 @@
 [
-  {"kt":"registration","pk":0,"loc":[{"kt":"season","lk":"2026"},{"kt":"team","lk":"harbor"}]},
-  {"kt":"registration","pk":0,"loc":[{"kt":"season","lk":"2026"},{"kt":"team","lk":"summit"}]}
+  {"kt":"entry","pk":0,"loc":[{"kt":"statement","lk":"2026"},{"kt":"account","lk":"A"}]},
+  {"kt":"entry","pk":0,"loc":[{"kt":"statement","lk":"2026"},{"kt":"account","lk":"B"}]}
 ]

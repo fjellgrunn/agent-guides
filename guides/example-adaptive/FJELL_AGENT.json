@@ -1,0 +1,65 @@
+{
+  "decision": {
+    "boundary": "Browser results are synthetic replays. Costs are simulated for the planner and measured for the local object fixture.",
+    "skip": "Skip the storage exercise when a replay is sufficient or a local Docker engine is unavailable.",
+    "when": "Choose this Node.js lab to reproduce an exact owner read, a scoped PostgreSQL observation, a dry-run decision or a retained-copy rollback."
+  },
+  "distribution": {
+    "channel": "example",
+    "entry": "AGENTS.md",
+    "name": "fjell-adaptive-examples",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "path": "tests/examples.test.mjs",
+    "referenceVersion": "0.1.0",
+    "repository": "https://github.com/fjellgrunn/example-adaptive",
+    "requirements": "Node.js 22.14+ or 24 with npm 10 or 11. Bash, curl and local Docker Engine 28+ are required only for the two database exercises.",
+    "revision": "241bad388b6db024bc3ecf3c546838d606039401",
+    "sha256": "80e55d7957551fb49e698372ca2b392c0ab62aaac43263de03daeea1fd0bb92e",
+    "sourceCommands": [
+      "npm ci --ignore-scripts",
+      "npm test"
+    ],
+    "url": "https://github.com/fjellgrunn/example-adaptive/blob/241bad388b6db024bc3ecf3c546838d606039401/tests/examples.test.mjs"
+  },
+  "exercise": {
+    "accept": "The short forecast abstains, the repeated forecast recommends a narrow index and all generations remain zero.",
+    "reject": "The wrong order must trigger a parity abort before costs can select a candidate.",
+    "report": "Give the Node.js version, command, scenario, action, evidence source and any missing driver.",
+    "task": "Run the short, repeat and wrong-order query scenarios on the locked consumer."
+  },
+  "format": "fjell.agent/1",
+  "id": "example-adaptive",
+  "integration": {
+    "approach": "Run one pinned example, compare its original answer and its negative case, then inspect the matching standalone page.",
+    "discovery": "Start at README.md and the source checkout containing package-lock.json.",
+    "surface": [
+      "programs/builds.mjs",
+      "programs/observe.mjs",
+      "programs/plan.mjs",
+      "programs/archive.mjs"
+    ]
+  },
+  "language": "typescript",
+  "permissions": {
+    "exampleData": "synthetic",
+    "externalWrites": false,
+    "instructions": "advisory",
+    "productionData": false
+  },
+  "reading": {
+    "api": "agent/api.md",
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md"
+  },
+  "related": [
+    "read-provider",
+    "lib-sequelize",
+    "optimizer",
+    "placement"
+  ],
+  "role": "example-adaptive",
+  "title": "Adaptive examples"
+}

@@ -66,6 +66,10 @@ class Catalog:
                     "No exact guide for that version. Inspect the installed public interface."
                 )
             row = {**row, **matching}
+            row.pop("sourceHashes", None)
+            if "reference" in matching and "checkout" not in matching:
+                row.pop("checkout", None)
+            row.pop("earlier", None)
             row.pop("githubAsset", None)
             root = "earlier/" + key + "/" + version
         return row, root
@@ -163,14 +167,21 @@ class Catalog:
         if checkout := row.get("checkout"):
             sections.extend(
                 [
-                    "## Source with these files",
-                    f"[Reviewed checkout]({row['origin']}/tree/{checkout['revision']}) · [CI]({checkout['check']}). It contains the guide files. Keep the application’s existing source pin unless a version change is part of the task.",
+                    "## Reviewed source and verification",
+                    f"[Reviewed checkout]({row['origin']}/tree/{checkout['revision']}) · [CI]({checkout['check']}). It includes the component’s local instructions. Compare the guide at the matching version. Keep the application’s existing source pin unless a version change is part of the task.",
                 ]
             )
         return "\n\n".join(sections)
 
     def compare_text(self, key, name, got, version=None):
         expected = self.raw(key, name, version)
+        # Separately authored editions have independently verified source files.
+        # The released files and the generated local reference are both pinned.
+        row, _ = self.select(key, version)
+        if source := row.get("sourceHashes"):
+            if got != expected and hashlib.sha256(got).hexdigest() != source[name]:
+                raise ValueError(f"Different guide: {name}. Check the revision and version.")
+            return
         # Project notes may follow the exact packaged opening.
         note = b"\n---\n\n## Working in the source repository\n"
         extra = name == FILES["start"] and got.startswith(expected + note)
@@ -179,15 +190,31 @@ class Catalog:
                 f"Different guide: {name}. Check the revision and version."
             )
 
+    def compare_set(self, key, contents, version=None):
+        """Require one complete source edition, even when some files coincide."""
+        if set(contents) != set(FILES.values()):
+            raise ValueError("Expected six guide files")
+        row, _ = self.select(key, version)
+        for name, data in contents.items():
+            self.compare_text(key, name, data, version)
+        if source := row.get("sourceHashes"):
+            digests = {
+                name: hashlib.sha256(data).hexdigest()
+                for name, data in contents.items()
+            }
+            if digests != source and digests != row["hashes"]:
+                raise ValueError("Guide files are from different editions")
+
     def compare(self, key, root, version=None):
         """Compare only the guide set. Host applications still need to verify their lockfile."""
         row, _ = self.select(key, version)
         base = (
             Path() if (root / FILES["contract"]).exists() else Path(row["entry"]).parent
         )
-        for name in FILES.values():
-            got = read_file(root, (base / name).as_posix())
-            self.compare_text(key, name, got, version)
+        contents = {
+            name: read_file(root, (base / name).as_posix()) for name in FILES.values()
+        }
+        self.compare_set(key, contents, version)
         metadata = []
         if row["version"] is not None:
             which = {

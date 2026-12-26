@@ -31,7 +31,7 @@ The comparison checks individual values. It cannot judge the explanation, run th
 
 ## Reproduce each observation
 
-To reproduce the answers, start with a clean [third edition checkout](https://github.com/fjellgrunn/books/tree/v0.3.0). Read the relevant source and setup requirements before running it. Each set of commands below begins in that checkout. Only the initial dependency installation requires network access once the tools are available.
+To reproduce the answers, start with a clean [fourth edition checkout](https://github.com/fjellgrunn/books/tree/v0.4.0). Read the relevant source and setup requirements before running it. Each set of commands below begins in that checkout. Only the initial dependency installation requires network access once the tools are available.
 
 ## Node.js
 
@@ -43,7 +43,7 @@ npm ci
 npm run storage --silent
 ```
 
-The new amount differs from the original. An identical retry would repeat the original payload. Measure that separately. The nested cause has code `EEXIST`. A still contains 1250 cents and B still contains 900. A permission error would also reject, so a bare assertion about rejection is too weak. The [test](https://github.com/fjellgrunn/books/blob/v0.3.0/examples/node/storage.ts#L52-L64) reads both values through the same store. To test restart behavior, start another process with the same directory before cleanup, construct the library again and verify the two amounts there.
+The new amount differs from the original. An identical retry would repeat the original payload. Measure that separately. The nested cause has code `EEXIST`. A still contains 1250 cents and B still contains 900. A permission error would also reject, so a bare assertion about rejection is too weak. The [test](https://github.com/fjellgrunn/books/blob/v0.4.0/examples/node/storage.ts#L52-L64) reads both values through the same store. To test restart behavior, start another process with the same directory before cleanup, construct the library again and verify the two amounts there.
 
 ## Python
 
@@ -56,7 +56,7 @@ python3 -m venv .venv
 .venv/bin/python policy.py
 ```
 
-For the exercise, instantiate `Observed()` and `Library(store, may_replace)` afresh for each trial. The program also checks several refusals in sequence on a single store. The first two attempts leave the list empty and preserve 1250 and 900. The approved change records only A’s key, and the reads return 0 and 900. Checking the call list catches a store that received a write and restored the old value. The policy uses `type(cents) is not int`. A Boolean reaching that comparison fails despite Python's `bool` being a subclass of `int`. The [program](https://github.com/fjellgrunn/books/blob/v0.3.0/examples/python/policy.py#L62-L83) also verifies other invalid changes. The Boolean case is an extra reasoning check you can add to a consumer.
+For the exercise, instantiate `Observed()` and `Library(store, may_replace)` afresh for each trial. The program also checks several refusals in sequence on a single store. The first two attempts leave the list empty and preserve 1250 and 900. The approved change records only A’s key, and the reads return 0 and 900. Checking the call list catches a store that received a write and restored the old value. The policy uses `type(cents) is not int`. A Boolean reaching that comparison fails despite Python's `bool` being a subclass of `int`. The [program](https://github.com/fjellgrunn/books/blob/v0.4.0/examples/python/policy.py#L62-L83) also verifies other invalid changes. The Boolean case is an extra reasoning check you can add to a consumer.
 
 ## Rust
 
@@ -67,7 +67,7 @@ cd examples/rust
 cargo run --locked --bin transfer
 ```
 
-The function returns `Err(Error::Conflict)`. The JSON field `error` holds just `"Conflict"`. The destination still contains the first value, 1250, inside the transaction. The caller explicitly rolls it back. The key is absent when read afterwards. The [assertions](https://github.com/fjellgrunn/books/blob/v0.3.0/examples/rust/src/bin/transfer.rs#L48-L58) show which layer owns rollback. PostgreSQL needs its own driver, transaction and separate connection test.
+The function returns `Err(Error::Conflict)`. The JSON field `error` holds just `"Conflict"`. The destination still contains the first value, 1250, inside the transaction. The caller explicitly rolls it back. The key is absent when read afterwards. The [assertions](https://github.com/fjellgrunn/books/blob/v0.4.0/examples/rust/src/bin/transfer.rs#L48-L58) show which layer owns rollback. PostgreSQL needs its own driver, transaction and separate connection test.
 
 ## Try your own application
 

@@ -18,7 +18,7 @@ After the object, explain each assumption, give an assertion for each claim and 
 
 The store is new and isolated. A record has its key, event timestamps, cents and a fixed memo. The calls use a real filesystem adapter in a temporary directory.
 
-[`lookup.ts`, lines 12–21](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/lookup.ts#L12-L21)
+[`lookup.ts`, lines 12–21](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/lookup.ts#L12-L21)
 
 ```typescript
 export function entry(
@@ -33,7 +33,7 @@ export function entry(
 }
 ```
 
-[`storage.ts`, lines 35–40](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/storage.ts#L35-L40)
+[`storage.ts`, lines 35–40](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/storage.ts#L35-L40)
 
 ```typescript
   const library = createContainedFilesystemLibrary<
@@ -44,7 +44,7 @@ export function entry(
   const store = library.operations;
 ```
 
-[`storage.ts`, lines 44–47](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/storage.ts#L44-L47)
+[`storage.ts`, lines 44–47](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/storage.ts#L44-L47)
 
 ```typescript
   const a: EntryKey = entry("A", 0);
@@ -55,7 +55,7 @@ export function entry(
 
 ## Pinned public interfaces
 
-These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/package-lock.json). The excerpts above omit the answer checks and some setup.
+These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/package-lock.json). The excerpts above omit the answer checks and some setup.
 
 **[@fjell/types 5.0.0](https://www.npmjs.com/package/@fjell/types/v/5.0.0)** · `PriKey`, `ComKey`, `Item`, `isPriKey`, `isComKey`
 
@@ -67,4 +67,4 @@ Guide ID `lib-fs`. [Reference check](https://github.com/fjellgrunn/lib-fs/blob/0
 
 After the prediction, compare it with [the worked explanation](https://getfjell.com/library/html/node.html#task-7).
 
-Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/LICENSE).
+Example code excerpted from [Fjell Field Library v0.4.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/LICENSE).

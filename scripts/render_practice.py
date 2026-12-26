@@ -74,7 +74,7 @@ def render_case(name, record):
           <details class="answer"><summary>See observations and run commands</summary>
             <ul class="fields">{"".join(answer)}</ul>
             <p>{escape(record["lesson"])}</p>
-            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.3.0">books v0.3.0 checkout</a> with {escape(record["needs"])}</p>
+            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.4.0">books v0.4.0 checkout</a> with {escape(record["needs"])}</p>
             <pre tabindex="0" aria-label="Commands for {escape(record["label"])}"><code>{escape(commands)}</code></pre>
             <p>Review the commands first. Installation may need a network connection.</p>
             <div class="links"><a href="{escape(url)}">Read the assertions</a>

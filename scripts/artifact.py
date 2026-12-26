@@ -154,8 +154,9 @@ def inspect(catalog, key, path, files, version=None, require_registry=False):
         IndexError,
     ) as err:
         raise ValueError("Cannot read package or manifest") from err
-    for item in files:
-        catalog.compare_text(key, item, docs[(base / item).as_posix()], version)
+    catalog.compare_set(
+        key, {item: docs[(base / item).as_posix()] for item in files}, version
+    )
     return {
         "component": key,
         "version": release,

@@ -72,7 +72,11 @@ class Guides(unittest.TestCase):
                     self.assertEqual(
                         original["distribution"]["version"], old["version"]
                     )
-                    self.assertEqual(original["evidence"], data["evidence"])
+                    if "reference" in old:
+                        self.assertEqual(original["evidence"]["revision"], old["reference"])
+                        self.assertEqual(original["integration"]["surface"], old["surface"])
+                    else:
+                        self.assertEqual(original["evidence"], data["evidence"])
                     for k in SECTIONS:
                         self.assertTrue(self.catalog.read(name, k, old["version"]))
 
@@ -91,7 +95,7 @@ class Guides(unittest.TestCase):
                     )
 
     def test_exact_selection(self):
-        self.assertEqual(len(list(self.catalog.list())), 96)
+        self.assertEqual(len(list(self.catalog.list())), 102)
         for lang in LANGUAGES:
             self.assertTrue(list(self.catalog.list(lang)))
         self.assertIn(

@@ -7,7 +7,7 @@
   "distribution": {
     "name": "fjellgrunn/agent-guides",
     "channel": "source",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -34,14 +34,14 @@
   },
   "evidence": {
     "repository": "https://github.com/fjellgrunn/agent-guides",
-    "revision": "b902186b3be741827c570ed31419692151ee1577",
-    "referenceVersion": null,
-    "path": "tests/test_guides.py",
-    "sha256": "54edc9e7b238de4eae0411a1e1c62c6a930a7ee3f5f24d095db2fd78b6f4e650",
-    "url": "https://github.com/fjellgrunn/agent-guides/blob/b902186b3be741827c570ed31419692151ee1577/tests/test_guides.py",
+    "revision": "8e268fe07358f48db2ae207b55101a68631a7498",
+    "referenceVersion": "0.2.0",
+    "path": "tests/test_skill.py",
+    "sha256": "0f6464b42a1b67e62935a091ee8297eb99a22633d4a9d768187cb681f38e77ea",
+    "url": "https://github.com/fjellgrunn/agent-guides/blob/8e268fe07358f48db2ae207b55101a68631a7498/tests/test_skill.py",
     "requirements": "Python 3.11 or later. The CLI and reader tests use the standard library.",
     "sourceCommands": [
-      "python3 -m unittest tests.test_guides",
+      "python3 -m unittest tests.test_skill",
       "python3 guide.py read types --version 5.0.0 --section api"
     ]
   },

@@ -72,4 +72,4 @@ class PacketTests(unittest.TestCase):
         self.assertIs(type(left["pk"]), int)
         self.assertEqual(left["loc"][0], right["loc"][0])
         self.assertNotEqual(left["loc"][1], right["loc"][1])
-        self.assertEqual(["season", "team"], [p["kt"] for p in left["loc"]])
+        self.assertEqual(["statement", "account"], [p["kt"] for p in left["loc"]])

@@ -172,14 +172,18 @@ def discover(catalog, kind, path):
             pin = source_revision(url, row["origin"])
             if pin:
                 data["revision"] = pin
-                if not source_eligible or (
-                    version is not None and version != row["version"]
-                ):
+                if not source_eligible:
                     continue
-                if pin == row["reference"]:
-                    data.update(match="reference-revision", guide=row["contract"])
-                elif pin == row.get("checkout", {}).get("revision"):
-                    data.update(match="guide-revision", guide=row["contract"])
+                for variant in [row, *row.get("earlier", ())]:
+                    selected, _ = catalog.select(row["id"], variant["version"])
+                    if version is not None and version != selected["version"]:
+                        continue
+                    if pin == selected["reference"]:
+                        data.update(match="reference-revision", guide=selected["contract"])
+                        break
+                    if pin == selected.get("checkout", {}).get("revision"):
+                        data.update(match="guide-revision", guide=selected["contract"])
+                        break
     counts = Counter(item["package"] for item in results)
     for item in results:
         item["occurrences"] = counts[item["package"]]

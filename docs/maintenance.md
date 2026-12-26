@@ -14,6 +14,12 @@ For a source distribution, compare the implementation with the pinned API refere
 
 When a packable release is available only as a GitHub asset, independently download the asset and compare it to the reviewed build. Verify the release commit and retained package files. Record that exact version and digest in [github-assets.json](../editorial/github-assets.json) and select its guide in `targets.json`. Never put an unpublished archive in `integrity.json`. If the registry publishes the release, check its bytes again before changing the availability record.
 
+## Add a separately maintained source release
+
+Record the reviewed contract, public declarations, test evidence and revision in [releases.json](../editorial/releases.json). For each of the six source files, compute the SHA-256 directly from the distributed bytes. Retain the verified source archive or npm integrity separately. The catalog renders portable Markdown with its own digests. The reader [checks the six files as one edition](format.md#comparing-source-and-catalog-copies).
+
+When superseding a version, retain the complete earlier guide, its evidence and its source or registry metadata. Test both versions with exact pins and a mismatched version. Use the catalog reader to check that previous six-file digests still match the published release.
+
 ## Change a review exercise
 
 The [exercises](../examples/reviews/README.md) pair an incomplete excerpt with a prediction a reader can check. Give the selected Markdown file to the agent first. Keep observations separate. Each answer must follow from a run with the specified dependency versions. Use a new directory for the Node.js store, a fresh Python store for each case and explicit reads before and after the Rust rollback. Record how an independent reader can repeat any check that goes beyond the printed program.
@@ -69,3 +75,9 @@ The command compares the name and version in the package with the selected catal
 - Rust previews use Git revisions. The logging, schema and types projects also support local `.crate` inspection. Projects depending on unpublished Git packages can only supply a packaging list until their dependencies have registry versions. Keep the original pins, inspect `cargo package --list --locked` and run `python3 guide.py check rust-core /path/to/rust-core` with the appropriate project. Compile the real consumer with its chosen features. Do not change dependencies to make a packaging check pass.
 
 The reader is intended for ordinary Fjell packages. Limits include 32 MiB of input, 64 MiB of decompressed tar data, 8,192 entries and 256 KiB per checked file. When a package exceeds these limits, inspect the build outputs separately. An unreadable file is never a successful verification.
+
+## Import an independently versioned guide
+
+Use `editorial/releases.json` when a repository ships a new contract and API at a different revision. Record the exact contract, source revision, declaration paths and lines, reference test and the six source file hashes. Verify each source path at the cited commit. For a GitHub checkout, verify its archive and successful workflow. For an npm package, check the tag, registry integrity and tarball against the installed files.
+
+The builder retains previous documents under `earlier/<component>/<version>` with their own evidence. Compare every retained file against the previous release. Check source revision discovery for both versions and reject a mismatched revision. `hashes` identifies the portable reference. `sourceHashes` identifies the separately published local files.

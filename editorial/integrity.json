@@ -44,7 +44,8 @@
   },
   "lib-sequelize": {
     "5.2.0": "sha512-TUkTlms35x9a55fwPSgG7Y5tIMmXYQOxo4WX+O+0af2IIa6h7ftLjECIo2Goi9q/NRMGl+nfdY4b/L3OqpEBqA==",
-    "5.2.1": "sha512-6oo2WJ9bc3P50whKNPGtmTaFjATNqDvRd5ud/8+VSF8ZUev502hU+2f38TolRMRtSP9ypbQY/eTGuvRQ8H0fOA=="
+    "5.2.1": "sha512-6oo2WJ9bc3P50whKNPGtmTaFjATNqDvRd5ud/8+VSF8ZUev502hU+2f38TolRMRtSP9ypbQY/eTGuvRQ8H0fOA==",
+    "5.3.0": "sha512-bIhfu4l8a+mn8P2WDT05IiGDBkT33J5jHV+m4ISEvvr6KxvP4qIWGCKkqmVBWd6rDEsygvIcY7gKd2g19Z83WA=="
   },
   "logging": {
     "5.0.1": "sha512-uEl6+IZjYEcjb/KlsNNUpOgcxtC3CQlzb4b66rmW3vChyOsNpe4WqB8zuwM40Akotf7YHTSnQz+PuE8wfhJjXA==",

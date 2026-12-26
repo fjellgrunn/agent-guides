@@ -1,0 +1,69 @@
+{
+  "decision": {
+    "boundary": "The host owns authentication, visibility and write authority. Browser replays use synthetic input.",
+    "skip": "A single authoritative lookup is enough or the partitions overlap.",
+    "when": "A stable count can hide a changed identity or an unsupported suggestion."
+  },
+  "distribution": {
+    "channel": "example",
+    "entry": "AGENTS.md",
+    "name": "example-peer-apps",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "path": "tests/apps.test.mjs",
+    "referenceVersion": null,
+    "repository": "https://github.com/fjellgrunn/example-peer-apps",
+    "requirements": "Git and Node.js 24.2 or later with npm. Use only synthetic inputs.",
+    "revision": "ca3af49a81ccb738eeef3d46dae2d4213a39aedb",
+    "sha256": "62f9b3fa9450106edabb9354ceb8b2fc4595f97fa3eb0cb398e56659b30c72a6",
+    "sourceCommands": [
+      "npm ci --ignore-scripts",
+      "npm test",
+      "npm run board -- detail rerun replay zero",
+      "npm run watch"
+    ],
+    "url": "https://github.com/fjellgrunn/example-peer-apps/blob/ca3af49a81ccb738eeef3d46dae2d4213a39aedb/tests/apps.test.mjs"
+  },
+  "exercise": {
+    "accept": "Only Linux 0 and Mac 2 are supported at the end. The count stays at two during the rerun.",
+    "reject": "Do not restore Linux 1 from the old report or attach its suggestion to Linux 0.",
+    "report": "Record versions, the command, count and supported IDs. Exclude excerpts, receipts and cursors.",
+    "task": "Read Build 84 and deliver a new Linux summary, an old replay and fresh detail."
+  },
+  "format": "fjell.agent/1",
+  "id": "example-peer-apps",
+  "integration": {
+    "approach": "Select an exact or minimum revision question and test a late replay before adapting the sample.",
+    "discovery": "Use the QuickStart beside the sample and check the pinned source and lockfile.",
+    "surface": [
+      "apps/build-board/board.ts",
+      "apps/offline-reader/reader.py",
+      "apps/history/src/lib.rs",
+      "apps/watch-desk/run.mjs",
+      "apps/team-sheet/lineup.ts"
+    ]
+  },
+  "language": "general",
+  "permissions": {
+    "exampleData": "synthetic",
+    "externalWrites": false,
+    "instructions": "advisory",
+    "productionData": false
+  },
+  "reading": {
+    "api": "agent/api.md",
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md"
+  },
+  "related": [
+    "sync",
+    "python-sync",
+    "rust-sync",
+    "application-mcp",
+    "example-rust-react"
+  ],
+  "role": "example-peer-apps",
+  "title": "Fjell Peer QuickStarts"
+}
