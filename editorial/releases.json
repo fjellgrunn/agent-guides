@@ -1,0 +1,1456 @@
+{
+  "application-mcp": {
+    "api": {
+      "cases": [
+        {
+          "line": 34,
+          "name": "a hypothesis requires a session-local authorized read, stays separate, and is retry-safe"
+        },
+        {
+          "line": 74,
+          "name": "count is quiet, identity loses Linux support and retains Mac on rerun"
+        },
+        {
+          "line": 123,
+          "name": "durable watch survives restart, limits pages, deduplicates retry, resnapshots expired cursors"
+        },
+        {
+          "line": 168,
+          "name": "closed tool inputs and typed parent, tenant, policy and grant isolation"
+        }
+      ],
+      "public": [
+        {
+          "kind": "interface",
+          "line": 49,
+          "path": "src/index.ts",
+          "sha256": "552d650b060f3e22d198f0c8e7d0aeba7b1b300b041ab83be2bbef24e400b283",
+          "symbol": "application",
+          "text": "export function application(session: Session) {"
+        },
+        {
+          "kind": "interface",
+          "line": 45,
+          "path": "src/session.ts",
+          "sha256": "b021e239ff9455c70c7c0e1b1866fbd540895ee436f3286b13a8bbd16b28794f",
+          "symbol": "Session",
+          "text": "export class Session {"
+        },
+        {
+          "kind": "interface",
+          "line": 197,
+          "path": "src/journal.ts",
+          "sha256": "dd8281e2dc2e0befd7916f9119ad02db7055c4fb012799461b3972b0d04da18d",
+          "symbol": "Journal",
+          "text": "export class Journal {"
+        },
+        {
+          "kind": "interface",
+          "line": 21,
+          "path": "src/index.ts",
+          "sha256": "552d650b060f3e22d198f0c8e7d0aeba7b1b300b041ab83be2bbef24e400b283",
+          "symbol": "ask",
+          "text": "ask: \"Read an exact owner cut for Build 84. Start with required {linux:2,mac:2,win:1}, detail false. Never treat observedCount as confirmed. Follow next once.\","
+        },
+        {
+          "kind": "interface",
+          "line": 22,
+          "path": "src/index.ts",
+          "sha256": "552d650b060f3e22d198f0c8e7d0aeba7b1b300b041ab83be2bbef24e400b283",
+          "symbol": "refine",
+          "text": "refine:"
+        },
+        {
+          "kind": "interface",
+          "line": 24,
+          "path": "src/index.ts",
+          "sha256": "552d650b060f3e22d198f0c8e7d0aeba7b1b300b041ab83be2bbef24e400b283",
+          "symbol": "excerpt",
+          "text": "excerpt:"
+        },
+        {
+          "kind": "interface",
+          "line": 26,
+          "path": "src/index.ts",
+          "sha256": "552d650b060f3e22d198f0c8e7d0aeba7b1b300b041ab83be2bbef24e400b283",
+          "symbol": "propose",
+          "text": "propose:"
+        },
+        {
+          "kind": "interface",
+          "line": 28,
+          "path": "src/index.ts",
+          "sha256": "552d650b060f3e22d198f0c8e7d0aeba7b1b300b041ab83be2bbef24e400b283",
+          "symbol": "poll",
+          "text": "poll: \"Register or resume a standing question. Required revisions are lower bounds here. Persist cursor, deduplicate by event ID, replace on resnapshot. Stop when more is"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/application-mcp/tar.gz/248bb79811e70f6bc9dc206aa684f108df05ac17",
+      "check": "https://github.com/fjellgrunn/application-mcp/actions/runs/51876722911",
+      "revision": "248bb79811e70f6bc9dc206aa684f108df05ac17",
+      "sha256": "b30ec95969bd976c474dfcfc3e7d77ccc92ea5b42f4ca95f9a2bebc70b093adc"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "A suggestion carries a revision and evidence receipt. Only the owner can approve it. No tool can alter a source record.",
+        "skip": "Use Doctor for diagnostics. An application with no trusted resolver or evidence feed should skip this server.",
+        "when": "An authorized Build 84 client needs a confirmed count, supported failure identities or a redacted excerpt."
+      },
+      "distribution": {
+        "channel": "source",
+        "entry": "AGENTS.md",
+        "name": "@fjell/application-mcp",
+        "version": "0.1.0"
+      },
+      "evidence": {
+        "path": "tests/session.test.mjs",
+        "referenceVersion": "0.1.0",
+        "repository": "https://github.com/fjellgrunn/application-mcp",
+        "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+        "revision": "356da7466c49b9fce21758c05444d4a3f55dea71",
+        "sha256": "b5e5f71dee1d0a131dd2804a2ca115f491f5650ca93ded51ebe1d823c7b482ad",
+        "sourceCommands": [
+          "npm ci",
+          "npm test",
+          "npm run example"
+        ],
+        "url": "https://github.com/fjellgrunn/application-mcp/blob/356da7466c49b9fce21758c05444d4a3f55dea71/tests/session.test.mjs"
+      },
+      "exercise": {
+        "accept": "Two failures out of nine stay confirmed. Withdraw the old Linux identity and its suggestion. Retain Mac 2.",
+        "reject": "Replaying Linux 2 must never restore a withdrawn diagnosis. Revoking the grant must remove access.",
+        "report": "Record revisions, gaps, confirmed counts, event counts and evidence costs. Omit excerpts, private identifiers and receipts.",
+        "task": "Ask for Build 84 at Linux 2, Mac 2 and Windows 1. Refine the answer, then deliver Linux 3 as a summary before its detail."
+      },
+      "format": "fjell.agent/1",
+      "id": "application-mcp",
+      "integration": {
+        "approach": "Create a separate session per client and bind the grant on the host. Register a count watch and an identity watch. Resume with the last applied cursor.",
+        "discovery": "Read the matching source guide. Start the isolated server with --synthetic and discover the five tools and two resources.",
+        "surface": [
+          "application",
+          "Session",
+          "Journal",
+          "ask",
+          "refine",
+          "excerpt",
+          "propose",
+          "poll"
+        ]
+      },
+      "language": "typescript",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "sync",
+        "read-provider",
+        "mcp"
+      ],
+      "role": "application-mcp",
+      "title": "Standing build questions"
+    },
+    "sourceRevision": "248bb79811e70f6bc9dc206aa684f108df05ac17",
+    "sourceHashes": {
+      "AGENTS.md": "ca3a4253a904c29111347212ab1a771755da28dc0c25cc4a619040ec80ad723d",
+      "FJELL_AGENT.json": "2d6246eca39ed99a55c10d2d85a0596d180a704c20c753a12b14e5634a1f54cf",
+      "agent/SKILL.md": "0bc51f6ac3de0bb29426d18f6bb512a7b9f13efcb0be2f1e644b5c0da5a26b9a",
+      "agent/verify.md": "bfc77b719021a666c2de898378750bdc7a4ef2ab9d9e8dc2b8e7445f52965f76",
+      "agent/api.md": "591e2c2a0c6052294111b92fcb47e2fc58750ac035c77c4722db8ba0005e03fb",
+      "agent/use.md": "9df8fbd7a1d2f67412da501fa37fcc6328f633436b70824470943ff7eb02b8fd"
+    }
+  },
+  "example-adaptive": {
+    "api": {
+      "cases": [
+        {
+          "line": 19,
+          "name": "The installed consumer and the fixture use the same published contract"
+        },
+        {
+          "line": 30,
+          "name": "Counts can be confirmed before identities. Corrections withdraw a single identity."
+        },
+        {
+          "line": 62,
+          "name": "A Linux delivery cannot speak for macOS even with memoization"
+        },
+        {
+          "line": 68,
+          "name": "The CLI exposes the checked answers and ends with revocation"
+        }
+      ],
+      "public": [
+        {
+          "kind": "example",
+          "path": "programs/builds.mjs",
+          "sha256": "8961c289a43f1340838502d274cd739c7c8982bb1e1cb96e5a5fae5408f1cb82",
+          "symbol": "programs/builds.mjs"
+        },
+        {
+          "kind": "example",
+          "path": "programs/observe.mjs",
+          "sha256": "8dbe0c3b02f2ca4011819e7682ebf76bcee00fd024adf6424cd2b8c8a5f98d33",
+          "symbol": "programs/observe.mjs"
+        },
+        {
+          "kind": "example",
+          "path": "programs/plan.mjs",
+          "sha256": "90745a336cce4654aeb0902a15b635768a11497dc43bb2c924bf4a7a7accd7fb",
+          "symbol": "programs/plan.mjs"
+        },
+        {
+          "kind": "example",
+          "path": "programs/archive.mjs",
+          "sha256": "88e090abfa4dedd5e31f1942a862b8cf079632f06bb29c754c3d306b265586bf",
+          "symbol": "programs/archive.mjs"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/example-adaptive/tar.gz/f2f97878f9bdf050a2ce9b42c5ed9a9fd0e33436",
+      "check": "https://github.com/fjellgrunn/example-adaptive/actions/runs/51885678978",
+      "revision": "f2f97878f9bdf050a2ce9b42c5ed9a9fd0e33436",
+      "sha256": "b0d2a455e6fd2a1f22c85d8df4b45e773df7b28044cbf63f5124eeb9ca70517a"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "Browser results are synthetic replays. Costs are simulated for the planner and measured for the local object fixture.",
+        "skip": "Skip the storage exercise when a replay is sufficient or a local Docker engine is unavailable.",
+        "when": "Choose this Node.js lab to reproduce an exact owner read, a scoped PostgreSQL observation, a dry-run decision or a retained-copy rollback."
+      },
+      "distribution": {
+        "channel": "example",
+        "entry": "AGENTS.md",
+        "name": "fjell-adaptive-examples",
+        "version": "0.1.0"
+      },
+      "evidence": {
+        "path": "tests/examples.test.mjs",
+        "referenceVersion": "0.1.0",
+        "repository": "https://github.com/fjellgrunn/example-adaptive",
+        "requirements": "Node.js 22.14+ or 24 with npm 10 or 11. Bash, curl and local Docker Engine 28+ are required only for the two database exercises.",
+        "revision": "241bad388b6db024bc3ecf3c546838d606039401",
+        "sha256": "80e55d7957551fb49e698372ca2b392c0ab62aaac43263de03daeea1fd0bb92e",
+        "sourceCommands": [
+          "npm ci --ignore-scripts",
+          "npm test"
+        ],
+        "url": "https://github.com/fjellgrunn/example-adaptive/blob/241bad388b6db024bc3ecf3c546838d606039401/tests/examples.test.mjs"
+      },
+      "exercise": {
+        "accept": "The short forecast abstains, the repeated forecast recommends a narrow index and all generations remain zero.",
+        "reject": "The wrong order must trigger a parity abort before costs can select a candidate.",
+        "report": "Give the Node.js version, command, scenario, action, evidence source and any missing driver.",
+        "task": "Run the short, repeat and wrong-order query scenarios on the locked consumer."
+      },
+      "format": "fjell.agent/1",
+      "id": "example-adaptive",
+      "integration": {
+        "approach": "Run one pinned example, compare its original answer and its negative case, then inspect the matching standalone page.",
+        "discovery": "Start at README.md and the source checkout containing package-lock.json.",
+        "surface": [
+          "programs/builds.mjs",
+          "programs/observe.mjs",
+          "programs/plan.mjs",
+          "programs/archive.mjs"
+        ]
+      },
+      "language": "typescript",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "read-provider",
+        "lib-sequelize",
+        "optimizer",
+        "placement"
+      ],
+      "role": "example-adaptive",
+      "title": "Adaptive examples"
+    },
+    "sourceRevision": "f2f97878f9bdf050a2ce9b42c5ed9a9fd0e33436",
+    "sourceHashes": {
+      "AGENTS.md": "469f36224f8c510d0e38333c188d1d0c0a0883392b345d84155eb73765b68fa2",
+      "FJELL_AGENT.json": "e3f61b96bdba9356079e42e9f8e5c652e1971118322f3c63bedd732452a732af",
+      "agent/SKILL.md": "1d8fa4f9f51b4af0422390de2c56d718f15083566c45d7da6e21bc49eeb418e4",
+      "agent/verify.md": "4844478c22e087149eca304773f2dfac26ff2a9d15fd7743cf5b0d82ef04a444",
+      "agent/api.md": "4871715d3d1594c644af96139bc464e7245c41b6dbd8098ddd5f39696fac42b8",
+      "agent/use.md": "13729e229bf3f6bdc0e6693f0ff7e4213fb4c8656c4a1d8039d6708391391f6a"
+    }
+  },
+  "example-peer-apps": {
+    "api": {
+      "cases": [
+        {
+          "line": 16,
+          "name": "three observed failures are not a confirmed count"
+        },
+        {
+          "line": 32,
+          "name": "duplicate and reordered reports cannot bring back an earlier ID"
+        },
+        {
+          "line": 49,
+          "name": "two conflicting Linux claims require a later owner decision"
+        },
+        {
+          "line": 61,
+          "name": "MCP watches differ and the selected transcript contains no capabilities"
+        }
+      ],
+      "public": [
+        {
+          "kind": "example",
+          "path": "apps/build-board/board.ts",
+          "sha256": "ee40e55e0e75688f856341c7fd57fb265713bcce88c6344f4e42650c97ce499d",
+          "symbol": "apps/build-board/board.ts"
+        },
+        {
+          "kind": "example",
+          "path": "apps/offline-reader/reader.py",
+          "sha256": "3af57103c7e930dfce670b3a5d46a8a2497d060d7c16c95a4dd9fce413e6329b",
+          "symbol": "apps/offline-reader/reader.py"
+        },
+        {
+          "kind": "example",
+          "path": "apps/history/src/lib.rs",
+          "sha256": "fb21fb048cca3f2a0dbc7db065439e6c125640a999037b1726950dc857132ed1",
+          "symbol": "apps/history/src/lib.rs"
+        },
+        {
+          "kind": "example",
+          "path": "apps/watch-desk/run.mjs",
+          "sha256": "00729042c7ac8546eddd9027b1ec032504b5e1f53e705b6507314590be8862d9",
+          "symbol": "apps/watch-desk/run.mjs"
+        },
+        {
+          "kind": "example",
+          "path": "apps/team-sheet/lineup.ts",
+          "sha256": "26c93e7f5ab7d472d91d113e0de5091fc482e5ff06e6a702c6a95944a2365561",
+          "symbol": "apps/team-sheet/lineup.ts"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/example-peer-apps/tar.gz/20bb57e53cb0a83f8ddf6f68a1f9cafdec65194c",
+      "check": "https://github.com/fjellgrunn/example-peer-apps/actions/runs/51884599387",
+      "revision": "20bb57e53cb0a83f8ddf6f68a1f9cafdec65194c",
+      "sha256": "d767ac49d3f4c0609b661afa0173db4d62372f9464002f765b38b50fb389ce66"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "The host owns authentication, visibility and write authority. Browser replays use synthetic input.",
+        "skip": "A single authoritative lookup is enough or the partitions overlap.",
+        "when": "A stable count can hide a changed identity or an unsupported suggestion."
+      },
+      "distribution": {
+        "channel": "example",
+        "entry": "AGENTS.md",
+        "name": "example-peer-apps",
+        "version": "0.1.0"
+      },
+      "evidence": {
+        "path": "tests/apps.test.mjs",
+        "referenceVersion": null,
+        "repository": "https://github.com/fjellgrunn/example-peer-apps",
+        "requirements": "Git and Node.js 24.2 or later with npm. Use only synthetic inputs.",
+        "revision": "ca3af49a81ccb738eeef3d46dae2d4213a39aedb",
+        "sha256": "62f9b3fa9450106edabb9354ceb8b2fc4595f97fa3eb0cb398e56659b30c72a6",
+        "sourceCommands": [
+          "npm ci --ignore-scripts",
+          "npm test",
+          "npm run board -- detail rerun replay zero",
+          "npm run watch"
+        ],
+        "url": "https://github.com/fjellgrunn/example-peer-apps/blob/ca3af49a81ccb738eeef3d46dae2d4213a39aedb/tests/apps.test.mjs"
+      },
+      "exercise": {
+        "accept": "Only Linux 0 and Mac 2 are supported at the end. The count stays at two during the rerun.",
+        "reject": "Do not restore Linux 1 from the old report or attach its suggestion to Linux 0.",
+        "report": "Record versions, the command, count and supported IDs. Exclude excerpts, receipts and cursors.",
+        "task": "Read Build 84 and deliver a new Linux summary, an old replay and fresh detail."
+      },
+      "format": "fjell.agent/1",
+      "id": "example-peer-apps",
+      "integration": {
+        "approach": "Select an exact or minimum revision question and test a late replay before adapting the sample.",
+        "discovery": "Use the QuickStart beside the sample and check the pinned source and lockfile.",
+        "surface": [
+          "apps/build-board/board.ts",
+          "apps/offline-reader/reader.py",
+          "apps/history/src/lib.rs",
+          "apps/watch-desk/run.mjs",
+          "apps/team-sheet/lineup.ts"
+        ]
+      },
+      "language": "general",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "sync",
+        "python-sync",
+        "rust-sync",
+        "application-mcp",
+        "example-rust-react"
+      ],
+      "role": "example-peer-apps",
+      "title": "Fjell Peer QuickStarts"
+    },
+    "sourceRevision": "20bb57e53cb0a83f8ddf6f68a1f9cafdec65194c",
+    "sourceHashes": {
+      "AGENTS.md": "5c2ed698ad936b34ab65d3be283e67dad8cdacc2c89796f00bb121a53ee457bb",
+      "FJELL_AGENT.json": "f223937eb92696565b0b6be573905f1a32570976484168f2383c68571d3f38af",
+      "agent/SKILL.md": "3da8680f1fba0d3aa073642094492b2c2abb4838a6c727bfaf30187f95e5c98f",
+      "agent/verify.md": "721c9a6c4008136224c595e4147bc878a9f7b3766255ea60a62badac63999c9f",
+      "agent/api.md": "4a66301f7d413403c20ec9c2c8f32339b1434f1784632da775a09d5c3b9c1e65",
+      "agent/use.md": "a4bf80b3effbd155b175849bdd888fbbf2fb945215b1cefedd209ee72719ad18"
+    }
+  },
+  "lib-sequelize": {
+    "api": {
+      "cases": [],
+      "public": [
+        {
+          "kind": "declaration",
+          "line": 50,
+          "path": "src/util/SequelizeInstanceWrapper.ts",
+          "sha256": "ba6369da8ec9d7ed9b79575fb41f81f53bb99914f8a8e315a048919f53d99b24",
+          "symbol": "wrapSequelizeInstance",
+          "text": "export function wrapSequelizeInstance<T extends Model>("
+        },
+        {
+          "kind": "declaration",
+          "line": 55,
+          "path": "src/metrics/QueryObserver.ts",
+          "sha256": "5f7143f2037a4cc772dfaa454852d2bb2dc87f07a3d28aa7dab20f355c894e68",
+          "symbol": "createQueryObserver",
+          "text": "export const createQueryObserver = ({ scope, models, capacity = 64 }: QueryObserverOptions): QueryObserver => {"
+        }
+      ]
+    },
+    "contract": {
+      "decision": {
+        "boundary": "SQLite and PostgreSQL use different locking and driver behavior. Name the engine actually tested. Never infer a production schema migration from a demonstration. Observation collects bounded dry-run metrics only. The host authorizes every request.",
+        "skip": "A report over an existing view can use a query directly when it does not reconstruct or mutate Items.",
+        "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation."
+      },
+      "distribution": {
+        "channel": "npm",
+        "entry": "AGENTS.md",
+        "name": "@fjell/lib-sequelize",
+        "version": "5.3.0"
+      },
+      "evidence": {
+        "path": "agent/postgres-observation.mjs",
+        "referenceVersion": "5.3.0",
+        "repository": "https://github.com/fjellgrunn/lib-sequelize",
+        "requirements": "Use Node 24, the source lockfile and a disposable loopback PostgreSQL database named observer. Supply FJELL_TEST_POSTGRES_URL through the test environment. The integration script creates and drops one synthetic table.",
+        "revision": "2ed5d6004c73378dcdcac2ea83df3263fd66bdbf",
+        "sha256": "5cb20ccda44f8647fa76967f9983bdac6d303f5c084b96bfecc76d4a9c927cc2",
+        "sourceCommands": [
+          "npm ci",
+          "npm run build",
+          "npm test",
+          "npm run test:postgres"
+        ],
+        "url": "https://github.com/fjellgrunn/lib-sequelize/blob/2ed5d6004c73378dcdcac2ea83df3263fd66bdbf/agent/postgres-observation.mjs"
+      },
+      "exercise": {
+        "accept": "The authorized page, keys and metadata match before and after rollback. A later commit changes the result on both paths. Stopping purges all events.",
+        "reject": "A mismatched host scope must produce no samples. Duplicate creation must preserve the original row. A wrong parent must yield no record.",
+        "report": "Return the package version, database version, parity result, redacted shape, scope isolation, rollback outcome and remaining limits.",
+        "task": "Read a page under owner zero with observation off and on. Change the ordering value in a second PostgreSQL session, roll back and then commit a separate change."
+      },
+      "format": "fjell.agent/1",
+      "id": "lib-sequelize",
+      "integration": {
+        "approach": "Map an actual model with the correct owner constraint. Check what a wrapped instance allows. Use the transaction object for every participating call. Choose and install the real dialect driver explicitly, including SQLite when required by a test. For optional PostgreSQL observation, bind one observer to each trusted tenant and policy scope. Check identical results with collection off, on and stopped.",
+        "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist.",
+        "surface": [
+          "wrapSequelizeInstance",
+          "createQueryObserver"
+        ]
+      },
+      "language": "typescript",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "lib",
+        "time",
+        "lib-duckdb"
+      ],
+      "role": "lib-sequelize",
+      "title": "Relational storage"
+    },
+    "sourceRevision": "3f686ff85bf2ff823a5d25ab3f625f80d1c6cfc3",
+    "sourceHashes": {
+      "AGENTS.md": "c8a4ffc55441390c49e4b42902f1a70f939f3707c82e9575d358a869205c9218",
+      "FJELL_AGENT.json": "248c208ce74f88c5e22210d684e75a8b449d3ae139027606291b0b5ad9281528",
+      "agent/SKILL.md": "f3ebb252d4dbf625b67a752ad9ab8810f8712f6748177d7ebeb6a8f2c0274dc0",
+      "agent/verify.md": "9bf54e214b02b44f73d4e85b43117cb1bd63abc7d913cb9bef644299cb179cff",
+      "agent/api.md": "d0e317845102d4455f1e584edc7329a9f59b5b418ce95d2d8205f2551be5e87b",
+      "agent/use.md": "05f5594d01d5467c366c6616ed3d53e31ef535414eb0503a70ecc056633039a4"
+    }
+  },
+  "optimizer": {
+    "api": {
+      "cases": [
+        {
+          "line": 90,
+          "name": "narrow and covering plans come from repeated shapes, without values"
+        },
+        {
+          "line": 105,
+          "name": "a numerically equal count cannot hide typed identity drift"
+        },
+        {
+          "line": 169,
+          "name": "retains through noise, replaces with evidence, retires after cooling"
+        },
+        {
+          "line": 184,
+          "name": "intrinsic limits, scope and operator capability fail closed"
+        }
+      ],
+      "public": [
+        {
+          "kind": "declaration",
+          "line": 139,
+          "path": "src/discovery.ts",
+          "sha256": "acc850aef220cdc942e0b0308dfe86996f109ed626d0ebfdcf5d6638c649535c",
+          "symbol": "discover",
+          "text": "export function discover("
+        },
+        {
+          "kind": "declaration",
+          "line": 79,
+          "path": "src/controller.ts",
+          "sha256": "331a5eb204b7aeb16b1db73481381d85e53d2868e3d80e9b6106a87d96e222b8",
+          "symbol": "Optimizer",
+          "text": "export class Optimizer {"
+        },
+        {
+          "kind": "declaration",
+          "line": 129,
+          "path": "src/evaluation.ts",
+          "sha256": "4fe33dfe66f0efb15a84f39eb16c7507c21c7dade4b70c7d7a784fa8f5faf0c3",
+          "symbol": "parity",
+          "text": "export function parity(scope: symbol, original: Answer, candidate: Answer): boolean {"
+        },
+        {
+          "kind": "declaration",
+          "line": 203,
+          "path": "src/postgres.ts",
+          "sha256": "03ef1eb17f2f6b6890f150807381405e34128a7fccefc747e645b75204cc0341",
+          "symbol": "postgresCanary",
+          "text": "export function postgresCanary(options: PgOptions): Canary {"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/optimizer/tar.gz/8f287002794b4972cb4db136315d9a2488ffebbd",
+      "check": "https://github.com/fjellgrunn/optimizer/actions/runs/51875164150",
+      "revision": "8f287002794b4972cb4db136315d9a2488ffebbd",
+      "sha256": "350dcb9c59a81274cf1fc80f346d3e3fdd26d07534fb07aafb826bb81c43d680"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "A trusted host provides the tenant scope and read-only replays. Advisory mode cannot deploy an index.",
+        "skip": "No repeatable workload, separate holdout, or exact reference answer is available.",
+        "when": "A repeated authorized read is expensive enough to test an alternate plan on a disposable copy."
+      },
+      "distribution": {
+        "channel": "source",
+        "entry": "AGENTS.md",
+        "name": "@fjell/optimizer",
+        "version": "0.1.0"
+      },
+      "evidence": {
+        "path": "tests/optimizer.test.mjs",
+        "referenceVersion": "0.1.0",
+        "repository": "https://github.com/fjellgrunn/optimizer",
+        "requirements": "Node.js 22.14+ or 24, npm and a clean source checkout. The optional adapter lab uses Bash and Docker for standalone and default PostgreSQL controls.",
+        "revision": "f8a319201eb4326cedef8c402570b020c8bd0098",
+        "sha256": "ef3ef3acc341e9de803e592eb5da800c11816e8f75d72b5288ccd6645192c57b",
+        "sourceCommands": [
+          "npm ci",
+          "npm run lint",
+          "npm test"
+        ],
+        "url": "https://github.com/fjellgrunn/optimizer/blob/f8a319201eb4326cedef8c402570b020c8bd0098/tests/optimizer.test.mjs"
+      },
+      "exercise": {
+        "accept": "The first event abstains. Repeated queries with identical answers and sufficient savings produce a dry-run recommendation with generation zero.",
+        "reject": "Change an ID from numeric zero to string zero in the proposed answer. Require an immediate parity abort.",
+        "report": "List the support, holdout sample size, estimated and observed costs, action, ownership generation and rollback result.",
+        "task": "Observe a repeated authorized query and compare a narrow index against the original read."
+      },
+      "format": "fjell.agent/1",
+      "id": "optimizer",
+      "integration": {
+        "approach": "Supply separate scoped observations and chronological probes. Inspect the recommendation and its net benefit before considering a dedicated canary.",
+        "discovery": "Check the exact source commit, package manifest and dist/index.d.ts in the installed component.",
+        "surface": [
+          "discover",
+          "Optimizer",
+          "parity",
+          "postgresCanary"
+        ]
+      },
+      "language": "typescript",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "lib-sequelize",
+        "graph-planner",
+        "specification",
+        "conformance"
+      ],
+      "role": "optimizer",
+      "title": "Adaptive physical plans"
+    },
+    "sourceRevision": "8f287002794b4972cb4db136315d9a2488ffebbd",
+    "sourceHashes": {
+      "AGENTS.md": "fc4938ee33bf5d01eda0a527f3e52ebb9b8aee3d0dafba4c8a1f32fa0a3259d2",
+      "FJELL_AGENT.json": "f2a1775513d00e6b041d96c55d1fcf7f0cb8070da0a3f6ca495a5c88ef80186c",
+      "agent/SKILL.md": "be0e438f4eb27e9027aab5eed903b11b07eab860e08e2ea254efc1df46f99b66",
+      "agent/verify.md": "0f029be501145ac7ed9765bc3fbd89c16c3afd9a2cc5d298e0f60727afcd3657",
+      "agent/api.md": "dac9426e81df97802b3708aa110bef867efe6715ed09a8ed7a4a6a508e0f8056",
+      "agent/use.md": "ea0f7652c1f3ec60528c8569ebcc54e0759dffd4fe39ed0a3c47d0ea37cdff43"
+    }
+  },
+  "placement": {
+    "api": {
+      "cases": [
+        {
+          "line": 27,
+          "name": "cold season reads warm only a roster and can still fetch every full field"
+        },
+        {
+          "line": 94,
+          "name": "create-only, revision requirements, typed zero, mismatched profiles, scope and tombstones"
+        },
+        {
+          "line": 134,
+          "name": "only legal fenced transitions proceed, and releases preserve hot bodies across retention"
+        },
+        {
+          "line": 168,
+          "name": "crash at each committed stage permits verified offline rollback"
+        }
+      ],
+      "public": [
+        {
+          "kind": "declaration",
+          "line": 34,
+          "path": "src/index.ts",
+          "sha256": "806c1e1d6c826bf7c845e800a029dba7c10e1e5b8f96166714be4ccaa8113abc",
+          "symbol": "PostgresPlacement",
+          "text": "export class PostgresPlacement {"
+        },
+        {
+          "kind": "declaration",
+          "line": 41,
+          "path": "src/objects.ts",
+          "sha256": "28e66f48c9e69e24ebda23c38d245e67c26f23eeae9115c8415be9745659dc70",
+          "symbol": "S3Objects",
+          "text": "export class S3Objects implements Objects {"
+        },
+        {
+          "kind": "declaration",
+          "line": 58,
+          "path": "src/db.ts",
+          "sha256": "fa90977f39036af34fef43322f0bf4423ab11b7b4a3b748a42bbf9891242a0b3",
+          "symbol": "install",
+          "text": "export async function install(pool: Pool): Promise<void> {"
+        },
+        {
+          "kind": "declaration",
+          "line": 28,
+          "path": "src/format.ts",
+          "sha256": "07d6132f05bb023751b4545be6095f3d09382c7d1e12a71118101d217d9b1644",
+          "symbol": "PlacementError",
+          "text": "export class PlacementError extends Error {"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/placement/tar.gz/b46f31f3f8f1b339994b78342e67d82c2fd1424f",
+      "check": "https://github.com/fjellgrunn/placement/actions/runs/51872480213",
+      "revision": "b46f31f3f8f1b339994b78342e67d82c2fd1424f",
+      "sha256": "64f2617f5478972e9f2331e4567ca0bc91c6fff52916995a5c9a4ca92e3c479e"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "The trusted host authorizes each partition, Item and view. PostgreSQL remains the only write authority. Object versions must be retained.",
+        "skip": "A small, frequently edited table can stay in PostgreSQL.",
+        "when": "Keep a versioned PostgreSQL snapshot available through selective S3 range reads with a verified SQL rollback."
+      },
+      "distribution": {
+        "channel": "source",
+        "entry": "AGENTS.md",
+        "name": "@fjell/placement",
+        "version": "0.1.0"
+      },
+      "evidence": {
+        "path": "tests/integration.test.mjs",
+        "referenceVersion": "0.1.0",
+        "repository": "https://github.com/fjellgrunn/placement",
+        "requirements": "Use a trusted Node.js 22.14+ or 24 source checkout, npm, Bash, curl and Docker on Linux. The lab starts disposable services on loopback.",
+        "revision": "c2fd160f671718169098a72f0d89318432720d1e",
+        "sha256": "929458f668a2d89ab135d98346a61ae759e2efbb577ea0105c5e6eb09cdaf85c",
+        "sourceCommands": [
+          "npm ci",
+          "npm audit",
+          "npm run lint",
+          "npm test",
+          "npm run lab"
+        ],
+        "url": "https://github.com/fjellgrunn/placement/blob/c2fd160f671718169098a72f0d89318432720d1e/tests/integration.test.mjs"
+      },
+      "exercise": {
+        "accept": "The projected bytes and revision match the SQL result. The second lookup uses the projection. A full read after rollback returns every original field.",
+        "reject": "Correct the snapshot during an object read. The stale controller must fail with CONFLICT and the new revision must remain in SQL.",
+        "report": "Report revision, transfer and range byte counts, cache behavior and rollback equality. Omit credentials, private keys and complete records.",
+        "task": "Move a synthetic partition to a snapshot. Read the projection for record 0 twice, fetch the full record and roll back."
+      },
+      "format": "fjell.agent/1",
+      "id": "placement",
+      "integration": {
+        "approach": "Start with a sealed, closed snapshot. Compare complete Items and named views before activating the cold route. Keep reclamation separate.",
+        "discovery": "Match the immutable archive, lockfile and ESM declarations in the consuming installation.",
+        "surface": [
+          "PostgresPlacement",
+          "S3Objects",
+          "install",
+          "PlacementError"
+        ]
+      },
+      "language": "typescript",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "store-codec",
+        "schema",
+        "bridge",
+        "lib-sequelize"
+      ],
+      "role": "placement",
+      "title": "Verified snapshot placement"
+    },
+    "sourceRevision": "b46f31f3f8f1b339994b78342e67d82c2fd1424f",
+    "sourceHashes": {
+      "AGENTS.md": "cba04fd8d16230dc05bed2c1d4d51e75db4151be6515060e28a08a6e1b16e151",
+      "FJELL_AGENT.json": "70b5e2b3ddf8a41ce43a49f9c4761249f298c0abba5d629d6e1c92d157c681b0",
+      "agent/SKILL.md": "663b743d42056ed3b26bf5db3153f1a8581d16aa43f0f97c884cfa08abb12724",
+      "agent/verify.md": "6626dd2965e3fb5ffbaa84ba61f85dd6c2840f7bada5d443735dcf6ecc6e1a44",
+      "agent/api.md": "9fc1f0c5a02149b41450e0da4b3be3cc8046196da1d4378fc19048270ba069e1",
+      "agent/use.md": "a3b3340d2d42c4efe9c0258a825345aaf8d14a3ba3da769960f2ae16312c3f5e"
+    }
+  },
+  "python-sync": {
+    "api": {
+      "cases": [
+        {
+          "line": 93,
+          "name": "test_two_process_fixture_feed"
+        },
+        {
+          "line": 115,
+          "name": "test_backpressure_resume_retry_and_backfill"
+        },
+        {
+          "line": 140,
+          "name": "test_switch_sources_after_write_and_reconcile_with_older_peer"
+        },
+        {
+          "line": 160,
+          "name": "test_conflict_forwarding_dispute_absorption_owner_deletion"
+        }
+      ],
+      "public": [
+        {
+          "kind": "declaration",
+          "line": 41,
+          "path": "src/fjell_sync/__init__.py",
+          "sha256": "f33a4d971f988eb8dbe91be1c89846a29cb74f960ced165bb3cf8a681ae1b432",
+          "symbol": "start",
+          "text": "def start(d: Record, scope: str, raw: Any) -> Record:"
+        },
+        {
+          "kind": "declaration",
+          "line": 174,
+          "path": "src/fjell_sync/__init__.py",
+          "sha256": "f33a4d971f988eb8dbe91be1c89846a29cb74f960ced165bb3cf8a681ae1b432",
+          "symbol": "checkout",
+          "text": "def checkout(d: Record, s: Record, g: Record) -> Record:"
+        },
+        {
+          "kind": "declaration",
+          "line": 185,
+          "path": "src/fjell_sync/__init__.py",
+          "sha256": "f33a4d971f988eb8dbe91be1c89846a29cb74f960ced165bb3cf8a681ae1b432",
+          "symbol": "edit",
+          "text": "def edit(copy: Record, operation: str, changes: Record) -> Record:"
+        },
+        {
+          "kind": "declaration",
+          "line": 213,
+          "path": "src/fjell_sync/__init__.py",
+          "sha256": "f33a4d971f988eb8dbe91be1c89846a29cb74f960ced165bb3cf8a681ae1b432",
+          "symbol": "reconcile",
+          "text": "def reconcile(d: Record, s: Record, request: Record, g: Record, at: str) -> Record:"
+        },
+        {
+          "kind": "declaration",
+          "line": 174,
+          "path": "src/fjell_sync/peer.py",
+          "sha256": "01f07850f31c30011c18c83db1112f714247133c7cf9493c717a0e3a134cfaf2",
+          "symbol": "fjell_sync.peer.Replica",
+          "text": "class Replica:"
+        },
+        {
+          "kind": "declaration",
+          "line": 249,
+          "path": "src/fjell_sync/transport.py",
+          "sha256": "02c97a44d17a177930443b909669ee7202ac1ee9a6e20c10dfd7b1a815f155ae",
+          "symbol": "fjell_sync.transport.Channel",
+          "text": "class Channel:"
+        },
+        {
+          "kind": "declaration",
+          "line": 62,
+          "path": "src/fjell_sync/transport.py",
+          "sha256": "02c97a44d17a177930443b909669ee7202ac1ee9a6e20c10dfd7b1a815f155ae",
+          "symbol": "fjell_sync.transport.Offer",
+          "text": "class Offer:"
+        },
+        {
+          "kind": "declaration",
+          "line": 38,
+          "path": "src/fjell_sync/transport.py",
+          "sha256": "02c97a44d17a177930443b909669ee7202ac1ee9a6e20c10dfd7b1a815f155ae",
+          "symbol": "fjell_sync.transport.Source",
+          "text": "class Source:"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/python-sync/tar.gz/1326dee37323bbfff2b78935e500c73cffadbc53",
+      "check": "https://github.com/fjellgrunn/python-sync/actions/runs/51874393731",
+      "revision": "1326dee37323bbfff2b78935e500c73cffadbc53",
+      "sha256": "07f7b427bbbbee3010200851cfe75bc008b91239fd7015385712e673c8450630"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "Authenticate grants and publishers in the host. Isolate each audience and its private storage. A grant must still be valid at delivery.",
+        "skip": "A single online store may already provide an atomic revision check. Overlapping sets require a different view.",
+        "when": "Reconcile an offline edit or ask for an exact owner cut across intermittently connected peers."
+      },
+      "distribution": {
+        "channel": "source",
+        "entry": "fjell_sync/guides/AGENTS.md",
+        "name": "fjell-sync",
+        "version": "0.2.0"
+      },
+      "evidence": {
+        "path": "tests/test_transport.py",
+        "referenceVersion": "0.2.0",
+        "repository": "https://github.com/fjellgrunn/python-sync",
+        "requirements": "Python 3.11+, current pip, Git, OpenSSL 3 and TCP loopback. Use a fresh environment and synthetic records only.",
+        "revision": "cc67a85a3551f283b4506501baa4347a18ea9051",
+        "sha256": "875700e5da1f8bdb8468c9f670cb8565daea6a1bf06f61aaf1a56240c0ce0921",
+        "sourceCommands": [
+          "python -m pip install --upgrade pip",
+          "python -m pip install -e '.[dev]'",
+          "python -m pip check",
+          "python -m pytest -q",
+          "python examples/peers.py",
+          "python examples/demo.py"
+        ],
+        "url": "https://github.com/fjellgrunn/python-sync/blob/cc67a85a3551f283b4506501baa4347a18ea9051/tests/test_transport.py"
+      },
+      "exercise": {
+        "accept": "Two failures in nine stay confirmed while the Linux identity is withdrawn. The Mac identity stays supported. A replayed edit has one effect.",
+        "reject": "A stale revision, revoked grant, changed parent or other tenant cannot recover an old claim or disclose hidden data.",
+        "report": "Report revisions, gaps, framed bytes and committed effects using synthetic records. Keep private keys, paths and customer evidence out of diagnostic output.",
+        "task": "Run the two-process Build 84 fixture. Check count confirmation before detail, then replay the Linux correction. For edits run the separate duplicate operation example."
+      },
+      "format": "fjell.agent/1",
+      "id": "python-sync",
+      "integration": {
+        "approach": "Keep edit receipts in the authority. For peer reads bind one live grant per replica, pin committed revisions, exchange bounded snapshots and read the exact required cut.",
+        "discovery": "In a wheel use the package's guides directory. In a source checkout start at the repository root. Verify the distribution with importlib.metadata before importing application code.",
+        "surface": [
+          "start",
+          "checkout",
+          "edit",
+          "reconcile",
+          "fjell_sync.peer.Replica",
+          "fjell_sync.transport.Channel",
+          "fjell_sync.transport.Offer",
+          "fjell_sync.transport.Source"
+        ]
+      },
+      "language": "python",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "python-schema",
+        "python-cache",
+        "python-time"
+      ],
+      "role": "sync",
+      "title": "Offline edits and peer reads"
+    },
+    "sourceRevision": "1326dee37323bbfff2b78935e500c73cffadbc53",
+    "sourceHashes": {
+      "AGENTS.md": "fc72e3ba3641ec7194b5f21120a615842f23589382e8fd7b50e599811d1920db",
+      "FJELL_AGENT.json": "20679a044de96792533eb93a1841c0b87951ceeac764ccb7848f7e3ba605173a",
+      "agent/SKILL.md": "bcae142fcef80566f750837158de4bfb37a62aedd9d99ebc73685e460022f4f3",
+      "agent/verify.md": "4dbe085e359fd2a25e6573bd097b1de490da960d95630059430daf6d8b95d2d7",
+      "agent/api.md": "589efd7119bf813dc346daecf202eea2506fcad526d40047d3b80b0a342f849c",
+      "agent/use.md": "38f1bb460d61f82b3337f32cfec3c02fe7d94bb941f9fc8b460170b6e6330c53"
+    }
+  },
+  "read-provider": {
+    "api": {
+      "cases": [
+        {
+          "line": 43,
+          "name": "authorization is fresh on every page, including cache hits"
+        },
+        {
+          "line": 93,
+          "name": "bounded continuation retention, restart, revision change and dispute"
+        },
+        {
+          "line": 111,
+          "name": "typed nested parents, numeric and string zero"
+        },
+        {
+          "line": 127,
+          "name": "malformed data is rejected atomically and input mutations cannot alter state"
+        }
+      ],
+      "public": [
+        {
+          "kind": "declaration",
+          "line": 222,
+          "path": "src/index.ts",
+          "sha256": "9ee0d1b9fad0be65b2d7d0899f19554cfd1d18b747d47539be27fd63e90790f2",
+          "symbol": "createProvider",
+          "text": "export function createProvider(options: Options) {"
+        },
+        {
+          "kind": "declaration",
+          "line": 263,
+          "path": "src/index.ts",
+          "sha256": "9ee0d1b9fad0be65b2d7d0899f19554cfd1d18b747d47539be27fd63e90790f2",
+          "symbol": "accept",
+          "text": "function accept(issuer: string, batch: readonly Snapshot[]) {"
+        },
+        {
+          "kind": "declaration",
+          "line": 279,
+          "path": "src/index.ts",
+          "sha256": "9ee0d1b9fad0be65b2d7d0899f19554cfd1d18b747d47539be27fd63e90790f2",
+          "symbol": "read",
+          "text": "function read("
+        },
+        {
+          "kind": "declaration",
+          "line": 339,
+          "path": "src/index.ts",
+          "sha256": "9ee0d1b9fad0be65b2d7d0899f19554cfd1d18b747d47539be27fd63e90790f2",
+          "symbol": "disableOptimization",
+          "text": "disableOptimization() {"
+        },
+        {
+          "kind": "declaration",
+          "line": 343,
+          "path": "src/index.ts",
+          "sha256": "9ee0d1b9fad0be65b2d7d0899f19554cfd1d18b747d47539be27fd63e90790f2",
+          "symbol": "close",
+          "text": "close() {"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/read-provider/tar.gz/555472e3fe95b4f71dab02a5a5dfe075641da317",
+      "check": "https://github.com/fjellgrunn/read-provider/actions/runs/51872671552",
+      "revision": "555472e3fe95b4f71dab02a5a5dfe075641da317",
+      "sha256": "b1bb044869e60ba79d2c27570d4e2e85d3044ff767160319bac982aa160e853c"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "The trusted host authenticates grant, source and record visibility.",
+        "skip": "Overlapping partitions cannot be added safely.",
+        "when": "Read disjoint failure snapshots at an exact per-owner cut."
+      },
+      "distribution": {
+        "channel": "source",
+        "entry": "AGENTS.md",
+        "name": "@fjell/read-provider",
+        "version": "0.1.0"
+      },
+      "evidence": {
+        "path": "tests/provider.test.mjs",
+        "referenceVersion": "0.1.0",
+        "repository": "https://github.com/fjellgrunn/read-provider",
+        "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+        "revision": "d5442e5d793f623124597104397ee8de70ad830d",
+        "sha256": "c95f5600ccab5e903d4e2a412a99b027294fd22affb3f60d31fe0fa044f63710",
+        "sourceCommands": [
+          "npm ci --ignore-scripts",
+          "npm test",
+          "npm run example"
+        ],
+        "url": "https://github.com/fjellgrunn/read-provider/blob/d5442e5d793f623124597104397ee8de70ad830d/tests/provider.test.mjs"
+      },
+      "exercise": {
+        "accept": "Retain Mac detail and withdraw Linux detail.",
+        "reject": "Reject a stale identity restored by replay.",
+        "report": "Compare both complete answers and the first differing owner.",
+        "task": "Advance Linux to count only revision three."
+      },
+      "format": "fjell.agent/1",
+      "id": "read-provider",
+      "integration": {
+        "approach": "Check the current grant for every page. Replay the fixture through both cache modes.",
+        "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition.",
+        "surface": [
+          "createProvider",
+          "accept",
+          "read",
+          "disableOptimization",
+          "close"
+        ]
+      },
+      "language": "typescript",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "specification",
+        "conformance",
+        "lib-sequelize"
+      ],
+      "role": "read-provider",
+      "title": "Authorized owner cuts"
+    },
+    "sourceRevision": "555472e3fe95b4f71dab02a5a5dfe075641da317",
+    "sourceHashes": {
+      "AGENTS.md": "9a2aa612ce48433ae5a55308905f4a6bd0745ebd4ff6cb4652b30b93c7082b8a",
+      "FJELL_AGENT.json": "6192406d79a9bb8275c42da60d35c9a2c4f1efbc4a45f2705b9a7ceba2e22c91",
+      "agent/SKILL.md": "670585f4d5bf694293c8c9fa75b0f36f3c6a67e76dec6e178f97be5747605ac4",
+      "agent/verify.md": "711571ef351fcba1da6211261ae818ae69796659320c85d27aa387c73bda5a14",
+      "agent/api.md": "8fe010e843278cb4cc26e8d4eba843b7c1182dce2f23441ea18aaf2450efc855",
+      "agent/use.md": "a486311931d55eed338b0601635bc4f35e7387ceea12e66e3729da043260e6b0"
+    }
+  },
+  "rust-sync": {
+    "api": {
+      "cases": [
+        {
+          "line": 24,
+          "name": "newer_count_with_same_value_withdraws_old_ids"
+        },
+        {
+          "line": 52,
+          "name": "exact_fixture_all_steps_counts_and_identities"
+        },
+        {
+          "line": 125,
+          "name": "all_1024_two_way_partitions_and_reordered_retries_converge"
+        },
+        {
+          "line": 166,
+          "name": "inconsistent_count_total_or_list_is_sticky_across_forwarding"
+        }
+      ],
+      "public": [
+        {
+          "kind": "declaration",
+          "line": 76,
+          "path": "src/lib.rs",
+          "sha256": "52e12cf6b46f5f99772ab175252779cf4550e2ad8c28eba261bf026bfbcbedc1",
+          "symbol": "start",
+          "text": "pub fn start(d: &Domain, scope: &str, raw: &V) -> Result<V> {"
+        },
+        {
+          "kind": "declaration",
+          "line": 207,
+          "path": "src/lib.rs",
+          "sha256": "52e12cf6b46f5f99772ab175252779cf4550e2ad8c28eba261bf026bfbcbedc1",
+          "symbol": "checkout",
+          "text": "pub fn checkout(d: &Domain, s: &V, g: &V) -> Result<V> {"
+        },
+        {
+          "kind": "declaration",
+          "line": 215,
+          "path": "src/lib.rs",
+          "sha256": "52e12cf6b46f5f99772ab175252779cf4550e2ad8c28eba261bf026bfbcbedc1",
+          "symbol": "edit",
+          "text": "pub fn edit(copy: &V, op: &str, changes: &V) -> Result<V> {"
+        },
+        {
+          "kind": "declaration",
+          "line": 236,
+          "path": "src/lib.rs",
+          "sha256": "52e12cf6b46f5f99772ab175252779cf4550e2ad8c28eba261bf026bfbcbedc1",
+          "symbol": "reconcile",
+          "text": "pub fn reconcile(d: &Domain, s: &V, request: &V, g: &V, at: &str) -> Result<V> {"
+        },
+        {
+          "kind": "declaration",
+          "line": 185,
+          "path": "src/read1.rs",
+          "sha256": "a3d1079f53558cb97275311593eb48eda5261a9975448ca6e30e01b03bc4ba9a",
+          "symbol": "read1::Provider::new",
+          "text": "pub fn new("
+        },
+        {
+          "kind": "declaration",
+          "line": 219,
+          "path": "src/read1.rs",
+          "sha256": "a3d1079f53558cb97275311593eb48eda5261a9975448ca6e30e01b03bc4ba9a",
+          "symbol": "read1::Provider::accept",
+          "text": "pub fn accept(&mut self, issuer: &str, batch: &[Value]) -> Result<()> {"
+        },
+        {
+          "kind": "declaration",
+          "line": 242,
+          "path": "src/read1.rs",
+          "sha256": "a3d1079f53558cb97275311593eb48eda5261a9975448ca6e30e01b03bc4ba9a",
+          "symbol": "read1::Provider::merge",
+          "text": "pub fn merge(&mut self, other: &Provider<'_>) -> Result<()> {"
+        },
+        {
+          "kind": "declaration",
+          "line": 265,
+          "path": "src/read1.rs",
+          "sha256": "a3d1079f53558cb97275311593eb48eda5261a9975448ca6e30e01b03bc4ba9a",
+          "symbol": "read1::Provider::read",
+          "text": "pub fn read("
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/rust-sync/tar.gz/e396abf186c2644e628a183c79c27419ca9fb3ed",
+      "check": "https://github.com/fjellgrunn/rust-sync/actions/runs/51874394254",
+      "revision": "e396abf186c2644e628a183c79c27419ca9fb3ed",
+      "sha256": "2c8d16e0188f712dd496160fb0eeed060d81e7850508a4dfee92175b8f74e424"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "The host authenticates each issuer, rechecks live permissions, persists receipts and restores trusted snapshots after restart.",
+        "skip": "An always-online form with an atomic conditional write and no offline queue can use the store's native revision check.",
+        "when": "Reconcile an offline edit or ask which failures are confirmed across disjoint owner snapshots."
+      },
+      "distribution": {
+        "channel": "source",
+        "entry": "AGENTS.md",
+        "name": "fjell-sync",
+        "version": "0.2.0"
+      },
+      "evidence": {
+        "path": "tests/cut.rs",
+        "referenceVersion": "0.2.0",
+        "repository": "https://github.com/fjellgrunn/rust-sync",
+        "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently.",
+        "revision": "a44bfa702567fe746c7b7b89f079ba32b4ea63e7",
+        "sha256": "151e8e3bf3fe59380020393c74a29b01232f8d00f402a854e478bfbf151c34ff",
+        "sourceCommands": [
+          "cargo test --locked --all-targets",
+          "cargo run --locked --example read1 < fixtures/build-84.json"
+        ],
+        "url": "https://github.com/fjellgrunn/rust-sync/blob/a44bfa702567fe746c7b7b89f079ba32b4ea63e7/tests/cut.rs"
+      },
+      "exercise": {
+        "accept": "Linux r3 withdraws Linux 1 while retaining Mac 2. The count stays two. A repeated edit preserves the first accepted outcome.",
+        "reject": "Revoke the grant before continuing a read or replaying an edit. Do not return protected metadata or apply a second change.",
+        "report": "Report revisions, confirmed counts, gaps, withdrawals and the number of committed effects. Use synthetic data.",
+        "task": "Replay the seven synthetic Build 84 cuts. Also retry an identified offline edit."
+      },
+      "format": "fjell.agent/1",
+      "id": "rust-sync",
+      "integration": {
+        "approach": "Use the updated authority returned by reconciliation. Test a valid replay, reused ID with changed intent and an unauthorized attempt. Keep persistence outside the deterministic state transition. Bind each reader to one grant, use exact owner revisions and invalidate dependent claims when support changes.",
+        "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features.",
+        "surface": [
+          "start",
+          "checkout",
+          "edit",
+          "reconcile",
+          "read1::Provider::new",
+          "read1::Provider::accept",
+          "read1::Provider::merge",
+          "read1::Provider::read"
+        ]
+      },
+      "language": "rust",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "rust-schema",
+        "rust-cache",
+        "rust-time"
+      ],
+      "role": "sync",
+      "title": "Offline edits and exact owner cuts"
+    },
+    "sourceRevision": "e396abf186c2644e628a183c79c27419ca9fb3ed",
+    "sourceHashes": {
+      "AGENTS.md": "389e69e3947dfa86c0c33e06d92bce2ed2dcbdd0d7f6a3238a07eb40e4f36a27",
+      "FJELL_AGENT.json": "d3ac950843f3f43e2b2230d5ecabe6a3c1c79cf87e5224029131491e48a47112",
+      "agent/SKILL.md": "ee29df48c1b0543372e614f2c931df9d16c6b928190ab48e1f61785ba8cd15ca",
+      "agent/verify.md": "3a93a1dc6da4e43e3020dedb8a9ed935889c79de7a80152ff93dc97d5cdd4fcd",
+      "agent/api.md": "b9b546d7be6e8b3dc93d8a2ca46169490044442f737cfdd53345439a74473f6b",
+      "agent/use.md": "d47fd00912a181cbc5ed358edc1ac75020ab2c42b93b0233f6acc4018ce9b828"
+    }
+  },
+  "sync": {
+    "api": {
+      "cases": [
+        {
+          "line": 16,
+          "name": "portable offline series includes replay, stale edits, opt-in merge, ABA and no-op"
+        },
+        {
+          "line": 44,
+          "name": "replay after later changes returns the original outcome without another write"
+        },
+        {
+          "line": 70,
+          "name": "untrusted envelope, unauthorized field, lifecycle and server clock"
+        },
+        {
+          "line": 108,
+          "name": "explicit guard couples balance and currency without exposing category"
+        }
+      ],
+      "public": [
+        {
+          "kind": "declaration",
+          "line": 97,
+          "path": "src/index.ts",
+          "sha256": "77918915f530febcdc4b7837e995705d8ff9248c31a120d04e01c5132fa6c405",
+          "symbol": "start",
+          "text": "export function start(d: Domain, scope: string, raw: unknown): State {"
+        },
+        {
+          "kind": "declaration",
+          "line": 233,
+          "path": "src/index.ts",
+          "sha256": "77918915f530febcdc4b7837e995705d8ff9248c31a120d04e01c5132fa6c405",
+          "symbol": "checkout",
+          "text": "export function checkout(d: Domain, s: State, g: Grant): Checkout {"
+        },
+        {
+          "kind": "declaration",
+          "line": 243,
+          "path": "src/index.ts",
+          "sha256": "77918915f530febcdc4b7837e995705d8ff9248c31a120d04e01c5132fa6c405",
+          "symbol": "edit",
+          "text": "export function edit(copy: Checkout, id: string, changes: Change): Edit {"
+        },
+        {
+          "kind": "declaration",
+          "line": 278,
+          "path": "src/index.ts",
+          "sha256": "77918915f530febcdc4b7837e995705d8ff9248c31a120d04e01c5132fa6c405",
+          "symbol": "reconcile",
+          "text": "export function reconcile("
+        },
+        {
+          "kind": "declaration",
+          "line": 110,
+          "path": "src/cut.ts",
+          "sha256": "84fb73f49f2a341f65d921c76943a5d427cde046fc89d3077e4080d858558a6d",
+          "symbol": "failedTests",
+          "text": "export function failedTests(request: unknown): Answer {"
+        },
+        {
+          "kind": "declaration",
+          "line": 93,
+          "path": "src/cut.ts",
+          "sha256": "84fb73f49f2a341f65d921c76943a5d427cde046fc89d3077e4080d858558a6d",
+          "symbol": "frontier",
+          "text": "export function frontier(messages: unknown): Snapshot[] {"
+        }
+      ]
+    },
+    "checkout": {
+      "archive": "https://codeload.github.com/fjellgrunn/sync/tar.gz/2f22fc32a3efea0cecf28b435beabc3c35fe979c",
+      "check": "https://github.com/fjellgrunn/sync/actions/runs/51872598527",
+      "revision": "2f22fc32a3efea0cecf28b435beabc3c35fe979c",
+      "sha256": "a7062ac817436a4a0893b956d6359a9bd5cd43322ac8896785b5c3112e99e52c"
+    },
+    "contract": {
+      "decision": {
+        "boundary": "Persist the outcome and record consistently in the host. An in-memory replay test cannot establish crash recovery across process restarts.",
+        "skip": "An always-online form with an atomic conditional write and no offline queue can use the store's native revision check.",
+        "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current."
+      },
+      "distribution": {
+        "channel": "source",
+        "entry": "AGENTS.md",
+        "name": "@fjell/sync",
+        "version": "0.2.0"
+      },
+      "evidence": {
+        "path": "tests/reconcile.test.mjs",
+        "referenceVersion": "0.2.0",
+        "repository": "https://github.com/fjellgrunn/sync",
+        "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+        "revision": "d539e65c65d823cfba84e0256b13121c1e1523e4",
+        "sha256": "a38adf07e692fa0a5d9b58dba1877a228fd750bed8d84f6160a29e91db14ab25",
+        "sourceCommands": [
+          "npm ci",
+          "npm test"
+        ],
+        "url": "https://github.com/fjellgrunn/sync/blob/d539e65c65d823cfba84e0256b13121c1e1523e4/tests/reconcile.test.mjs"
+      },
+      "exercise": {
+        "accept": "The repeated operation preserves the first accepted result without applying a second mutation. The authority chooses the revision.",
+        "reject": "Revoke the grant before delivery or advance the authoritative revision. A stale or disallowed change must not overwrite the newer value.",
+        "report": "Show operation IDs, base and result revisions, and the number of committed effects. Keep actual user payloads out of the report.",
+        "task": "Check out a permitted view. Queue one identified edit. Deliver it twice to the authority, then replay a different edit from the original base."
+      },
+      "format": "fjell.agent/1",
+      "id": "sync",
+      "integration": {
+        "approach": "Keep authority state on the trusted side and give the device only its issued checkout. Submit one identified edit. Store the returned state and replay the operation against that state.",
+        "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition.",
+        "surface": [
+          "start",
+          "checkout",
+          "edit",
+          "reconcile",
+          "failedTests",
+          "frontier"
+        ]
+      },
+      "language": "typescript",
+      "permissions": {
+        "exampleData": "synthetic",
+        "externalWrites": false,
+        "instructions": "advisory",
+        "productionData": false
+      },
+      "reading": {
+        "api": "agent/api.md",
+        "integration": "agent/use.md",
+        "test": "agent/verify.md",
+        "workflow": "agent/SKILL.md"
+      },
+      "related": [
+        "schema",
+        "cache",
+        "time"
+      ],
+      "role": "sync",
+      "title": "Offline edits"
+    },
+    "sourceRevision": "2f22fc32a3efea0cecf28b435beabc3c35fe979c",
+    "sourceHashes": {
+      "AGENTS.md": "3ec6429cdf4876854e490bd10493d8656fdd95f7aea08f61721200eeaafcc361",
+      "FJELL_AGENT.json": "fdcf450689c993028a6f4eb22a2bf120b531941c19a93df57c69a3e702e3b213",
+      "agent/SKILL.md": "6bd6349967d0505d90e606bbdc015b3bd3663c6f52d7ff0a1cedb3597c684bdc",
+      "agent/verify.md": "e374d5a2ea10e332276f06f55738308d1a66e19883252d4f679b42ca61c86c84",
+      "agent/api.md": "4e0ea662d2ad2162595693b900f82ecbf4767cbe2fd24ef19c0fc3722ac84806",
+      "agent/use.md": "768fcd0483a7ff02fc4629a3bed55c0cfb7199ee74a3a3ebab34b485a28143e4"
+    }
+  }
+}

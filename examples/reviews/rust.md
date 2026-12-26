@@ -18,7 +18,7 @@ After the object, explain each assumption, give an assertion for each claim and 
 
 The sample contains entry 0 for A with 1250 cents. On successive reads of that key, `Changing` returns the original Item and then a 1300-cent replacement. The destination is a new in-memory SQLite database.
 
-[`transfer.rs`, lines 2–7](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L2-L7)
+[`transfer.rs`, lines 2–7](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L2-L7)
 
 ```rust
 use fjell_core::{Reader, Store, copy_verified};
@@ -29,7 +29,7 @@ use rusqlite::Connection;
 use serde_json::json;
 ```
 
-[`transfer.rs`, lines 10–25](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L10-L25)
+[`transfer.rs`, lines 10–25](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L10-L25)
 
 ```rust
 struct Changing {
@@ -50,7 +50,7 @@ impl Reader for Changing {
 }
 ```
 
-[`transfer.rs`, lines 33–45](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L33-L45)
+[`transfer.rs`, lines 33–45](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L33-L45)
 
 ```rust
     let mut source = MemoryStore::from_items(&rows)?;
@@ -68,7 +68,7 @@ impl Reader for Changing {
     SqliteStore(&db).initialize()?;
 ```
 
-[`transfer.rs`, lines 48–51](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L48-L51)
+[`transfer.rs`, lines 48–51](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L48-L51)
 
 ```rust
     let trial = db.transaction()?;
@@ -79,7 +79,7 @@ impl Reader for Changing {
 
 ## Pinned public interfaces
 
-These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/Cargo.lock). The excerpts above omit the answer checks and some setup.
+These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/Cargo.lock). The excerpts above omit the answer checks and some setup.
 
 **fjell-core 0.1.0-alpha.1 at [a602d1ae9855](https://github.com/fjellgrunn/rust-core/tree/a602d1ae9855724473ce6608e3fe611f3bc51943)** · `Reader`, `Collection`, `Store`, `copy_verified`
 
@@ -91,4 +91,4 @@ Guide ID `rust-lib-sql`. [Reference check](https://github.com/fjellgrunn/rust-li
 
 After the prediction, compare it with [the worked explanation](https://getfjell.com/library/html/rust.html#task-29).
 
-Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/LICENSE).
+Example code excerpted from [Fjell Field Library v0.4.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/LICENSE).

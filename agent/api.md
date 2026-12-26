@@ -1,6 +1,6 @@
 # Guide reader interfaces
 
-The [index](../index.json) describes the available packages. The [reader's own contract](../FJELL_AGENT.json) stays outside that index. This lets an application search 96 Fjell components without selecting the search tool as an application dependency.
+The [index](../index.json) describes the available packages. The [reader's own contract](../FJELL_AGENT.json) stays outside that index. This lets an application search 102 Fjell components without selecting the search tool as an application dependency.
 
 | Input | Interface | Output |
 | --- | --- | --- |

@@ -153,7 +153,7 @@ After the object, explain each assumption, give an assertion for each claim and 
 
 The store is new and isolated. A record has its key, event timestamps, cents and a fixed memo. The calls use a real filesystem adapter in a temporary directory.
 
-[`lookup.ts`, lines 12–21](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/lookup.ts#L12-L21)
+[`lookup.ts`, lines 12–21](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/lookup.ts#L12-L21)
 
 ```typescript
 export function entry(
@@ -168,7 +168,7 @@ export function entry(
 }
 ```
 
-[`storage.ts`, lines 35–40](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/storage.ts#L35-L40)
+[`storage.ts`, lines 35–40](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/storage.ts#L35-L40)
 
 ```typescript
   const library = createContainedFilesystemLibrary&lt;
@@ -179,7 +179,7 @@ export function entry(
   const store = library.operations;
 ```
 
-[`storage.ts`, lines 44–47](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/storage.ts#L44-L47)
+[`storage.ts`, lines 44–47](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/storage.ts#L44-L47)
 
 ```typescript
   const a: EntryKey = entry(&quot;A&quot;, 0);
@@ -190,7 +190,7 @@ export function entry(
 
 ## Pinned public interfaces
 
-These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/package-lock.json). The excerpts above omit the answer checks and some setup.
+These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/package-lock.json). The excerpts above omit the answer checks and some setup.
 
 **[@fjell/types 5.0.0](https://www.npmjs.com/package/@fjell/types/v/5.0.0)** · `PriKey`, `ComKey`, `Item`, `isPriKey`, `isComKey`
 
@@ -202,7 +202,7 @@ Guide ID `lib-fs`. [Reference check](https://github.com/fjellgrunn/lib-fs/blob/0
 
 After the prediction, compare it with [the worked explanation](https://getfjell.com/library/html/node.html#task-7).
 
-Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/LICENSE).
+Example code excerpted from [Fjell Field Library v0.4.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/LICENSE).
 </pre>
           </details>
         </section>
@@ -228,12 +228,12 @@ Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjel
           <details class="answer"><summary>See observations and run commands</summary>
             <ul class="fields"><li data-field="rejected"><div><strong>Did the create reject?</strong> <code>true</code></div><p>Distinguish creation from an explicit update.</p></li><li data-field="causeCode"><div><strong>Error cause code</strong> <code>&quot;EEXIST&quot;</code></div><p>Inspect the nested cause. A permissions error could also reject.</p></li><li data-field="aCents"><div><strong>A after the call</strong> <code>1250</code></div><p>Read entry zero under A. The original record survives.</p></li><li data-field="bCents"><div><strong>B after the call</strong> <code>900</code></div><p>Read the same local number under B to catch an incomplete key.</p></li></ul>
             <p>The duplicate is a different payload at an existing key. A retry with an identical payload is a separate case. To prove restart behavior, close the first process, keep the directory and read both keys from another process.</p>
-            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.3.0">books v0.3.0 checkout</a> with Node.js 22.14+ or 24 and npm</p>
+            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.4.0">books v0.4.0 checkout</a> with Node.js 22.14+ or 24 and npm</p>
             <pre tabindex="0" aria-label="Commands for Node.js"><code>cd examples/node
 npm ci
 npm run storage --silent</code></pre>
             <p>Review the commands first. Installation may need a network connection.</p>
-            <div class="links"><a href="https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/node/storage.ts#L43-L64">Read the assertions</a>
+            <div class="links"><a href="https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/node/storage.ts#L43-L64">Read the assertions</a>
             <a href="https://getfjell.com/library/html/node.html#task-7">Open the lesson</a></div>
           </details>
         </section>
@@ -276,7 +276,7 @@ After the object, explain each assumption, give an assertion for each claim and 
 
 The sample contains entry 0 for A with 1250 cents and entry 0 for B with 900 cents. The library takes a store and a write policy. The test double records every attempted replacement before delegating.
 
-[`policy.py`, lines 12–24](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L12-L24)
+[`policy.py`, lines 12–24](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L12-L24)
 
 ```python
 ACCOUNT = Key(&quot;account&quot;, &quot;A&quot;)
@@ -294,7 +294,7 @@ def candidate(row: Item, cents: int) -&gt; Item:
     return Item(value)
 ```
 
-[`policy.py`, lines 28–38](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L28-L38)
+[`policy.py`, lines 28–38](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L28-L38)
 
 ```python
 def may_replace(before, after):
@@ -310,7 +310,7 @@ def may_replace(before, after):
     return candidate(before, cents) == after
 ```
 
-[`policy.py`, lines 44–51](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L44-L51)
+[`policy.py`, lines 44–51](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L44-L51)
 
 ```python
 class Observed(MemoryStore):
@@ -323,7 +323,7 @@ class Observed(MemoryStore):
         super().replace(expected, replacement)
 ```
 
-[`policy.py`, lines 62–67](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L62-L67)
+[`policy.py`, lines 62–67](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L62-L67)
 
 ```python
 def main():
@@ -336,7 +336,7 @@ def main():
 
 ## Pinned public interfaces
 
-These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/first.txt). The excerpts above omit the answer checks and some setup.
+These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/first.txt). The excerpts above omit the answer checks and some setup.
 
 **fjell-types 0.1.0a1 at [deb16285d7f5](https://github.com/fjellgrunn/python-types/tree/deb16285d7f57ea5e4dc99bd98cae6e60ede4511)** · `Key`, `Location`, `Item`, `loads`, `dumps`
 
@@ -348,7 +348,7 @@ Guide ID `python-lib`. [Reference check](https://github.com/fjellgrunn/python-li
 
 After the prediction, compare it with [the worked explanation](https://getfjell.com/library/html/python.html#task-20).
 
-Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/LICENSE).
+Example code excerpted from [Fjell Field Library v0.4.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/LICENSE).
 </pre>
           </details>
         </section>
@@ -376,13 +376,13 @@ Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjel
           <details class="answer"><summary>See observations and run commands</summary>
             <ul class="fields"><li data-field="memoWrites"><div><strong>Write attempts with a new memo</strong> <code>0</code></div><p>The policy reconstructs an allowed edit. It cannot reproduce a changed memo.</p></li><li data-field="otherWrites"><div><strong>Write attempts for B</strong> <code>0</code></div><p>The grant covers only entries whose parent is account A.</p></li><li data-field="zeroWrites"><div><strong>Write attempts setting A to zero</strong> <code>1</code></div><p>Zero is an allowed integer amount. Check the attempt as well as the final value.</p></li><li data-field="aCents"><div><strong>A after the zero edit</strong> <code>0</code></div><p>Read A after submitting the permitted replacement.</p></li><li data-field="bCents"><div><strong>B after the zero edit</strong> <code>900</code></div><p>Check the unchanged account independently.</p></li><li data-field="boolAllowed"><div><strong>Would the policy accept a Boolean?</strong> <code>false</code></div><p>An exact type check distinguishes False from the integer 0. This is an extra check at the policy boundary.</p></li></ul>
             <p>For each refusal the trace is empty and A and B retain 1250 and 900 cents. Unchanged balances alone could hide a write that was undone. The program also exercises several refusals in sequence. The fresh trials and the Boolean question extend that test.</p>
-            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.3.0">books v0.3.0 checkout</a> with Python 3.11–3.14, Git and a POSIX shell</p>
+            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.4.0">books v0.4.0 checkout</a> with Python 3.11–3.14, Git and a POSIX shell</p>
             <pre tabindex="0" aria-label="Commands for Python"><code>cd examples/python
 python3 -m venv .venv
 .venv/bin/python -m pip install -r first.txt
 .venv/bin/python policy.py</code></pre>
             <p>Review the commands first. Installation may need a network connection.</p>
-            <div class="links"><a href="https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L28-L83">Read the assertions</a>
+            <div class="links"><a href="https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L28-L83">Read the assertions</a>
             <a href="https://getfjell.com/library/html/python.html#task-20">Open the lesson</a></div>
           </details>
         </section>
@@ -425,7 +425,7 @@ After the object, explain each assumption, give an assertion for each claim and 
 
 The sample contains entry 0 for A with 1250 cents. On successive reads of that key, `Changing` returns the original Item and then a 1300-cent replacement. The destination is a new in-memory SQLite database.
 
-[`transfer.rs`, lines 2–7](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L2-L7)
+[`transfer.rs`, lines 2–7](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L2-L7)
 
 ```rust
 use fjell_core::{Reader, Store, copy_verified};
@@ -436,7 +436,7 @@ use rusqlite::Connection;
 use serde_json::json;
 ```
 
-[`transfer.rs`, lines 10–25](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L10-L25)
+[`transfer.rs`, lines 10–25](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L10-L25)
 
 ```rust
 struct Changing {
@@ -457,7 +457,7 @@ impl Reader for Changing {
 }
 ```
 
-[`transfer.rs`, lines 33–45](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L33-L45)
+[`transfer.rs`, lines 33–45](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L33-L45)
 
 ```rust
     let mut source = MemoryStore::from_items(&amp;rows)?;
@@ -475,7 +475,7 @@ impl Reader for Changing {
     SqliteStore(&amp;db).initialize()?;
 ```
 
-[`transfer.rs`, lines 48–51](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L48-L51)
+[`transfer.rs`, lines 48–51](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L48-L51)
 
 ```rust
     let trial = db.transaction()?;
@@ -486,7 +486,7 @@ impl Reader for Changing {
 
 ## Pinned public interfaces
 
-These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/Cargo.lock). The excerpts above omit the answer checks and some setup.
+These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/Cargo.lock). The excerpts above omit the answer checks and some setup.
 
 **fjell-core 0.1.0-alpha.1 at [a602d1ae9855](https://github.com/fjellgrunn/rust-core/tree/a602d1ae9855724473ce6608e3fe611f3bc51943)** · `Reader`, `Collection`, `Store`, `copy_verified`
 
@@ -498,7 +498,7 @@ Guide ID `rust-lib-sql`. [Reference check](https://github.com/fjellgrunn/rust-li
 
 After the prediction, compare it with [the worked explanation](https://getfjell.com/library/html/rust.html#task-29).
 
-Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/LICENSE).
+Example code excerpted from [Fjell Field Library v0.4.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/LICENSE).
 </pre>
           </details>
         </section>
@@ -524,11 +524,11 @@ Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjel
           <details class="answer"><summary>See observations and run commands</summary>
             <ul class="fields"><li data-field="error"><div><strong>Error variant</strong> <code>&quot;Conflict&quot;</code></div><p>The two source reads disagree. The full result is Err(Error::Conflict).</p></li><li data-field="stagedCents"><div><strong>Inside the transaction</strong> <code>1250</code></div><p>The first value was written before the second source read exposed the conflict.</p></li><li data-field="afterCents"><div><strong>After explicit rollback</strong> <code>null</code></div><p>A second read on the same connection finds no destination record. Missing differs from zero.</p></li><li data-field="automaticRollback"><div><strong>Did the copy function roll back?</strong> <code>false</code></div><p>The transaction is still open when the error is returned. The caller explicitly rolls it back.</p></li></ul>
             <p>Check the error and both reads separately. This establishes the behavior of the tested SQLite path. A PostgreSQL claim needs its own driver, transaction and independent connection test.</p>
-            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.3.0">books v0.3.0 checkout</a> with Rust 1.89+, Git and a C toolchain for bundled SQLite</p>
+            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.4.0">books v0.4.0 checkout</a> with Rust 1.89+, Git and a C toolchain for bundled SQLite</p>
             <pre tabindex="0" aria-label="Commands for Rust"><code>cd examples/rust
 cargo run --locked --bin transfer</code></pre>
             <p>Review the commands first. Installation may need a network connection.</p>
-            <div class="links"><a href="https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/rust/src/bin/transfer.rs#L33-L58">Read the assertions</a>
+            <div class="links"><a href="https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/rust/src/bin/transfer.rs#L33-L58">Read the assertions</a>
             <a href="https://getfjell.com/library/html/rust.html#task-29">Open the lesson</a></div>
           </details>
         </section>

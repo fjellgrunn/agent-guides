@@ -1,0 +1,66 @@
+{
+  "decision": {
+    "boundary": "The trusted host authenticates grant, source and record visibility.",
+    "skip": "Overlapping partitions cannot be added safely.",
+    "when": "Read disjoint failure snapshots at an exact per-owner cut."
+  },
+  "distribution": {
+    "channel": "source",
+    "entry": "AGENTS.md",
+    "name": "@fjell/read-provider",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "path": "tests/provider.test.mjs",
+    "referenceVersion": "0.1.0",
+    "repository": "https://github.com/fjellgrunn/read-provider",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "revision": "d5442e5d793f623124597104397ee8de70ad830d",
+    "sha256": "c95f5600ccab5e903d4e2a412a99b027294fd22affb3f60d31fe0fa044f63710",
+    "sourceCommands": [
+      "npm ci --ignore-scripts",
+      "npm test",
+      "npm run example"
+    ],
+    "url": "https://github.com/fjellgrunn/read-provider/blob/d5442e5d793f623124597104397ee8de70ad830d/tests/provider.test.mjs"
+  },
+  "exercise": {
+    "accept": "Retain Mac detail and withdraw Linux detail.",
+    "reject": "Reject a stale identity restored by replay.",
+    "report": "Compare both complete answers and the first differing owner.",
+    "task": "Advance Linux to count only revision three."
+  },
+  "format": "fjell.agent/1",
+  "id": "read-provider",
+  "integration": {
+    "approach": "Check the current grant for every page. Replay the fixture through both cache modes.",
+    "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition.",
+    "surface": [
+      "createProvider",
+      "accept",
+      "read",
+      "disableOptimization",
+      "close"
+    ]
+  },
+  "language": "typescript",
+  "permissions": {
+    "exampleData": "synthetic",
+    "externalWrites": false,
+    "instructions": "advisory",
+    "productionData": false
+  },
+  "reading": {
+    "api": "agent/api.md",
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md"
+  },
+  "related": [
+    "specification",
+    "conformance",
+    "lib-sequelize"
+  ],
+  "role": "read-provider",
+  "title": "Authorized owner cuts"
+}

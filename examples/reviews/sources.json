@@ -1,5 +1,5 @@
 {
-  "revision": "6f485563919ce23b40817b0c3712391101a8a1ff",
+  "revision": "5a40230bad15a31914cc28cfb930d5a9ff1cf5e3",
   "sha256": {
     "examples/node/lookup.ts": "dde17443e28c3b62dc9a21ac01b2937136765003e328b8fb579e3c5de192a393",
     "examples/node/package-lock.json": "f5fb03b1804666bc5d7dd9fa42c5105b70e005bee6084ad1524a3b3218bf622e",

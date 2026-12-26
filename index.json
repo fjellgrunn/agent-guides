@@ -2,6 +2,52 @@
   "format": "fjell.agent-index/1",
   "components": [
     {
+      "id": "application-mcp",
+      "title": "Standing build questions",
+      "role": "application-mcp",
+      "language": "typescript",
+      "channel": "source",
+      "entry": "AGENTS.md",
+      "name": "@fjell/application-mcp",
+      "version": "0.1.0",
+      "reference": "356da7466c49b9fce21758c05444d4a3f55dea71",
+      "origin": "https://github.com/fjellgrunn/application-mcp",
+      "when": "An authorized Build 84 client needs a confirmed count, supported failure identities or a redacted excerpt.",
+      "contract": "guides/application-mcp/FJELL_AGENT.json",
+      "surface": [
+        "application",
+        "Session",
+        "Journal",
+        "ask",
+        "refine",
+        "excerpt",
+        "propose",
+        "poll"
+      ],
+      "sourceHashes": {
+        "AGENTS.md": "ca3a4253a904c29111347212ab1a771755da28dc0c25cc4a619040ec80ad723d",
+        "FJELL_AGENT.json": "2d6246eca39ed99a55c10d2d85a0596d180a704c20c753a12b14e5634a1f54cf",
+        "agent/SKILL.md": "0bc51f6ac3de0bb29426d18f6bb512a7b9f13efcb0be2f1e644b5c0da5a26b9a",
+        "agent/verify.md": "bfc77b719021a666c2de898378750bdc7a4ef2ab9d9e8dc2b8e7445f52965f76",
+        "agent/api.md": "591e2c2a0c6052294111b92fcb47e2fc58750ac035c77c4722db8ba0005e03fb",
+        "agent/use.md": "9df8fbd7a1d2f67412da501fa37fcc6328f633436b70824470943ff7eb02b8fd"
+      },
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/application-mcp/tar.gz/248bb79811e70f6bc9dc206aa684f108df05ac17",
+        "check": "https://github.com/fjellgrunn/application-mcp/actions/runs/51876722911",
+        "revision": "248bb79811e70f6bc9dc206aa684f108df05ac17",
+        "sha256": "b30ec95969bd976c474dfcfc3e7d77ccc92ea5b42f4ca95f9a2bebc70b093adc"
+      },
+      "hashes": {
+        "AGENTS.md": "12cdf06983b872f0c9ed39a5c9f522ab611fc6c922d98eefbfbfecfe720f9139",
+        "FJELL_AGENT.json": "225ec3db9bbeb1cf4e43ba5661cca8be9a3f3761316446d5f77784849e9acd5f",
+        "agent/use.md": "63ea408fec68e6b290810ebebc0d941ad833dd6ed1795da9fcc95bc29c933edb",
+        "agent/verify.md": "67bed0061e65ad519ddf184337c560e974a5e4cfa4caeca783bb4fe03e95d8d3",
+        "agent/SKILL.md": "17a4dcced6df679a010074a3961ee235ff71ba6373cbda5687e6147c6f2e4255",
+        "agent/api.md": "e65622b833d6ce18e0b446d63df2cb2302cd6f97340317731838a6901a8bf514"
+      }
+    },
+    {
       "id": "books",
       "title": "Field Library",
       "role": "books",
@@ -378,6 +424,48 @@
       }
     },
     {
+      "id": "example-adaptive",
+      "title": "Adaptive examples",
+      "role": "example-adaptive",
+      "language": "typescript",
+      "channel": "example",
+      "entry": "AGENTS.md",
+      "name": "fjell-adaptive-examples",
+      "version": "0.1.0",
+      "reference": "241bad388b6db024bc3ecf3c546838d606039401",
+      "origin": "https://github.com/fjellgrunn/example-adaptive",
+      "when": "Choose this Node.js lab to reproduce an exact owner read, a scoped PostgreSQL observation, a dry-run decision or a retained-copy rollback.",
+      "contract": "guides/example-adaptive/FJELL_AGENT.json",
+      "surface": [
+        "programs/builds.mjs",
+        "programs/observe.mjs",
+        "programs/plan.mjs",
+        "programs/archive.mjs"
+      ],
+      "sourceHashes": {
+        "AGENTS.md": "469f36224f8c510d0e38333c188d1d0c0a0883392b345d84155eb73765b68fa2",
+        "FJELL_AGENT.json": "e3f61b96bdba9356079e42e9f8e5c652e1971118322f3c63bedd732452a732af",
+        "agent/SKILL.md": "1d8fa4f9f51b4af0422390de2c56d718f15083566c45d7da6e21bc49eeb418e4",
+        "agent/verify.md": "4844478c22e087149eca304773f2dfac26ff2a9d15fd7743cf5b0d82ef04a444",
+        "agent/api.md": "4871715d3d1594c644af96139bc464e7245c41b6dbd8098ddd5f39696fac42b8",
+        "agent/use.md": "13729e229bf3f6bdc0e6693f0ff7e4213fb4c8656c4a1d8039d6708391391f6a"
+      },
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/example-adaptive/tar.gz/f2f97878f9bdf050a2ce9b42c5ed9a9fd0e33436",
+        "check": "https://github.com/fjellgrunn/example-adaptive/actions/runs/51885678978",
+        "revision": "f2f97878f9bdf050a2ce9b42c5ed9a9fd0e33436",
+        "sha256": "b0d2a455e6fd2a1f22c85d8df4b45e773df7b28044cbf63f5124eeb9ca70517a"
+      },
+      "hashes": {
+        "AGENTS.md": "0ba29fc6ae41ea25f9a8533ebf70cf6104d3481e4458325b12f52b0ecf818525",
+        "FJELL_AGENT.json": "8f9cfad5499354346be74ca240a4311cfb7672df83a15a1554af2fd35dceafd2",
+        "agent/use.md": "85fdc47179541da91305b46970f93e3d8f26c53343cee4d1987f4c68a4654e68",
+        "agent/verify.md": "77fbcaef10f2493a6478c0be0fb1ec2d7c8bebc897142378ac0b064911ed6e57",
+        "agent/SKILL.md": "19b36807c9d83dcb51e07172773e14409213f471c1fc3a23a6089835c5ace600",
+        "agent/api.md": "3650e63d44d4bd46d9dc85c32d7d0e1e7052a8ec163c5f27e14dd2faf63c6759"
+      }
+    },
+    {
       "id": "example-crossing",
       "title": "SQL and document comparison",
       "role": "example-crossing",
@@ -481,6 +569,49 @@
           }
         }
       ]
+    },
+    {
+      "id": "example-peer-apps",
+      "title": "Fjell Peer QuickStarts",
+      "role": "example-peer-apps",
+      "language": "general",
+      "channel": "example",
+      "entry": "AGENTS.md",
+      "name": "example-peer-apps",
+      "version": "0.1.0",
+      "reference": "ca3af49a81ccb738eeef3d46dae2d4213a39aedb",
+      "origin": "https://github.com/fjellgrunn/example-peer-apps",
+      "when": "A stable count can hide a changed identity or an unsupported suggestion.",
+      "contract": "guides/example-peer-apps/FJELL_AGENT.json",
+      "surface": [
+        "apps/build-board/board.ts",
+        "apps/offline-reader/reader.py",
+        "apps/history/src/lib.rs",
+        "apps/watch-desk/run.mjs",
+        "apps/team-sheet/lineup.ts"
+      ],
+      "sourceHashes": {
+        "AGENTS.md": "5c2ed698ad936b34ab65d3be283e67dad8cdacc2c89796f00bb121a53ee457bb",
+        "FJELL_AGENT.json": "f223937eb92696565b0b6be573905f1a32570976484168f2383c68571d3f38af",
+        "agent/SKILL.md": "3da8680f1fba0d3aa073642094492b2c2abb4838a6c727bfaf30187f95e5c98f",
+        "agent/verify.md": "721c9a6c4008136224c595e4147bc878a9f7b3766255ea60a62badac63999c9f",
+        "agent/api.md": "4a66301f7d413403c20ec9c2c8f32339b1434f1784632da775a09d5c3b9c1e65",
+        "agent/use.md": "a4bf80b3effbd155b175849bdd888fbbf2fb945215b1cefedd209ee72719ad18"
+      },
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/example-peer-apps/tar.gz/20bb57e53cb0a83f8ddf6f68a1f9cafdec65194c",
+        "check": "https://github.com/fjellgrunn/example-peer-apps/actions/runs/51884599387",
+        "revision": "20bb57e53cb0a83f8ddf6f68a1f9cafdec65194c",
+        "sha256": "d767ac49d3f4c0609b661afa0173db4d62372f9464002f765b38b50fb389ce66"
+      },
+      "hashes": {
+        "AGENTS.md": "d8c954201e871867ce2de79f0034679c4ecb57ab01244bfd5292814c283475ea",
+        "FJELL_AGENT.json": "80987f3ca8c38da5f4f3ed3f1c4b22776aa458c0c5f75bb8fb106f1128d494ca",
+        "agent/use.md": "756dd4e63ffec2b81594f3a2110c7e0ad75b66351527d79d07cf82a16c9cfd98",
+        "agent/verify.md": "8c4d6c465803b34e85242105ce0a83f4a4c475123dcb43d5485ed5276e132a89",
+        "agent/SKILL.md": "6b8ec5bde0b1c369d7717d50c31b043132e3ed7787edd06312173e188048a250",
+        "agent/api.md": "e062988f98bf86ad269bd66eea41d214a2ad45f2355bb3141ff9484e15e4e4cb"
+      }
     },
     {
       "id": "example-rust-react",
@@ -962,26 +1093,53 @@
       "title": "Relational storage",
       "role": "lib-sequelize",
       "language": "typescript",
-      "name": "@fjell/lib-sequelize",
       "channel": "npm",
-      "version": "5.2.1",
       "entry": "AGENTS.md",
-      "reference": "9bde258dbc81aaef18c6a15874601fbca62bc97c",
+      "name": "@fjell/lib-sequelize",
+      "version": "5.3.0",
+      "reference": "2ed5d6004c73378dcdcac2ea83df3263fd66bdbf",
       "origin": "https://github.com/fjellgrunn/lib-sequelize",
       "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.",
       "contract": "guides/lib-sequelize/FJELL_AGENT.json",
       "surface": [
-        "wrapSequelizeInstance"
+        "wrapSequelizeInstance",
+        "createQueryObserver"
       ],
+      "sourceHashes": {
+        "AGENTS.md": "c8a4ffc55441390c49e4b42902f1a70f939f3707c82e9575d358a869205c9218",
+        "FJELL_AGENT.json": "248c208ce74f88c5e22210d684e75a8b449d3ae139027606291b0b5ad9281528",
+        "agent/SKILL.md": "f3ebb252d4dbf625b67a752ad9ab8810f8712f6748177d7ebeb6a8f2c0274dc0",
+        "agent/verify.md": "9bf54e214b02b44f73d4e85b43117cb1bd63abc7d913cb9bef644299cb179cff",
+        "agent/api.md": "d0e317845102d4455f1e584edc7329a9f59b5b418ce95d2d8205f2551be5e87b",
+        "agent/use.md": "05f5594d01d5467c366c6616ed3d53e31ef535414eb0503a70ecc056633039a4"
+      },
       "hashes": {
-        "AGENTS.md": "97e3487cacae66a6dfb969aa325d84c4c5d2b0711f73fcb1d948290f8c612593",
-        "FJELL_AGENT.json": "b9a8bf0fe18f01e6b3473122e04dd0780932b7f158ec43a90986fe6b513782f9",
-        "agent/use.md": "efa30ce697e949453529d5c5e3a6d7652e1ce3e6d738e2d679cf81cb433beb90",
-        "agent/verify.md": "96db2543f04fb9050216423fab281f5badb7127c6304bde0e84ec4b49eb10154",
-        "agent/SKILL.md": "776ab3ced814716c7973b7f1a7a6001514968154fa401c3825e63e442b2d087b",
-        "agent/api.md": "0b26a5c252dd4f36012186e3727ebd32473341f4ab077b07040e1e6c25a3ec95"
+        "AGENTS.md": "19e5f48392911ae4706d87f8c2628c9d14886031220f220cc58351a330788467",
+        "FJELL_AGENT.json": "a9795ba85364d3f65d09e9799a0f366e51c0f234b0319f0ec6625b8b21f7b8c3",
+        "agent/use.md": "c8ef353198b778d77bc3579a19d26c1c7f4c00bcb3691cd1f76c1591d00a585e",
+        "agent/verify.md": "74ac4031f74a0a8ceaa9966cbf997fa8634f2e5184047a5a784e1154f644875f",
+        "agent/SKILL.md": "4902c6a06f5dc60b669ce0ba258a215ec88da3751f120e0bb742e40e02448a2f",
+        "agent/api.md": "4cb8c6b9aff12201dbf97e49a86cf7b8566b37295fb98dce213cdf63ba1c10e6"
       },
       "earlier": [
+        {
+          "version": "5.2.1",
+          "contract": "earlier/lib-sequelize/5.2.1/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "97e3487cacae66a6dfb969aa325d84c4c5d2b0711f73fcb1d948290f8c612593",
+            "FJELL_AGENT.json": "b9a8bf0fe18f01e6b3473122e04dd0780932b7f158ec43a90986fe6b513782f9",
+            "agent/use.md": "efa30ce697e949453529d5c5e3a6d7652e1ce3e6d738e2d679cf81cb433beb90",
+            "agent/verify.md": "96db2543f04fb9050216423fab281f5badb7127c6304bde0e84ec4b49eb10154",
+            "agent/SKILL.md": "776ab3ced814716c7973b7f1a7a6001514968154fa401c3825e63e442b2d087b",
+            "agent/api.md": "0b26a5c252dd4f36012186e3727ebd32473341f4ab077b07040e1e6c25a3ec95"
+          },
+          "reference": "9bde258dbc81aaef18c6a15874601fbca62bc97c",
+          "surface": [
+            "wrapSequelizeInstance"
+          ],
+          "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.",
+          "integrity": "sha512-6oo2WJ9bc3P50whKNPGtmTaFjATNqDvRd5ud/8+VSF8ZUev502hU+2f38TolRMRtSP9ypbQY/eTGuvRQ8H0fOA=="
+        },
         {
           "version": "5.2.0",
           "contract": "earlier/lib-sequelize/5.2.0/FJELL_AGENT.json",
@@ -993,10 +1151,15 @@
             "agent/SKILL.md": "49756a8c3d0a4334738d0e3c2734acbf885f0168bcbf8c74173519a6c018398d",
             "agent/api.md": "6c6c82901065d8560445b9577c8d39f3b37f28185413c7eee736ea5b3ae43f35"
           },
+          "reference": "9bde258dbc81aaef18c6a15874601fbca62bc97c",
+          "surface": [
+            "wrapSequelizeInstance"
+          ],
+          "when": "Relational uniqueness must match the Item's identity. Decide whether the adapter maps existing columns or owns a dedicated representation.",
           "integrity": "sha512-TUkTlms35x9a55fwPSgG7Y5tIMmXYQOxo4WX+O+0af2IIa6h7ftLjECIo2Goi9q/NRMGl+nfdY4b/L3OqpEBqA=="
         }
       ],
-      "integrity": "sha512-6oo2WJ9bc3P50whKNPGtmTaFjATNqDvRd5ud/8+VSF8ZUev502hU+2f38TolRMRtSP9ypbQY/eTGuvRQ8H0fOA=="
+      "integrity": "sha512-bIhfu4l8a+mn8P2WDT05IiGDBkT33J5jHV+m4ISEvvr6KxvP4qIWGCKkqmVBWd6rDEsygvIcY7gKd2g19Z83WA=="
     },
     {
       "id": "logging",
@@ -1079,7 +1242,7 @@
       "language": "typescript",
       "name": "@fjell/navigator",
       "channel": "source",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "entry": "AGENTS.md",
       "reference": "e656f317a5b2cacbd9a4743195857c8ecbb1d544",
       "origin": "https://github.com/fjellgrunn/navigator",
@@ -1092,14 +1255,26 @@
         "reading"
       ],
       "hashes": {
-        "AGENTS.md": "4417716fc32502cac82df7f1dbcca217bd560d16d6e332ad687d3825fd438fc5",
-        "FJELL_AGENT.json": "a6475d7b476ffc2f842b44c7ecd29a7bca2590b2ee3ffd12703461e547a6fcfb",
-        "agent/use.md": "068f8963c5bc8dad1846de80840f138e166a211db648c922f95fa1d53379b3cf",
-        "agent/verify.md": "9bd30960532afedc15624412d0110f6a031219539b4e8e51d9ee53fc6e74937d",
-        "agent/SKILL.md": "55543bbd63ba846b1dd4b84695e571c4d767b3cc9a091d748adc2fbbaeb2791c",
-        "agent/api.md": "36d9b3b02a52568fd1e164b05e93d62b8e6b0013db44d9302d8f3800ac120050"
+        "AGENTS.md": "b9aa64bc4d85079232fee22a954ccfea137017d1c046f38de2a8899f76878453",
+        "FJELL_AGENT.json": "8ff7955b079c941d689b3ed38320da9bb4ed5beea9ca0642835f72247d30b9b0",
+        "agent/use.md": "e5f77615390d629ec18be21af96289cbf8d58573b6678ec1de0d0efc88fb4272",
+        "agent/verify.md": "1e70d14c5fc470e851a8a3d9becb27d0d24332114e8109b289aec64c8809e566",
+        "agent/SKILL.md": "e83a293b6c9b1e8f0a4314d941ccdb2717105249227201cfd608221f781d73f7",
+        "agent/api.md": "b39ccc93026d1e28f49352b5cf426d61342aa805edd4f45986043160cabe03d6"
       },
       "earlier": [
+        {
+          "version": "0.4.0",
+          "contract": "earlier/navigator/0.4.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "4417716fc32502cac82df7f1dbcca217bd560d16d6e332ad687d3825fd438fc5",
+            "FJELL_AGENT.json": "a6475d7b476ffc2f842b44c7ecd29a7bca2590b2ee3ffd12703461e547a6fcfb",
+            "agent/use.md": "068f8963c5bc8dad1846de80840f138e166a211db648c922f95fa1d53379b3cf",
+            "agent/verify.md": "9bd30960532afedc15624412d0110f6a031219539b4e8e51d9ee53fc6e74937d",
+            "agent/SKILL.md": "55543bbd63ba846b1dd4b84695e571c4d767b3cc9a091d748adc2fbbaeb2791c",
+            "agent/api.md": "36d9b3b02a52568fd1e164b05e93d62b8e6b0013db44d9302d8f3800ac120050"
+          }
+        },
         {
           "version": "0.3.1",
           "contract": "earlier/navigator/0.3.1/FJELL_AGENT.json",
@@ -1113,6 +1288,48 @@
           }
         }
       ]
+    },
+    {
+      "id": "optimizer",
+      "title": "Adaptive physical plans",
+      "role": "optimizer",
+      "language": "typescript",
+      "channel": "source",
+      "entry": "AGENTS.md",
+      "name": "@fjell/optimizer",
+      "version": "0.1.0",
+      "reference": "f8a319201eb4326cedef8c402570b020c8bd0098",
+      "origin": "https://github.com/fjellgrunn/optimizer",
+      "when": "A repeated authorized read is expensive enough to test an alternate plan on a disposable copy.",
+      "contract": "guides/optimizer/FJELL_AGENT.json",
+      "surface": [
+        "discover",
+        "Optimizer",
+        "parity",
+        "postgresCanary"
+      ],
+      "sourceHashes": {
+        "AGENTS.md": "fc4938ee33bf5d01eda0a527f3e52ebb9b8aee3d0dafba4c8a1f32fa0a3259d2",
+        "FJELL_AGENT.json": "f2a1775513d00e6b041d96c55d1fcf7f0cb8070da0a3f6ca495a5c88ef80186c",
+        "agent/SKILL.md": "be0e438f4eb27e9027aab5eed903b11b07eab860e08e2ea254efc1df46f99b66",
+        "agent/verify.md": "0f029be501145ac7ed9765bc3fbd89c16c3afd9a2cc5d298e0f60727afcd3657",
+        "agent/api.md": "dac9426e81df97802b3708aa110bef867efe6715ed09a8ed7a4a6a508e0f8056",
+        "agent/use.md": "ea0f7652c1f3ec60528c8569ebcc54e0759dffd4fe39ed0a3c47d0ea37cdff43"
+      },
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/optimizer/tar.gz/8f287002794b4972cb4db136315d9a2488ffebbd",
+        "check": "https://github.com/fjellgrunn/optimizer/actions/runs/51875164150",
+        "revision": "8f287002794b4972cb4db136315d9a2488ffebbd",
+        "sha256": "350dcb9c59a81274cf1fc80f346d3e3fdd26d07534fb07aafb826bb81c43d680"
+      },
+      "hashes": {
+        "AGENTS.md": "1547e29c11f3a397d37777c598542e61296b8751182020104c831ba09c1667af",
+        "FJELL_AGENT.json": "ad8ca8e64cb51cbbe1c8f481a57fb731d1f6cb17f946203ea1f6e18e3c476faa",
+        "agent/use.md": "53d8a13aa9aa3ec45a988ffacef1a3a258f240ddc3df9f708d64433754b5b60b",
+        "agent/verify.md": "a75614b46fd4517ee429630723b740f7a6987847da0febe62f727fe5817c8222",
+        "agent/SKILL.md": "56cd3265ba58aab56d0c4475bcae65bcc16a1b97b6da963e5db6c0bf32db8b89",
+        "agent/api.md": "20939535c6a8fe1f0beaf14d181fdfdc3708260aea8c607c3ebb92a0284de0b6"
+      }
     },
     {
       "id": "organization",
@@ -1137,6 +1354,48 @@
         "agent/verify.md": "ee333b0c72dc878e7284e302c55ad2b9020eb91ebba9b5b7808008a3a4007dd0",
         "agent/SKILL.md": "bfbd5b3d51591b40e86387c65e1ec945bbdf47d0e895d8010fba0997fbeaaa0b",
         "agent/api.md": "efba668fcbfb422c2d46f32759d4cbc628f0c01d1862f7ce90fbb1e9448cebc2"
+      }
+    },
+    {
+      "id": "placement",
+      "title": "Verified snapshot placement",
+      "role": "placement",
+      "language": "typescript",
+      "channel": "source",
+      "entry": "AGENTS.md",
+      "name": "@fjell/placement",
+      "version": "0.1.0",
+      "reference": "c2fd160f671718169098a72f0d89318432720d1e",
+      "origin": "https://github.com/fjellgrunn/placement",
+      "when": "Keep a versioned PostgreSQL snapshot available through selective S3 range reads with a verified SQL rollback.",
+      "contract": "guides/placement/FJELL_AGENT.json",
+      "surface": [
+        "PostgresPlacement",
+        "S3Objects",
+        "install",
+        "PlacementError"
+      ],
+      "sourceHashes": {
+        "AGENTS.md": "cba04fd8d16230dc05bed2c1d4d51e75db4151be6515060e28a08a6e1b16e151",
+        "FJELL_AGENT.json": "70b5e2b3ddf8a41ce43a49f9c4761249f298c0abba5d629d6e1c92d157c681b0",
+        "agent/SKILL.md": "663b743d42056ed3b26bf5db3153f1a8581d16aa43f0f97c884cfa08abb12724",
+        "agent/verify.md": "6626dd2965e3fb5ffbaa84ba61f85dd6c2840f7bada5d443735dcf6ecc6e1a44",
+        "agent/api.md": "9fc1f0c5a02149b41450e0da4b3be3cc8046196da1d4378fc19048270ba069e1",
+        "agent/use.md": "a3b3340d2d42c4efe9c0258a825345aaf8d14a3ba3da769960f2ae16312c3f5e"
+      },
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/placement/tar.gz/b46f31f3f8f1b339994b78342e67d82c2fd1424f",
+        "check": "https://github.com/fjellgrunn/placement/actions/runs/51872480213",
+        "revision": "b46f31f3f8f1b339994b78342e67d82c2fd1424f",
+        "sha256": "64f2617f5478972e9f2331e4567ca0bc91c6fff52916995a5c9a4ca92e3c479e"
+      },
+      "hashes": {
+        "AGENTS.md": "31591a6dde54c50ecaeee83bd8b23f40121cd6d2e1f5a748d653fcf04035b0dd",
+        "FJELL_AGENT.json": "97c1a62388e7fb305b02a9bf6ef100648125e9c690f82ed1beaacfe5b4421c7b",
+        "agent/use.md": "f3155c78f998126f41925598eceb5a6ddc6e64a6d4b0ece74005f422897e0dab",
+        "agent/verify.md": "139f6764368331b146a90f87737fbe4eb86cb80f0bbbd916cc451ae5fe0cef2c",
+        "agent/SKILL.md": "b6bbdc9d94280b22691123f05704df7d117df0ff5a735acee5b5ce347d5a1d03",
+        "agent/api.md": "52e2f7be5293592283d477ebcefc99c42f3e346f392c5b65ccd3ea31623f833f"
       }
     },
     {
@@ -1929,37 +2188,77 @@
     },
     {
       "id": "python-sync",
-      "title": "Offline edits",
+      "title": "Offline edits and peer reads",
       "role": "sync",
       "language": "python",
-      "name": "fjell-sync",
       "channel": "source",
-      "version": "0.1.0",
       "entry": "fjell_sync/guides/AGENTS.md",
-      "reference": "a875816180acc2b40795b0e63a1c9c8ff5e8d57b",
+      "name": "fjell-sync",
+      "version": "0.2.0",
+      "reference": "cc67a85a3551f283b4506501baa4347a18ea9051",
       "origin": "https://github.com/fjellgrunn/python-sync",
-      "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
+      "when": "Reconcile an offline edit or ask for an exact owner cut across intermittently connected peers.",
       "contract": "guides/python-sync/FJELL_AGENT.json",
       "surface": [
         "start",
         "checkout",
         "edit",
-        "reconcile"
+        "reconcile",
+        "fjell_sync.peer.Replica",
+        "fjell_sync.transport.Channel",
+        "fjell_sync.transport.Offer",
+        "fjell_sync.transport.Source"
       ],
+      "sourceHashes": {
+        "AGENTS.md": "fc72e3ba3641ec7194b5f21120a615842f23589382e8fd7b50e599811d1920db",
+        "FJELL_AGENT.json": "20679a044de96792533eb93a1841c0b87951ceeac764ccb7848f7e3ba605173a",
+        "agent/SKILL.md": "bcae142fcef80566f750837158de4bfb37a62aedd9d99ebc73685e460022f4f3",
+        "agent/verify.md": "4dbe085e359fd2a25e6573bd097b1de490da960d95630059430daf6d8b95d2d7",
+        "agent/api.md": "589efd7119bf813dc346daecf202eea2506fcad526d40047d3b80b0a342f849c",
+        "agent/use.md": "38f1bb460d61f82b3337f32cfec3c02fe7d94bb941f9fc8b460170b6e6330c53"
+      },
       "checkout": {
-        "archive": "https://codeload.github.com/fjellgrunn/python-sync/tar.gz/f2a926cdf07ec3a53b64fc40aafa5ac0b537d275",
-        "check": "https://github.com/fjellgrunn/python-sync/actions/runs/51827748180",
-        "revision": "f2a926cdf07ec3a53b64fc40aafa5ac0b537d275",
-        "sha256": "6dd11b69f1cf7357fb541a8ade73b27765e61192d79b18faadb0b6462f951774"
+        "archive": "https://codeload.github.com/fjellgrunn/python-sync/tar.gz/1326dee37323bbfff2b78935e500c73cffadbc53",
+        "check": "https://github.com/fjellgrunn/python-sync/actions/runs/51874393731",
+        "revision": "1326dee37323bbfff2b78935e500c73cffadbc53",
+        "sha256": "07f7b427bbbbee3010200851cfe75bc008b91239fd7015385712e673c8450630"
       },
       "hashes": {
-        "AGENTS.md": "26515ef969cef199ed50f85da7ac19cd98aa7e37324d4b463426db542b4b08fe",
-        "FJELL_AGENT.json": "daaacefd609f85ed5e0709a3c17169f4a89fabfaeddfb6e619ff35c3216481b8",
-        "agent/use.md": "7296477cdf2373d03d286720e689d13ddffefd7b415cbf529f73696f4985d279",
-        "agent/verify.md": "cff3bdb275b54ea58bce7c70163fa0923149f3dcbe22af61cad3ae9aaf55bd7c",
-        "agent/SKILL.md": "af3cbba3c93ae4a07c12b43ff0d0a7ddc2988db6c31915df990b92d12c24dc6b",
-        "agent/api.md": "930aee91ac6618fdb67bf2306b58448eb183be298211696cc101adb77dd1afac"
-      }
+        "AGENTS.md": "802457974296298c35352b84728f6e3950c07ddedd0b65fc5a8b2d6e97619646",
+        "FJELL_AGENT.json": "e85906895da88e63719a6d4e56412c8cb2df63f5eb3d0a0295ac45ffdf9cddbd",
+        "agent/use.md": "6eeb54d34c5f4a37cb9f144ee1c25444a10aa44b0837e5b2eeb21c91f77d4232",
+        "agent/verify.md": "b429f051813155a24028d1d6197c56e39a488a2009a06f5f23e1806bdda317e0",
+        "agent/SKILL.md": "c5744bc25c580188a48ff3471012a3628ffee6d017beacc70d545f4d731477b3",
+        "agent/api.md": "1f3d89a30526e14c1d7c8a418070c1d961659bcf3b1a9a1c5f1a25cb61f6ad7d"
+      },
+      "earlier": [
+        {
+          "version": "0.1.0",
+          "contract": "earlier/python-sync/0.1.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "26515ef969cef199ed50f85da7ac19cd98aa7e37324d4b463426db542b4b08fe",
+            "FJELL_AGENT.json": "daaacefd609f85ed5e0709a3c17169f4a89fabfaeddfb6e619ff35c3216481b8",
+            "agent/use.md": "7296477cdf2373d03d286720e689d13ddffefd7b415cbf529f73696f4985d279",
+            "agent/verify.md": "cff3bdb275b54ea58bce7c70163fa0923149f3dcbe22af61cad3ae9aaf55bd7c",
+            "agent/SKILL.md": "af3cbba3c93ae4a07c12b43ff0d0a7ddc2988db6c31915df990b92d12c24dc6b",
+            "agent/api.md": "930aee91ac6618fdb67bf2306b58448eb183be298211696cc101adb77dd1afac"
+          },
+          "reference": "a875816180acc2b40795b0e63a1c9c8ff5e8d57b",
+          "surface": [
+            "start",
+            "checkout",
+            "edit",
+            "reconcile"
+          ],
+          "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
+          "checkout": {
+            "archive": "https://codeload.github.com/fjellgrunn/python-sync/tar.gz/f2a926cdf07ec3a53b64fc40aafa5ac0b537d275",
+            "check": "https://github.com/fjellgrunn/python-sync/actions/runs/51827748180",
+            "revision": "f2a926cdf07ec3a53b64fc40aafa5ac0b537d275",
+            "sha256": "6dd11b69f1cf7357fb541a8ade73b27765e61192d79b18faadb0b6462f951774"
+          }
+        }
+      ]
     },
     {
       "id": "python-time",
@@ -2063,6 +2362,49 @@
         "agent/verify.md": "2573b2dc5a9270140c9aeaa571d00112352a64f7c7a83f46142c877fde925f51",
         "agent/SKILL.md": "262e9c5dbec4da65c7b0cc54c44ed943693e115e5b5457cbbca8eb4057ba7bbf",
         "agent/api.md": "0a52900bfc24e92ec38afd72ce9723075ed8cd5a20748df320477e0f0b26c30d"
+      }
+    },
+    {
+      "id": "read-provider",
+      "title": "Authorized owner cuts",
+      "role": "read-provider",
+      "language": "typescript",
+      "channel": "source",
+      "entry": "AGENTS.md",
+      "name": "@fjell/read-provider",
+      "version": "0.1.0",
+      "reference": "d5442e5d793f623124597104397ee8de70ad830d",
+      "origin": "https://github.com/fjellgrunn/read-provider",
+      "when": "Read disjoint failure snapshots at an exact per-owner cut.",
+      "contract": "guides/read-provider/FJELL_AGENT.json",
+      "surface": [
+        "createProvider",
+        "accept",
+        "read",
+        "disableOptimization",
+        "close"
+      ],
+      "sourceHashes": {
+        "AGENTS.md": "9a2aa612ce48433ae5a55308905f4a6bd0745ebd4ff6cb4652b30b93c7082b8a",
+        "FJELL_AGENT.json": "6192406d79a9bb8275c42da60d35c9a2c4f1efbc4a45f2705b9a7ceba2e22c91",
+        "agent/SKILL.md": "670585f4d5bf694293c8c9fa75b0f36f3c6a67e76dec6e178f97be5747605ac4",
+        "agent/verify.md": "711571ef351fcba1da6211261ae818ae69796659320c85d27aa387c73bda5a14",
+        "agent/api.md": "8fe010e843278cb4cc26e8d4eba843b7c1182dce2f23441ea18aaf2450efc855",
+        "agent/use.md": "a486311931d55eed338b0601635bc4f35e7387ceea12e66e3729da043260e6b0"
+      },
+      "checkout": {
+        "archive": "https://codeload.github.com/fjellgrunn/read-provider/tar.gz/555472e3fe95b4f71dab02a5a5dfe075641da317",
+        "check": "https://github.com/fjellgrunn/read-provider/actions/runs/51872671552",
+        "revision": "555472e3fe95b4f71dab02a5a5dfe075641da317",
+        "sha256": "b1bb044869e60ba79d2c27570d4e2e85d3044ff767160319bac982aa160e853c"
+      },
+      "hashes": {
+        "AGENTS.md": "00f7319d0b1d1a01563e49d6e6e01d2a2a00a5b0343aa09a8e97e2790d602b4f",
+        "FJELL_AGENT.json": "b0a9563e9ef606d9f7a59772cc28002ed87223a1ea1ee26e42d22748dab8a071",
+        "agent/use.md": "0e6f1f44df8ceada712515124417f63ff5083534af17d08a084a644504870b49",
+        "agent/verify.md": "5151c405c2e7380f37ea5be369fe4926c27805e322f5a5b130cc17b4029a1a70",
+        "agent/SKILL.md": "f7821b91256cf584848cdbb4badda7c43ed73b52e8e0ea9621f7d779e90a2d4c",
+        "agent/api.md": "e1de41143b276812657cac9c4f0d6f1a289c2cb8de8035c3b4a89e418ea5d74a"
       }
     },
     {
@@ -2823,37 +3165,77 @@
     },
     {
       "id": "rust-sync",
-      "title": "Offline edits",
+      "title": "Offline edits and exact owner cuts",
       "role": "sync",
       "language": "rust",
-      "name": "fjell-sync",
       "channel": "source",
-      "version": "0.1.0",
       "entry": "AGENTS.md",
-      "reference": "f2b2792c1548837ab48ec5243e14771f301ca9f8",
+      "name": "fjell-sync",
+      "version": "0.2.0",
+      "reference": "a44bfa702567fe746c7b7b89f079ba32b4ea63e7",
       "origin": "https://github.com/fjellgrunn/rust-sync",
-      "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
+      "when": "Reconcile an offline edit or ask which failures are confirmed across disjoint owner snapshots.",
       "contract": "guides/rust-sync/FJELL_AGENT.json",
       "surface": [
         "start",
         "checkout",
         "edit",
-        "reconcile"
+        "reconcile",
+        "read1::Provider::new",
+        "read1::Provider::accept",
+        "read1::Provider::merge",
+        "read1::Provider::read"
       ],
+      "sourceHashes": {
+        "AGENTS.md": "389e69e3947dfa86c0c33e06d92bce2ed2dcbdd0d7f6a3238a07eb40e4f36a27",
+        "FJELL_AGENT.json": "d3ac950843f3f43e2b2230d5ecabe6a3c1c79cf87e5224029131491e48a47112",
+        "agent/SKILL.md": "ee29df48c1b0543372e614f2c931df9d16c6b928190ab48e1f61785ba8cd15ca",
+        "agent/verify.md": "3a93a1dc6da4e43e3020dedb8a9ed935889c79de7a80152ff93dc97d5cdd4fcd",
+        "agent/api.md": "b9b546d7be6e8b3dc93d8a2ca46169490044442f737cfdd53345439a74473f6b",
+        "agent/use.md": "d47fd00912a181cbc5ed358edc1ac75020ab2c42b93b0233f6acc4018ce9b828"
+      },
       "checkout": {
-        "archive": "https://codeload.github.com/fjellgrunn/rust-sync/tar.gz/6dcf1b6ea38cdb0672c7f703284dd0d610f9b93f",
-        "check": "https://github.com/fjellgrunn/rust-sync/actions/runs/51827992366",
-        "revision": "6dcf1b6ea38cdb0672c7f703284dd0d610f9b93f",
-        "sha256": "66668ad2c6844f253d0b87a7c58a394b5bfc3a1e0ba9dab55dfe9d2e259a4fab"
+        "archive": "https://codeload.github.com/fjellgrunn/rust-sync/tar.gz/e396abf186c2644e628a183c79c27419ca9fb3ed",
+        "check": "https://github.com/fjellgrunn/rust-sync/actions/runs/51874394254",
+        "revision": "e396abf186c2644e628a183c79c27419ca9fb3ed",
+        "sha256": "2c8d16e0188f712dd496160fb0eeed060d81e7850508a4dfee92175b8f74e424"
       },
       "hashes": {
-        "AGENTS.md": "d8f078f8470c5f01d3552169f4ff75ccc1208d57ea712362d408f543ece82506",
-        "FJELL_AGENT.json": "6548dcb5f7b63352e68b08542506e13579247008fa20f52bd4d1727019874b7c",
-        "agent/use.md": "64c0947abaf9a42547e3a21676dc70bb098b0f902a77326a241420e49a835365",
-        "agent/verify.md": "163979088f9d3716fe51fb443437a4dd004c794d1dcaafef7895ba6c3889bdd1",
-        "agent/SKILL.md": "571814ac5ccd934c09d5a9b4188738e058ee4deb51b091223a06279fd13f744f",
-        "agent/api.md": "6f3d707fe753ae2ab59a2832a2a069fef548e22793fe7e7b1ebfb6513e5c0902"
-      }
+        "AGENTS.md": "e22e1aadb7740de0e5f7e6b746f4fe8830cdd55e35c57f48b37054544f087768",
+        "FJELL_AGENT.json": "9d3508ac014ec0a98358b0eeaf4bf554818c18f4132b5466a3201977aa84a957",
+        "agent/use.md": "ed1e916bf44d09a9a5be3253b47f4a3dd491fb1031661a9cead3b7dd492e4cc4",
+        "agent/verify.md": "ab15a08de96f6eee108aa978afcbfbd0fede7ba2eb37dd15d01b94c1bddd120d",
+        "agent/SKILL.md": "ef2dcdc3e586b0f0ddb806bd9f2206a12d2beb1cc65c11401e92941e924cceb3",
+        "agent/api.md": "d4a2f2cada2b261214056db5aa7bbdaba132839992bf3032a1074e869340f04c"
+      },
+      "earlier": [
+        {
+          "version": "0.1.0",
+          "contract": "earlier/rust-sync/0.1.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "d8f078f8470c5f01d3552169f4ff75ccc1208d57ea712362d408f543ece82506",
+            "FJELL_AGENT.json": "6548dcb5f7b63352e68b08542506e13579247008fa20f52bd4d1727019874b7c",
+            "agent/use.md": "64c0947abaf9a42547e3a21676dc70bb098b0f902a77326a241420e49a835365",
+            "agent/verify.md": "163979088f9d3716fe51fb443437a4dd004c794d1dcaafef7895ba6c3889bdd1",
+            "agent/SKILL.md": "571814ac5ccd934c09d5a9b4188738e058ee4deb51b091223a06279fd13f744f",
+            "agent/api.md": "6f3d707fe753ae2ab59a2832a2a069fef548e22793fe7e7b1ebfb6513e5c0902"
+          },
+          "reference": "f2b2792c1548837ab48ec5243e14771f301ca9f8",
+          "surface": [
+            "start",
+            "checkout",
+            "edit",
+            "reconcile"
+          ],
+          "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
+          "checkout": {
+            "archive": "https://codeload.github.com/fjellgrunn/rust-sync/tar.gz/6dcf1b6ea38cdb0672c7f703284dd0d610f9b93f",
+            "check": "https://github.com/fjellgrunn/rust-sync/actions/runs/51827992366",
+            "revision": "6dcf1b6ea38cdb0672c7f703284dd0d610f9b93f",
+            "sha256": "66668ad2c6844f253d0b87a7c58a394b5bfc3a1e0ba9dab55dfe9d2e259a4fab"
+          }
+        }
+      ]
     },
     {
       "id": "rust-time",
@@ -3130,11 +3512,11 @@
       "title": "Offline edits",
       "role": "sync",
       "language": "typescript",
-      "name": "@fjell/sync",
       "channel": "source",
-      "version": "0.1.0",
       "entry": "AGENTS.md",
-      "reference": "df4181e4dbfc80c2eb192cc0e66774dade368020",
+      "name": "@fjell/sync",
+      "version": "0.2.0",
+      "reference": "d539e65c65d823cfba84e0256b13121c1e1523e4",
       "origin": "https://github.com/fjellgrunn/sync",
       "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
       "contract": "guides/sync/FJELL_AGENT.json",
@@ -3142,22 +3524,60 @@
         "start",
         "checkout",
         "edit",
-        "reconcile"
+        "reconcile",
+        "failedTests",
+        "frontier"
       ],
+      "sourceHashes": {
+        "AGENTS.md": "3ec6429cdf4876854e490bd10493d8656fdd95f7aea08f61721200eeaafcc361",
+        "FJELL_AGENT.json": "fdcf450689c993028a6f4eb22a2bf120b531941c19a93df57c69a3e702e3b213",
+        "agent/SKILL.md": "6bd6349967d0505d90e606bbdc015b3bd3663c6f52d7ff0a1cedb3597c684bdc",
+        "agent/verify.md": "e374d5a2ea10e332276f06f55738308d1a66e19883252d4f679b42ca61c86c84",
+        "agent/api.md": "4e0ea662d2ad2162595693b900f82ecbf4767cbe2fd24ef19c0fc3722ac84806",
+        "agent/use.md": "768fcd0483a7ff02fc4629a3bed55c0cfb7199ee74a3a3ebab34b485a28143e4"
+      },
       "checkout": {
-        "archive": "https://codeload.github.com/fjellgrunn/sync/tar.gz/af44a36ecc4ac41a944a8dc1c7e91b01b2cae175",
-        "check": "https://github.com/fjellgrunn/sync/actions/runs/51828042203",
-        "revision": "af44a36ecc4ac41a944a8dc1c7e91b01b2cae175",
-        "sha256": "eb49441d9cbe5d16032e9d76e5ab50f6e44cab9c877d67ba64363a964d451ea4"
+        "archive": "https://codeload.github.com/fjellgrunn/sync/tar.gz/2f22fc32a3efea0cecf28b435beabc3c35fe979c",
+        "check": "https://github.com/fjellgrunn/sync/actions/runs/51872598527",
+        "revision": "2f22fc32a3efea0cecf28b435beabc3c35fe979c",
+        "sha256": "a7062ac817436a4a0893b956d6359a9bd5cd43322ac8896785b5c3112e99e52c"
       },
       "hashes": {
-        "AGENTS.md": "b412540044d5a192c0299cfa1be63db8950f82a032eb2875020df3b087ef9ba3",
-        "FJELL_AGENT.json": "153c800b4a86b3871fa58633a8095a7c137d2b7fefe27fb3a70b855b33bed276",
-        "agent/use.md": "6937adba1f51af02c721f2d4cc90fc47ea86b3674f0c7c758699abcea546b288",
-        "agent/verify.md": "93d9972b1d49bd78af00ecc633988cccd348274964642a8f76281694bdff0c1e",
-        "agent/SKILL.md": "a948ec7121f93fde3fa69aabefdda7a0fc29eeab18ad714a2ae76b36df653b09",
-        "agent/api.md": "a3c133bad1f9c87ca63cb8edec76b709ac26e5347ea21c7974170dbb9e695cd4"
-      }
+        "AGENTS.md": "a69dfefa5752b7eb12b800481b7c323b071b6549ca7b88581f5fdb2860cf8f53",
+        "FJELL_AGENT.json": "acd69603b5f92f5eccac36772dd59e2527fabbad367b6585ff1a7d17f66f467d",
+        "agent/use.md": "86258116290b8e8dc14c7eaf1e1ffa566a81996bbfcaaed92d988d0b4d990eab",
+        "agent/verify.md": "4f8ce2ff21a9a96a62ae257fefbce3de6454854aa04a9174f307e6e1dbee32b2",
+        "agent/SKILL.md": "8b6373c2595f6cc86ec173e302cafcfc5e2d34ca96af0fa3bd5adda901d8291f",
+        "agent/api.md": "5f1b8cd067cc4c60293e666891f05ef402cfa8f3f8989e82cde79410c57ccdcd"
+      },
+      "earlier": [
+        {
+          "version": "0.1.0",
+          "contract": "earlier/sync/0.1.0/FJELL_AGENT.json",
+          "hashes": {
+            "AGENTS.md": "b412540044d5a192c0299cfa1be63db8950f82a032eb2875020df3b087ef9ba3",
+            "FJELL_AGENT.json": "153c800b4a86b3871fa58633a8095a7c137d2b7fefe27fb3a70b855b33bed276",
+            "agent/use.md": "6937adba1f51af02c721f2d4cc90fc47ea86b3674f0c7c758699abcea546b288",
+            "agent/verify.md": "93d9972b1d49bd78af00ecc633988cccd348274964642a8f76281694bdff0c1e",
+            "agent/SKILL.md": "a948ec7121f93fde3fa69aabefdda7a0fc29eeab18ad714a2ae76b36df653b09",
+            "agent/api.md": "a3c133bad1f9c87ca63cb8edec76b709ac26e5347ea21c7974170dbb9e695cd4"
+          },
+          "reference": "df4181e4dbfc80c2eb192cc0e66774dade368020",
+          "surface": [
+            "start",
+            "checkout",
+            "edit",
+            "reconcile"
+          ],
+          "when": "A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.",
+          "checkout": {
+            "archive": "https://codeload.github.com/fjellgrunn/sync/tar.gz/af44a36ecc4ac41a944a8dc1c7e91b01b2cae175",
+            "check": "https://github.com/fjellgrunn/sync/actions/runs/51828042203",
+            "revision": "af44a36ecc4ac41a944a8dc1c7e91b01b2cae175",
+            "sha256": "eb49441d9cbe5d16032e9d76e5ab50f6e44cab9c877d67ba64363a964d451ea4"
+          }
+        }
+      ]
     },
     {
       "id": "time",

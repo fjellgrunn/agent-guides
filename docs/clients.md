@@ -22,7 +22,7 @@ Supply the actual transcript and changed lines, omitting customer records, priva
 
 ## Review two components together
 
-Suppose a Node.js application writes entry `0` to disk and reads it through a different process. You want to check whether the file lookup preserves the key built by the caller. Start in this checkout with the [books example](https://github.com/fjellgrunn/books/tree/v0.3.0/examples/node) beside it.
+Suppose a Node.js application writes entry `0` to disk and reads it through a different process. You want to check whether the file lookup preserves the key built by the caller. Start in this checkout with the [books example](https://github.com/fjellgrunn/books/tree/v0.4.0/examples/node) beside it.
 
 ```sh
 python3 guide.py discover npm ../books/examples/node/package-lock.json
@@ -58,7 +58,7 @@ The first command shows the shipped workflow. The second writes a ZIP and prints
 3. Try the prompt below. Ensure the agent finds the correct trait, cites a real method and proposes a way to observe a rollback. Inspect every proposed write. Keep the fixture local.
 4. Remove the copied folder to retire the skill. If a client cannot load a local skill, attach the Markdown brief to a conversation instead. No local service is necessary.
 
-> Use the fjell-rust-lib-sql skill. Identify the checked-out Store implementation and its revision. Show how to test whether a cancelled transfer leaves registration 0 unchanged under both teams. Cite a public method and name the database engine that would actually run. Stop before writing any files.
+> Use the fjell-rust-lib-sql skill. Identify the checked-out Store implementation and its revision. Show how to test whether a rolled-back transaction leaves entry 0 unchanged under both accounts. Cite a public method and name the database engine that would actually run. Stop before writing any files.
 
 The same steps work for `cache`, `python-core` and other component IDs. An exported skill is a snapshot. After changing a dependency, repeat discovery and review the new skill before replacing the old one.
 

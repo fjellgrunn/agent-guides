@@ -1,10 +1,10 @@
-# Review a roster edit with an agent
+# Check whether two Item keys collide
 
-Use [the two keys](keys.json). Both refer to a registration numbered zero in the 2026 season. The season names and numeric IDs agree, yet these are separate records.
+[The two input keys](keys.json) have type `entry`, primary key `0` and the same immediate parent, statement `2026`. The last parent identifies account `A` or `B`. A lookup by entry number or by the pair `(statement, entry)` cannot distinguish them.
 
-1. Ask the agent to predict the collision before sharing a proposed implementation.
-2. Pick a language and look up the type it should use. Copy the cited public signature from the exact consumer version.
-3. Ask the agent to implement the smallest isolated test. Change the registration for Harbor, then read both teams again. Verify the other team keeps its original value.
+## Select the public key type
+
+Run the command for your project from the repository root. Include `--version` when selecting an earlier release.
 
 ```sh
 python3 guide.py read types --section api
@@ -12,14 +12,15 @@ python3 guide.py read python-types --section api
 python3 guide.py read rust-types --section api
 ```
 
-> The application currently indexes registrations by the local number. In a disposable test, load these two keys. Which values collide? Show me the failing assertion. Propose a fix using the public key representation in my selected library and preserve numeric zero. Verify both insertion orders. Which additional assertion proves that a request for the other team never reached the reader?
+## Verify the lookup
 
-### What a good review observes
+1. In an isolated store, insert values `1250` for account A and `900` for account B. Read both records with the full keys. Assert the values and key types, including numeric zero.
+2. Update only A to `1300`. Reading B must still return `900`. Repeat in the opposite insertion order.
+3. Change B’s primary key to `1` for the lookup only. An absent record must produce the documented missing result. Capture the keys received by the store and verify that no other account was read.
+4. Repeat with the proposed cache key. A test that looks up both values in storage but never exercises a warm cache misses a possible collision.
 
-The immediate parent is a season. A key built from only that season and local number still collides. The grandparent distinguishes the teams. The cache may also need a view name and authorization scope. A complete storage key alone cannot establish permission.
+## Review the implementation
 
-A strong test uses different stored values, makes an edit, changes teams and repeats the read. Require one observation of what the caller received and one of which keys the reader saw. Add a historical appearance pointing to the same registration and preserve its recorded shirt number during the edit.
+Ask the agent to cite the installed API signature, show the failing assertion for a key that omits the account and check that the corrected lookup keeps the right parent order. If callers have different permissions or use different projections, verify the authorization scope and view separately. A full key alone does not authorize a read.
 
-### Try the worked examples
-
-In the [Field Library](https://github.com/fjellgrunn/books) follow the setup for your stack. Use `python3 scripts/lookup.py roster --include-text` in the third edition to find the relevant chapters, or open the [Rust correction](https://getfjell.com/library/html/rust.html#task-20) and [Python policy](https://getfjell.com/library/html/python.html#task-21). The [answer template](receipt.md) separates the observed result from unresolved assumptions.
+Use the [result template](receipt.md) to record observations. For more examples, run `python3 scripts/lookup.py key --include-text` in the [fourth edition of the books](https://github.com/fjellgrunn/books/tree/v0.4.0).

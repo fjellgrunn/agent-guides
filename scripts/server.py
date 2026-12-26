@@ -140,7 +140,7 @@ class Service:
             body = {
                 "protocolVersion": protocol if protocol in VERSIONS else VERSIONS[0],
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "fjell-agent-guides", "version": "0.2.0"},
+                "serverInfo": {"name": "fjell-agent-guides", "version": "0.3.0"},
             }
         elif method == "ping":
             body = {}

@@ -18,7 +18,7 @@ After the object, explain each assumption, give an assertion for each claim and 
 
 The sample contains entry 0 for A with 1250 cents and entry 0 for B with 900 cents. The library takes a store and a write policy. The test double records every attempted replacement before delegating.
 
-[`policy.py`, lines 12–24](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L12-L24)
+[`policy.py`, lines 12–24](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L12-L24)
 
 ```python
 ACCOUNT = Key("account", "A")
@@ -36,7 +36,7 @@ def candidate(row: Item, cents: int) -> Item:
     return Item(value)
 ```
 
-[`policy.py`, lines 28–38](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L28-L38)
+[`policy.py`, lines 28–38](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L28-L38)
 
 ```python
 def may_replace(before, after):
@@ -52,7 +52,7 @@ def may_replace(before, after):
     return candidate(before, cents) == after
 ```
 
-[`policy.py`, lines 44–51](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L44-L51)
+[`policy.py`, lines 44–51](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L44-L51)
 
 ```python
 class Observed(MemoryStore):
@@ -65,7 +65,7 @@ class Observed(MemoryStore):
         super().replace(expected, replacement)
 ```
 
-[`policy.py`, lines 62–67](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/policy.py#L62-L67)
+[`policy.py`, lines 62–67](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/policy.py#L62-L67)
 
 ```python
 def main():
@@ -78,7 +78,7 @@ def main():
 
 ## Pinned public interfaces
 
-These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/examples/python/first.txt). The excerpts above omit the answer checks and some setup.
+These are selected public names and examples for the [dependency file](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/examples/python/first.txt). The excerpts above omit the answer checks and some setup.
 
 **fjell-types 0.1.0a1 at [deb16285d7f5](https://github.com/fjellgrunn/python-types/tree/deb16285d7f57ea5e4dc99bd98cae6e60ede4511)** · `Key`, `Location`, `Item`, `loads`, `dumps`
 
@@ -90,4 +90,4 @@ Guide ID `python-lib`. [Reference check](https://github.com/fjellgrunn/python-li
 
 After the prediction, compare it with [the worked explanation](https://getfjell.com/library/html/python.html#task-20).
 
-Example code excerpted from [Fjell Field Library v0.3.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/6f485563919ce23b40817b0c3712391101a8a1ff/LICENSE).
+Example code excerpted from [Fjell Field Library v0.4.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/README.md) by Timothy O’Brien, Discursive. [Apache License 2.0](https://github.com/fjellgrunn/books/blob/5a40230bad15a31914cc28cfb930d5a9ff1cf5e3/LICENSE).

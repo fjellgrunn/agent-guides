@@ -1,0 +1,69 @@
+{
+  "decision": {
+    "boundary": "A suggestion carries a revision and evidence receipt. Only the owner can approve it. No tool can alter a source record.",
+    "skip": "Use Doctor for diagnostics. An application with no trusted resolver or evidence feed should skip this server.",
+    "when": "An authorized Build 84 client needs a confirmed count, supported failure identities or a redacted excerpt."
+  },
+  "distribution": {
+    "channel": "source",
+    "entry": "AGENTS.md",
+    "name": "@fjell/application-mcp",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "path": "tests/session.test.mjs",
+    "referenceVersion": "0.1.0",
+    "repository": "https://github.com/fjellgrunn/application-mcp",
+    "requirements": "Use a clean source checkout with Node.js 22.14+ or 24. Review the scripts and lockfile first.",
+    "revision": "356da7466c49b9fce21758c05444d4a3f55dea71",
+    "sha256": "b5e5f71dee1d0a131dd2804a2ca115f491f5650ca93ded51ebe1d823c7b482ad",
+    "sourceCommands": [
+      "npm ci",
+      "npm test",
+      "npm run example"
+    ],
+    "url": "https://github.com/fjellgrunn/application-mcp/blob/356da7466c49b9fce21758c05444d4a3f55dea71/tests/session.test.mjs"
+  },
+  "exercise": {
+    "accept": "Two failures out of nine stay confirmed. Withdraw the old Linux identity and its suggestion. Retain Mac 2.",
+    "reject": "Replaying Linux 2 must never restore a withdrawn diagnosis. Revoking the grant must remove access.",
+    "report": "Record revisions, gaps, confirmed counts, event counts and evidence costs. Omit excerpts, private identifiers and receipts.",
+    "task": "Ask for Build 84 at Linux 2, Mac 2 and Windows 1. Refine the answer, then deliver Linux 3 as a summary before its detail."
+  },
+  "format": "fjell.agent/1",
+  "id": "application-mcp",
+  "integration": {
+    "approach": "Create a separate session per client and bind the grant on the host. Register a count watch and an identity watch. Resume with the last applied cursor.",
+    "discovery": "Read the matching source guide. Start the isolated server with --synthetic and discover the five tools and two resources.",
+    "surface": [
+      "application",
+      "Session",
+      "Journal",
+      "ask",
+      "refine",
+      "excerpt",
+      "propose",
+      "poll"
+    ]
+  },
+  "language": "typescript",
+  "permissions": {
+    "exampleData": "synthetic",
+    "externalWrites": false,
+    "instructions": "advisory",
+    "productionData": false
+  },
+  "reading": {
+    "api": "agent/api.md",
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md"
+  },
+  "related": [
+    "sync",
+    "read-provider",
+    "mcp"
+  ],
+  "role": "application-mcp",
+  "title": "Standing build questions"
+}

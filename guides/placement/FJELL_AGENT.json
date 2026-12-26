@@ -1,0 +1,68 @@
+{
+  "decision": {
+    "boundary": "The trusted host authorizes each partition, Item and view. PostgreSQL remains the only write authority. Object versions must be retained.",
+    "skip": "A small, frequently edited table can stay in PostgreSQL.",
+    "when": "Keep a versioned PostgreSQL snapshot available through selective S3 range reads with a verified SQL rollback."
+  },
+  "distribution": {
+    "channel": "source",
+    "entry": "AGENTS.md",
+    "name": "@fjell/placement",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "path": "tests/integration.test.mjs",
+    "referenceVersion": "0.1.0",
+    "repository": "https://github.com/fjellgrunn/placement",
+    "requirements": "Use a trusted Node.js 22.14+ or 24 source checkout, npm, Bash, curl and Docker on Linux. The lab starts disposable services on loopback.",
+    "revision": "c2fd160f671718169098a72f0d89318432720d1e",
+    "sha256": "929458f668a2d89ab135d98346a61ae759e2efbb577ea0105c5e6eb09cdaf85c",
+    "sourceCommands": [
+      "npm ci",
+      "npm audit",
+      "npm run lint",
+      "npm test",
+      "npm run lab"
+    ],
+    "url": "https://github.com/fjellgrunn/placement/blob/c2fd160f671718169098a72f0d89318432720d1e/tests/integration.test.mjs"
+  },
+  "exercise": {
+    "accept": "The projected bytes and revision match the SQL result. The second lookup uses the projection. A full read after rollback returns every original field.",
+    "reject": "Correct the snapshot during an object read. The stale controller must fail with CONFLICT and the new revision must remain in SQL.",
+    "report": "Report revision, transfer and range byte counts, cache behavior and rollback equality. Omit credentials, private keys and complete records.",
+    "task": "Move a synthetic partition to a snapshot. Read the projection for record 0 twice, fetch the full record and roll back."
+  },
+  "format": "fjell.agent/1",
+  "id": "placement",
+  "integration": {
+    "approach": "Start with a sealed, closed snapshot. Compare complete Items and named views before activating the cold route. Keep reclamation separate.",
+    "discovery": "Match the immutable archive, lockfile and ESM declarations in the consuming installation.",
+    "surface": [
+      "PostgresPlacement",
+      "S3Objects",
+      "install",
+      "PlacementError"
+    ]
+  },
+  "language": "typescript",
+  "permissions": {
+    "exampleData": "synthetic",
+    "externalWrites": false,
+    "instructions": "advisory",
+    "productionData": false
+  },
+  "reading": {
+    "api": "agent/api.md",
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md"
+  },
+  "related": [
+    "store-codec",
+    "schema",
+    "bridge",
+    "lib-sequelize"
+  ],
+  "role": "placement",
+  "title": "Verified snapshot placement"
+}

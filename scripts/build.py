@@ -398,7 +398,7 @@ def sources(d, evidence):
     if name == "common-config":
         origin = "Resolve `@fjell/common-config/esbuild/cli` from the development workspace. Review package.json for the subpath exports."
     if (
-        name in ["sample-app", "example-node", "studio", "docs-template"]
+        name in ["sample-app", "example-node", "studio", "example-adaptive", "docs-template"]
         and name != "docs-template"
     ):
         origin = "Inspect the scripts in package.json and the cited application files. This is an application checkout."
@@ -428,6 +428,33 @@ The [reference file]({ref["url"]}) comes from `{sha}`. Its SHA-256 is `{ref["sha
 """
 
 
+def reviewed_releases():
+    """Validate independently authored guides against their source receipts."""
+    records = json.loads((EDIT / "releases.json").read_text())
+    for key, item in records.items():
+        d = item["contract"]
+        assert key == d["id"] and re.fullmatch(r"[a-z0-9-]+", key)
+        rev = item["sourceRevision"]
+        assert re.fullmatch(r"[a-f0-9]{40}", rev)
+        assert set(item["sourceHashes"]) == set(MATERIALS)
+        assert all(re.fullmatch("[a-f0-9]{64}", h) for h in item["sourceHashes"].values())
+        assert d["evidence"]["repository"] == f"https://github.com/fjellgrunn/{key}"
+        assert d["evidence"]["revision"] != rev
+        assert d["integration"]["surface"] == [r["symbol"] for r in item["api"]["public"]]
+        assert d["permissions"] == {
+            "instructions": "advisory",
+            "externalWrites": False,
+            "productionData": False,
+            "exampleData": "synthetic",
+        }
+        if d["distribution"]["channel"] != "npm":
+            assert item["checkout"]["revision"] == rev
+        for anchor in item["api"]["public"]:
+            assert re.fullmatch(r"[a-f0-9]{64}", anchor["sha256"])
+            assert not Path(anchor["path"]).is_absolute() and ".." not in Path(anchor["path"]).parts
+    return records
+
+
 def generate(overrides=None):
     refs, decisions, specifics = editorial()
     evidence = json.loads((EDIT / "api.json").read_text())
@@ -445,22 +472,46 @@ def generate(overrides=None):
         raise ValueError("Missing registry digest files")
     available = json.loads((EDIT / "github-assets.json").read_text())
     assert set(available) <= set(integrity)
+    releases = reviewed_releases()
     index = []
     pages = {}
     summaries = [
         "# Fjell component guides",
         "",
-        "> Begin with the exact component and language. Read FJELL_AGENT.json, choose one boundary and run a counterexample. Instructions and examples do not authorize changes to services.",
+        "> Look up the installed package, language and version. Each contract lists public API names, source revisions, expected results and a failing case. These instructions grant no access to services.",
         "",
         "## Components",
         "",
     ]
-    for name in sorted(refs):
-        d = contract(name, refs, decisions, specifics, target.get(name))
-        assert [e["symbol"] for e in evidence[name]["public"]] == d["integration"][
-            "surface"
-        ]
-        files = documents(d, evidence[name])
+    for name in sorted(set(refs) | set(releases)):
+        history = []
+        if name in refs:
+            baseline = contract(name, refs, decisions, specifics, target.get(name))
+            if name in target:
+                previous = contract(name, refs, decisions, specifics)
+                release = baseline["distribution"]
+                if release["channel"] != "npm" and name not in {"navigator", "example-node"}:
+                    raise ValueError(f"Unsupported target for {name}")
+                if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", release["version"] or ""):
+                    raise ValueError(f"Invalid version for {name}")
+                if previous["distribution"]["version"] == release["version"]:
+                    raise ValueError(f"Expected a new component version for {name}")
+                if name == "navigator":
+                    # Retain the edition with the third-edition book index.
+                    history.append(contract(name, refs, decisions, specifics, "0.4.0"))
+                history.append(previous)
+        item = releases.get(name)
+        if item:
+            d = item["contract"]
+            proof = item["api"]
+            if name in refs:
+                history.insert(0, baseline)
+                assert d["distribution"]["name"] == baseline["distribution"]["name"]
+                assert d["language"] == baseline["language"] and d["role"] == baseline["role"]
+        else:
+            d, proof = baseline, evidence[name]
+        assert [e["symbol"] for e in proof["public"]] == d["integration"]["surface"]
+        files = documents(d, proof)
         root = f"guides/{name}/"
         for path, body in files.items():
             assert body.strip() and body.endswith("\n")
@@ -472,8 +523,13 @@ def generate(overrides=None):
         short["when"] = d["decision"]["when"]
         short["contract"] = root + "FJELL_AGENT.json"
         short["surface"] = d["integration"]["surface"]
-        if name in checkouts:
-            item = checkouts[name]
+        if item:
+            # Installed Markdown may include repository-relative documentation.
+            # Its six-file fingerprint is distinct from this portable presentation.
+            short["sourceHashes"] = item["sourceHashes"]
+        checkout = item.get("checkout") if item else checkouts.get(name)
+        if checkout:
+            item = checkout
             assert short["channel"] != "npm"
             assert re.fullmatch(r"[0-9a-f]{40}", item["revision"])
             assert re.fullmatch(r"[0-9a-f]{64}", item["sha256"])
@@ -488,32 +544,33 @@ def generate(overrides=None):
             path: hashlib.sha256(body.encode()).hexdigest()
             for path, body in files.items()
         }
-        if name in target:
-            old = contract(name, refs, decisions, specifics)
-            previous = old["distribution"]["version"]
-            if previous == short["version"] or (
-                short["channel"] != "npm" and name not in {"navigator", "example-node"}
-            ):
-                raise ValueError(f"Expected a new component version for {name}")
-            if not all(
-                re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", v)
-                for v in (previous, short["version"])
-            ):
-                raise ValueError(f"Invalid version for {name}")
-            archive = f"earlier/{name}/{previous}/"
+        if history:
+            short["earlier"] = []
+        seen = {short["version"]}
+        for old in history:
+            version = old["distribution"]["version"]
+            if version in seen or not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
+                raise ValueError(f"Duplicate or invalid version for {name}")
+            seen.add(version)
+            archive = f"earlier/{name}/{version}/"
             prior_files = documents(old, evidence[name])
             for path, body in prior_files.items():
                 pages[archive + path] = body
-            short["earlier"] = [
-                {
-                    "version": previous,
-                    "contract": archive + "FJELL_AGENT.json",
-                    "hashes": {
-                        path: hashlib.sha256(body.encode()).hexdigest()
-                        for path, body in prior_files.items()
-                    },
-                }
-            ]
+            prior = {
+                "version": version,
+                "contract": archive + "FJELL_AGENT.json",
+                "hashes": {
+                    path: hashlib.sha256(body.encode()).hexdigest()
+                    for path, body in prior_files.items()
+                },
+            }
+            if old["evidence"] != d["evidence"]:
+                prior["reference"] = old["evidence"]["revision"]
+                prior["surface"] = old["integration"]["surface"]
+                prior["when"] = old["decision"]["when"]
+                if name in checkouts:
+                    prior["checkout"] = checkouts[name]
+            short["earlier"].append(prior)
         if short["channel"] == "npm":
             for info in [short, *short.get("earlier", [])]:
                 version = info["version"]

@@ -23,6 +23,12 @@ A reference revision can predate the addition of the documentation. A prior pack
 
 These paths are relative to one guide set. Check `distribution.entry` for the installed location. Wheels usually place the files in a guides directory inside the package. In an npm installation read from the resolved directory. A package need not export its documentation as a JavaScript import.
 
+## Comparing source and catalog copies
+
+`hashes` covers the six files rendered by this catalog. Some projects also distribute their own documentation. For those projects, `sourceHashes` covers all six files at the recorded source release. The comparison accepts a complete set matching either edition. Mixing editions fails even if each file individually matches one of the two. For older projects that append contributor instructions, compare the exact guide prefix and review the additional instructions separately.
+
+Selecting an earlier version also selects its reference revision, API surface, source checkout when available and npm integrity where applicable. A missing version or digest mismatch requires an explicit review.
+
 ## Dependency discovery
 
 `guide.py discover` reads one explicit file up to 16 MiB. `occurrences` records how often that name appears. A duplicate may come from a different workspace or a nested version.

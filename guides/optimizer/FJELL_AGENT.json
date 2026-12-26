@@ -1,0 +1,66 @@
+{
+  "decision": {
+    "boundary": "A trusted host provides the tenant scope and read-only replays. Advisory mode cannot deploy an index.",
+    "skip": "No repeatable workload, separate holdout, or exact reference answer is available.",
+    "when": "A repeated authorized read is expensive enough to test an alternate plan on a disposable copy."
+  },
+  "distribution": {
+    "channel": "source",
+    "entry": "AGENTS.md",
+    "name": "@fjell/optimizer",
+    "version": "0.1.0"
+  },
+  "evidence": {
+    "path": "tests/optimizer.test.mjs",
+    "referenceVersion": "0.1.0",
+    "repository": "https://github.com/fjellgrunn/optimizer",
+    "requirements": "Node.js 22.14+ or 24, npm and a clean source checkout. The optional adapter lab uses Bash and Docker for standalone and default PostgreSQL controls.",
+    "revision": "f8a319201eb4326cedef8c402570b020c8bd0098",
+    "sha256": "ef3ef3acc341e9de803e592eb5da800c11816e8f75d72b5288ccd6645192c57b",
+    "sourceCommands": [
+      "npm ci",
+      "npm run lint",
+      "npm test"
+    ],
+    "url": "https://github.com/fjellgrunn/optimizer/blob/f8a319201eb4326cedef8c402570b020c8bd0098/tests/optimizer.test.mjs"
+  },
+  "exercise": {
+    "accept": "The first event abstains. Repeated queries with identical answers and sufficient savings produce a dry-run recommendation with generation zero.",
+    "reject": "Change an ID from numeric zero to string zero in the proposed answer. Require an immediate parity abort.",
+    "report": "List the support, holdout sample size, estimated and observed costs, action, ownership generation and rollback result.",
+    "task": "Observe a repeated authorized query and compare a narrow index against the original read."
+  },
+  "format": "fjell.agent/1",
+  "id": "optimizer",
+  "integration": {
+    "approach": "Supply separate scoped observations and chronological probes. Inspect the recommendation and its net benefit before considering a dedicated canary.",
+    "discovery": "Check the exact source commit, package manifest and dist/index.d.ts in the installed component.",
+    "surface": [
+      "discover",
+      "Optimizer",
+      "parity",
+      "postgresCanary"
+    ]
+  },
+  "language": "typescript",
+  "permissions": {
+    "exampleData": "synthetic",
+    "externalWrites": false,
+    "instructions": "advisory",
+    "productionData": false
+  },
+  "reading": {
+    "api": "agent/api.md",
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md"
+  },
+  "related": [
+    "lib-sequelize",
+    "graph-planner",
+    "specification",
+    "conformance"
+  ],
+  "role": "optimizer",
+  "title": "Adaptive physical plans"
+}

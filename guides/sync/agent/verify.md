@@ -1,8 +1,8 @@
-# Verify @fjell/sync 0.1.0
+# Verify @fjell/sync 0.2.0
 
 ## Reproduce from source
 
-[Baseline 0.1.0 at df4181e4dbfc](https://github.com/fjellgrunn/sync/tree/df4181e4dbfc80c2eb192cc0e66774dade368020) · [Evidence file](https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/tests/reconcile.test.mjs)
+[Baseline 0.2.0 at d539e65c65d8](https://github.com/fjellgrunn/sync/tree/d539e65c65d823cfba84e0256b13121c1e1523e4) · [Evidence file](https://github.com/fjellgrunn/sync/blob/d539e65c65d823cfba84e0256b13121c1e1523e4/tests/reconcile.test.mjs)
 
 Run source checks only from a clean, trusted checkout. An installed package may omit the test suite. Read the test file, fixtures, hooks and service requirements before running any commands. Installation may download dependencies and execute project build steps.
 

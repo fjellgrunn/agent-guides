@@ -1,4 +1,4 @@
-# Offline edits in TypeScript · @fjell/sync 0.1.0
+# Offline edits in TypeScript · @fjell/sync 0.2.0
 
 A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
 
@@ -10,17 +10,17 @@ Persist the outcome and record consistently in the host. An in-memory replay tes
 
 ## Locate the implementation
 
-Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition. The expected entry in the distributed project is `AGENTS.md`. If an older artifact has no guide, compare the version and revision with the [reference checkout](https://github.com/fjellgrunn/sync/tree/df4181e4dbfc80c2eb192cc0e66774dade368020). Use the matching guide as an external reference.
+Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition. The expected entry in the distributed project is `AGENTS.md`. If an older artifact has no guide, compare the version and revision with the [reference checkout](https://github.com/fjellgrunn/sync/tree/d539e65c65d823cfba84e0256b13121c1e1523e4). Use the matching guide as an external reference.
 
 Use a checked source revision and its lockfile. A version label alone does not establish registry availability.
 
 ## Start with the public surface
 
-`start`, `checkout`, `edit`, `reconcile`
+`start`, `checkout`, `edit`, `reconcile`, `failedTests`, `frontier`
 
 Keep authority state on the trusted side and give the device only its issued checkout. Submit one identified edit. Store the returned state and replay the operation against that state.
 
-Find the relevant definitions in [the source map](api.md). Inspect [the source example or test](https://github.com/fjellgrunn/sync/blob/df4181e4dbfc80c2eb192cc0e66774dade368020/tests/reconcile.test.mjs) for concrete argument shapes. Confirm imports with the package's own exports. Avoid paths inside an implementation just because an example can reach them from its source checkout.
+Find the relevant definitions in [the source map](api.md). Inspect [the source example or test](https://github.com/fjellgrunn/sync/blob/d539e65c65d823cfba84e0256b13121c1e1523e4/tests/reconcile.test.mjs) for concrete argument shapes. Confirm imports with the package's own exports. Avoid paths inside an implementation just because an example can reach them from its source checkout.
 
 ## Ask for a bounded change
 

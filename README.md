@@ -1,10 +1,25 @@
-[![Fjell agent guides. A radio on a desk above the fjord.](docs/cover.jpg)](https://getfjell.com/agents.html#component-guides)
+# Fjell API references for coding agents
 
-# Fjell guides for coding agents
+Look up a Fjell package by name, version or Git revision. Each guide lists its public API, supported operations, source files, setup commands and a test that should fail for incorrect behavior. The catalog covers **102 libraries, applications and projects**. The reader runs locally with Python 3.11 or later.
 
-**Ask about an operation. Find the component in the language you use. Check one failure before accepting the change.**
+## Look up a storage adapter
 
-This repository is a local reference for 96 Fjell libraries, applications and projects. Each component has a decision guide, a machine-readable contract, a source map, a playbook and a verification procedure. The reader needs Python 3.11 or later and its standard library. It works offline after checkout.
+From the repository root, run the following commands. The first lists Python libraries with a matching API name. The second opens the SQL adapter’s public declarations. The third shows how to check a specific release of the TypeScript adapter.
+
+```sh
+python3 guide.py list --language python --query SqlStore
+python3 guide.py read python-lib-sql --section api
+python3 guide.py read lib-sequelize --version 5.3.0 --section verify
+```
+
+For an exact read, pass the complete key to the adapter. Entry 0 under account A and entry 0 under account B must remain distinct. Test both keys, a missing entry and a failed read before reusing the implementation in an application.
+
+## Query and storage references
+
+- [Read Provider](guides/read-provider/agent/api.md) and [Application MCP](guides/application-mcp/agent/api.md) cover revision checks, confirmed results and subscriptions.
+- [Optimizer](guides/optimizer/agent/api.md) and [Placement](guides/placement/agent/api.md) cover query planning, snapshot reads and rollback.
+- [TypeScript](guides/sync/agent/api.md), [Python](guides/python-sync/agent/api.md) and [Rust](guides/rust-sync/agent/api.md) have separate Sync 0.2.0 interfaces. The 0.1.0 guides remain available by version.
+- Run the [peer QuickStarts](guides/example-peer-apps/agent/use.md) or the [adaptive examples](guides/example-adaptive/agent/use.md) with synthetic inputs.
 
 [Reader guide](AGENTS.md) · [Component index](llms.txt) · [Structured catalog](index.json) · [File format](docs/format.md) · [Client setup](docs/clients.md) · [Books](https://github.com/fjellgrunn/books) · [Archive notes](ARCHIVE.md)
 
@@ -12,11 +27,11 @@ This repository is a local reference for 96 Fjell libraries, applications and pr
 
 Open **[Practice with a coding agent](https://getfjell.com/agent-docs/reviews/practice.html)** or open `examples/reviews/practice.html` from the extracted download. Choose a language, copy the exercise, then paste just the predicted JSON into the page. The comparison runs locally without calling a model. Each field leads to an assertion to inspect.
 
-For a chat without tools, give Claude Code or ChatGPT **one** small file. Each contains a request and code from the third edition books. Compare the prediction with [the answers and runnable checks](examples/reviews/README.md).
+For a chat without tools, give Claude Code or ChatGPT **one** small file. Each contains a request and code from the fourth edition books. Compare the prediction with [the answers and runnable checks](examples/reviews/README.md).
 
-- [Node.js](examples/reviews/node.md) · Will a second create with a different amount change either account?
-- [Python](examples/reviews/python.md) · Which edits will reach storage?
-- [Rust](examples/reviews/rust.md) · What survives a conflict inside SQLite?
+- [Node.js](examples/reviews/node.md) · Check the stored value after a duplicate create.
+- [Python](examples/reviews/python.md) · Identify which edits reach storage.
+- [Rust](examples/reviews/rust.md) · Verify rollback after a conflict in SQLite.
 
 If you use a coding agent in the terminal, try the same review with the CLI. Save the agent’s JSON object alone in a new file named `prediction.json`. Choose `node`, `python` or `rust` in both commands.
 
@@ -27,9 +42,9 @@ python3 guide.py practice node --check < prediction.json
 
 Read [how to interpret a comparison](examples/reviews/README.md) before treating any prediction as evidence.
 
-## Start with a question
+## Check a cache key
 
-A registration numbered zero exists under two teams. A coding assistant proposes using the registration number as a cache key. Which evidence would convince you that another team cannot receive the answer?
+The local ID `0` appears under two accounts. Caching a lookup by that number alone returns the wrong record on the second read. Inspect the cache API, then verify the complete key in both the calling code and the backing store.
 
 ```sh
 git clone https://github.com/fjellgrunn/agent-guides
@@ -64,7 +79,7 @@ The first command selects earlier guidance. The second compares the six guide fi
 
 ### Give a chat only the relevant context
 
-Choose one to four IDs from discovery. These examples use the [third edition book examples](https://github.com/fjellgrunn/books/tree/v0.3.0/examples) in a sibling `books` folder. Pick the stack you want to try.
+Choose one to four IDs from discovery. These examples use the [fourth edition book examples](https://github.com/fjellgrunn/books/tree/v0.4.0/examples) in a sibling `books` folder. Pick the stack you want to try.
 
 ```sh
 python3 guide.py brief npm ../books/examples/node/package-lock.json types lib-fs
@@ -106,7 +121,7 @@ This creates one portable folder with a task, supporting references and the exac
 
 ### Try a bounded review
 
-[Work through a two-team fixture](examples/README.md). Then compare the paths for [TypeScript](guides/types/agent/api.md), [Python](guides/python-types/agent/api.md) and [Rust](guides/rust-types/agent/api.md). The expected identity persists across languages. The constructors, error types and supported storage adapters differ.
+[Check two keys with the same local ID](examples/README.md). Then compare the paths for [TypeScript](guides/types/agent/api.md), [Python](guides/python-types/agent/api.md) and [Rust](guides/rust-types/agent/api.md). The expected identity persists across languages. The constructors, error types and supported storage adapters differ.
 
 ## Maintain the guides
 

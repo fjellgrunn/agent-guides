@@ -1,9 +1,10 @@
 # Fjell component guides
 
-> Begin with the exact component and language. Read FJELL_AGENT.json, choose one boundary and run a counterexample. Instructions and examples do not authorize changes to services.
+> Look up the installed package, language and version. Each contract lists public API names, source revisions, expected results and a failing case. These instructions grant no access to services.
 
 ## Components
 
+- [application-mcp · TypeScript](guides/application-mcp/FJELL_AGENT.json) An authorized Build 84 client needs a confirmed count, supported failure identities or a redacted excerpt.
 - [books · Project](guides/books/FJELL_AGENT.json) Readers and coding agents need the same short path from a question to an executable claim. Pick the chapter that answers the current question.
 - [bridge · TypeScript](guides/bridge/FJELL_AGENT.json) A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.
 - [cache · TypeScript](guides/cache/FJELL_AGENT.json) Repeated reads can share work only when they represent the same authorized view. Define the cache's lifetime and owner first.
@@ -14,9 +15,11 @@
 - [core · TypeScript](guides/core/FJELL_AGENT.json) Several implementations need the same answer to the question of which Item was requested. Agree on identity before moving values.
 - [docs-template · TypeScript](guides/docs-template/FJELL_AGENT.json) A package author needs a repeatable way to prepare documentation pages with shared styling and configuration. [GitHub package 1.0.50](https://github.com/fjellgrunn/docs-template/releases/download/v1.0.50/fjell-docs-template-1.0.50.tgz). Verify this archive separately from npm.
 - [doctor · TypeScript](guides/doctor/FJELL_AGENT.json) A local project or dependency graph can violate the assumptions behind generated code. Map a symptom to a diagnostic before editing.
+- [example-adaptive · TypeScript](guides/example-adaptive/FJELL_AGENT.json) Choose this Node.js lab to reproduce an exact owner read, a scoped PostgreSQL observation, a dry-run decision or a retained-copy rollback.
 - [example-crossing · Project](guides/example-crossing/FJELL_AGENT.json) Moving between SQL and document representations can keep every row and still change the meaning of a join. Test both storage and answers.
 - [example-matchday · Project](guides/example-matchday/FJELL_AGENT.json) An event can have an original credit and a later correction. Compare published editions without rewriting a previously closed report.
 - [example-node · TypeScript](guides/example-node/FJELL_AGENT.json) A consumer needs to know what an installed package does at a particular version. A runnable isolated example is stronger evidence than a repository import.
+- [example-peer-apps · Project](guides/example-peer-apps/FJELL_AGENT.json) A stable count can hide a changed identity or an unsupported suggestion.
 - [example-rust-react · Project](guides/example-rust-react/FJELL_AGENT.json) A browser may receive the same business view through REST and GraphQL. A real end-to-end test must exercise the shared server-side decision.
 - [example-team · Project](guides/example-team/FJELL_AGENT.json) A player, a season registration and a past appearance have different identities. A transfer changes membership without changing historical credit.
 - [express-router · TypeScript](guides/express-router/FJELL_AGENT.json) A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
@@ -34,7 +37,9 @@
 - [logging · TypeScript](guides/logging/FJELL_AGENT.json) A useful operational record describes what happened at a boundary without carrying the Item itself.
 - [mcp · TypeScript](guides/mcp/FJELL_AGENT.json) An agent inspecting a local diagnosis may need a count and a rule description while the source file must stay inside the user's workspace.
 - [navigator · TypeScript](guides/navigator/FJELL_AGENT.json) A feature request can span several libraries. Compare a small set of goals against the implementations and release channels actually available.
+- [optimizer · TypeScript](guides/optimizer/FJELL_AGENT.json) A repeated authorized read is expensive enough to test an alternate plan on a disposable copy.
 - [organization · Project](guides/organization/FJELL_AGENT.json) The organization landing page helps readers find the implementation and its published artifact. Verify the destination before suggesting an install.
+- [placement · TypeScript](guides/placement/FJELL_AGENT.json) Keep a versioned PostgreSQL snapshot available through selective S3 range reads with a verified SQL rollback.
 - [providers · TypeScript](guides/providers/FJELL_AGENT.json) A React subtree needs an owner for in-flight and cached state. A view can become stale while a request is still running.
 - [python · Python](guides/python/FJELL_AGENT.json) The integrated Python checkout pins several component repositories that share the same key representation. Use it to check interaction between them.
 - [python-bridge · Python](guides/python-bridge/FJELL_AGENT.json) A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.
@@ -59,10 +64,11 @@
 - [python-schema · Python](guides/python-schema/FJELL_AGENT.json) Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.
 - [python-store-codec · Python](guides/python-store-codec/FJELL_AGENT.json) A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.
 - [python-streamlit · Python](guides/python-streamlit/FJELL_AGENT.json) A Python UI reruns after interaction. A displayed view, an unsaved edit and a committed operation need separate state.
-- [python-sync · Python](guides/python-sync/FJELL_AGENT.json) A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
+- [python-sync · Python](guides/python-sync/FJELL_AGENT.json) Reconcile an offline edit or ask for an exact owner cut across intermittently connected peers.
 - [python-time · Python](guides/python-time/FJELL_AGENT.json) A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.
 - [python-types · Python](guides/python-types/FJELL_AGENT.json) A local number can identify several records. Make the full address part of the type before a record crosses an interface.
 - [python-validation · Python](guides/python-validation/FJELL_AGENT.json) A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.
+- [read-provider · TypeScript](guides/read-provider/FJELL_AGENT.json) Read disjoint failure snapshots at an exact per-owner cut.
 - [registry · TypeScript](guides/registry/FJELL_AGENT.json) When more than one kind of record has a reader, make the choice explicit and test that it cannot silently drift.
 - [rust · Rust](guides/rust/FJELL_AGENT.json) Use the Rust integration crate to test how a single key type crosses several optional backends in one dependency graph.
 - [rust-bridge · Rust](guides/rust-bridge/FJELL_AGENT.json) A transfer has at least three possible outcomes for each address. It can be absent, identical or occupied by different content.
@@ -86,7 +92,7 @@
 - [rust-router · Rust](guides/rust-router/FJELL_AGENT.json) A route joins authenticated scope, path parameters and a client body. Decide which values are authoritative before invoking a reader or writer.
 - [rust-schema · Rust](guides/rust-schema/FJELL_AGENT.json) Different consumers must agree on the complete Item, the smaller view allowed on screen and the fields that may flow back.
 - [rust-store-codec · Rust](guides/rust-store-codec/FJELL_AGENT.json) A storage address and the key inside the content can disagree. Validate them together when crossing a storage boundary.
-- [rust-sync · Rust](guides/rust-sync/FJELL_AGENT.json) A disconnected client edits what it saw. The authority must decide whether a grant and a base revision are still current.
+- [rust-sync · Rust](guides/rust-sync/FJELL_AGENT.json) Reconcile an offline edit or ask which failures are confirmed across disjoint owner snapshots.
 - [rust-time · Rust](guides/rust-time/FJELL_AGENT.json) A correction can become known after the day it affects. Reports need both the effective date and the observation cutoff.
 - [rust-types · Rust](guides/rust-types/FJELL_AGENT.json) A local number can identify several records. Make the full address part of the type before a record crosses an interface.
 - [rust-validation · Rust](guides/rust-validation/FJELL_AGENT.json) A well-formed object can still name the wrong record. Validate the requested coordinate, returned identity and allowed shape at the boundary you own.
