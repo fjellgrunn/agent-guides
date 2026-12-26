@@ -7,7 +7,7 @@
   "distribution": {
     "name": "fjellgrunn/agent-guides",
     "channel": "source",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "entry": "AGENTS.md"
   },
   "decision": {

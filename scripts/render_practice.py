@@ -12,6 +12,7 @@ from .practice import CASES, LESSONS, SCOPE, exercise, observations
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = LESSONS / "practice.html"
 TEMPLATE = ROOT / "scripts" / "practice.template.html"
+BOOKS_TAG = "v0.4.0"
 
 
 def render_case(name, record):
@@ -74,7 +75,7 @@ def render_case(name, record):
           <details class="answer"><summary>See observations and run commands</summary>
             <ul class="fields">{"".join(answer)}</ul>
             <p>{escape(record["lesson"])}</p>
-            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/v0.4.0">books v0.4.0 checkout</a> with {escape(record["needs"])}</p>
+            <p class="need">Start in a clean <a href="https://github.com/fjellgrunn/books/tree/{BOOKS_TAG}">books {BOOKS_TAG} checkout</a> with {escape(record["needs"])}</p>
             <pre tabindex="0" aria-label="Commands for {escape(record["label"])}"><code>{escape(commands)}</code></pre>
             <p>Review the commands first. Installation may need a network connection.</p>
             <div class="links"><a href="{escape(url)}">Read the assertions</a>
@@ -92,8 +93,11 @@ def render():
     template = TEMPLATE.read_text(encoding="utf-8")
     cover = b64encode((ROOT / "docs" / "cover.jpg").read_bytes()).decode()
     panels = "".join(render_case(name, data[name]) for name in CASES)
+    reader = json.loads((ROOT / "FJELL_AGENT.json").read_bytes())["distribution"]
     return (
         template.replace("{{cover}}", cover)
+        .replace("{{books}}", BOOKS_TAG)
+        .replace("{{reader}}", "v" + escape(reader["version"]))
         .replace("{{panels}}", panels)
         .replace("{{scope}}", escape(SCOPE))
     ).encode()
