@@ -147,6 +147,15 @@ class PracticeTests(unittest.TestCase):
         self.assertEqual(invoke("node", at_limit).returncode, 1)
         self.assertEqual(invoke("node", at_limit + b" ").returncode, 2)
 
+    def test_all_exercises_and_the_footer_link_to_the_same_releases(self):
+        page = render().decode()
+        reader = json.loads((ROOT / "FJELL_AGENT.json").read_bytes())["distribution"]
+        self.assertEqual(page.count("fjellgrunn/books/tree/v0.4.0"), len(CASES) + 1)
+        self.assertIn(
+            "fjellgrunn/agent-guides/tree/v" + reader["version"] + "/examples/reviews",
+            page,
+        )
+
     def test_offline_page_matches_prompts_and_observations(self):
         self.assertEqual(render(), PAGE.read_bytes())
         html = PAGE.read_text(encoding="utf-8")
